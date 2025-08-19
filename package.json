@@ -1,0 +1,11 @@
+{
+	"scripts": {
+		"dev": "node index.js"
+	},
+	"dependencies": {
+		"nanoid": "^5.1.5"
+	},
+	"devDependencies": {
+		"@tauri-apps/cli": "^2.7.1"
+	}
+}

@@ -1,0 +1,12 @@
+{
+  "": {
+    "dependencies": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/SwiftRs.d",
+    "object": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/SwiftRs.o",
+    "swift-dependencies": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/master.swiftdeps"
+  },
+  "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/checkouts/swift-rs/src-swift/lib.swift": {
+    "object": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/lib.swift.o",
+    "swiftmodule": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/lib~partial.swiftmodule",
+    "swift-dependencies": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/lib.swiftdeps"
+  }
+}

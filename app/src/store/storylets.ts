@@ -83,12 +83,39 @@ export const useStorylets = create<SLState>((set,get)=>({
   },
 
   addChoice: async (storyletId)=>{
-    const s = await db.storylets.get(storyletId); if(!s) throw new Error('missing storylet');
-    const choice: Choice = { id: nanoid(), text: 'New choice', kind: 'Link', toId: null };
+    console.log('addChoice called with storyletId:', storyletId);
+    const s = await db.storylets.get(storyletId); 
+    if(!s) {
+      console.error('Storylet not found:', storyletId);
+      throw new Error('missing storylet');
+    }
+    
+    console.log('Found storylet:', s.title, 'Current choices:', s.choices.length);
+    
+    const choice: Choice = { 
+      id: nanoid(), 
+      text: 'New choice', 
+      kind: 'Link', 
+      toId: null
+    };
+    
+    console.log('Creating new choice:', choice);
+    
     const next = { choices: [...s.choices, choice] };
-    await db.storylets.update(storyletId, next);
+    
+    try {
+      await db.storylets.update(storyletId, next);
+      console.log('Database updated successfully');
+    } catch (dbError) {
+      console.error('Database update failed:', dbError);
+      throw dbError;
+    }
+    
     const arr = (get().storylets[s.arcId]??[]).map(n=> n.id===storyletId ? {...n, ...next} : n);
     set({ storylets: { ...get().storylets, [s.arcId]: arr } });
+    
+    console.log('State updated, new choice count:', next.choices.length);
+    
     return choice.id;
   },
 

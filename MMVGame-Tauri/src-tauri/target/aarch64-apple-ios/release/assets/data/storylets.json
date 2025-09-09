@@ -1,0 +1,217 @@
+[
+  {
+    "arcId": "C66K0TKaqoxLxz6qu8N5k",
+    "choices": [
+      {
+        "clueId": null,
+        "effect": null,
+        "id": "tpUXnDLV1PebuY5Jytp8N",
+        "kind": "Create",
+        "targetArcId": null,
+        "text": "Sing",
+        "toId": "T74V7u1qzVz4qBd2q79OX"
+      }
+    ],
+    "clueIds": [],
+    "conditions": null,
+    "effects": null,
+    "end": false,
+    "id": "0AXUWr58W5d7g9LmsigSK",
+    "miniGameRef": null,
+    "start": false,
+    "text": "you will have time to remember",
+    "title": "remember"
+  },
+  {
+    "arcId": "C66K0TKaqoxLxz6qu8N5k",
+    "choices": [
+      {
+        "clueId": null,
+        "effect": null,
+        "id": "Q5w7ntSz7F2r_qDNK4DPR",
+        "kind": "Create",
+        "targetArcId": null,
+        "text": "get up",
+        "toId": "0AXUWr58W5d7g9LmsigSK"
+      }
+    ],
+    "clueIds": [],
+    "conditions": null,
+    "effects": null,
+    "end": false,
+    "id": "0D0NsVexp_GdaBxiMFeev",
+    "miniGameRef": null,
+    "start": false,
+    "text": "this is the start\nGf\n",
+    "title": "Wake"
+  },
+  {
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "choices": [],
+    "clueIds": [],
+    "conditions": null,
+    "effects": null,
+    "end": false,
+    "id": "DVhh6-pqukHY8q8CN8kpa",
+    "miniGameRef": null,
+    "start": false,
+    "text": "",
+    "title": "Dance  — Failure"
+  },
+  {
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "choices": [
+      {
+        "clueId": null,
+        "effect": {
+          "money": 0,
+          "stress": 0
+        },
+        "id": "ofPJCdjDzQ78R4AqHQrBI",
+        "kind": "Effect",
+        "targetArcId": null,
+        "text": "New choice",
+        "toId": null
+      }
+    ],
+    "clueIds": [],
+    "conditions": null,
+    "effects": null,
+    "end": false,
+    "id": "MZ71krZIbIU9AoafYXr2X",
+    "miniGameRef": null,
+    "start": false,
+    "text": "you walk\n",
+    "title": "Get up"
+  },
+  {
+    "arcId": "C66K0TKaqoxLxz6qu8N5k",
+    "choices": [],
+    "clueIds": [],
+    "conditions": null,
+    "effects": null,
+    "end": false,
+    "id": "NeU0oNXFROyuQKB8J2PN0",
+    "miniGameRef": null,
+    "start": false,
+    "text": "you fail",
+    "title": "clue — Failure"
+  },
+  {
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "choices": [],
+    "clueIds": [
+      "L09Nmj6I20TfiM0mpHfRf"
+    ],
+    "conditions": null,
+    "effects": null,
+    "end": false,
+    "id": "T4cg54Jr7chbHXKuuR8o9",
+    "miniGameRef": "xUUhYlB01ieb81K6TwQLw",
+    "start": false,
+    "text": "now we dance",
+    "title": "Dance "
+  },
+  {
+    "arcId": "C66K0TKaqoxLxz6qu8N5k",
+    "choices": [
+      {
+        "clueId": "L09Nmj6I20TfiM0mpHfRf",
+        "effect": null,
+        "id": "b6bq1NkrLkxD1IqOTGGeg",
+        "kind": "Clue",
+        "targetArcId": null,
+        "text": "New choice",
+        "toId": null
+      }
+    ],
+    "clueIds": [],
+    "conditions": null,
+    "effects": null,
+    "end": false,
+    "id": "T74V7u1qzVz4qBd2q79OX",
+    "miniGameRef": "OtWDNkEMjXCEvhzKiHJH3",
+    "start": false,
+    "text": "this is the clue",
+    "title": "clue"
+  },
+  {
+    "arcId": "C66K0TKaqoxLxz6qu8N5k",
+    "choices": [],
+    "clueIds": [],
+    "conditions": null,
+    "effects": null,
+    "end": false,
+    "id": "gRVHihUu48IecKsMDzh8O",
+    "miniGameRef": null,
+    "start": false,
+    "text": "",
+    "title": "clue — Success"
+  },
+  {
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "choices": [
+      {
+        "clueId": null,
+        "effect": null,
+        "id": "9bg7rtRdFp5HG8A7Y_NYI",
+        "kind": "Create",
+        "targetArcId": null,
+        "text": "Get up",
+        "toId": "MZ71krZIbIU9AoafYXr2X"
+      },
+      {
+        "effect": null,
+        "id": "A-RRDls3LLtG9fdyZ6NY3",
+        "kind": "Link",
+        "text": "stay in bed",
+        "toId": "wzuZC-lzao8RzjQJgFFIV"
+      }
+    ],
+    "clueIds": [],
+    "conditions": null,
+    "effects": null,
+    "end": false,
+    "id": "nnwvHsW9jlQWYICYsL2yy",
+    "miniGameRef": null,
+    "start": false,
+    "text": "You wake from a troubled sleep.   You were stuck in a loop and you kept hearing the same song",
+    "title": "Wake"
+  },
+  {
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "choices": [],
+    "clueIds": [],
+    "conditions": null,
+    "effects": null,
+    "end": false,
+    "id": "wsgznE2LQTfypJ9xFnuxl",
+    "miniGameRef": null,
+    "start": false,
+    "text": "",
+    "title": "Dance  — Success"
+  },
+  {
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "choices": [
+      {
+        "clueId": null,
+        "effect": null,
+        "id": "BC8IjWR7y3MMAYQvx0eQa",
+        "kind": "Create",
+        "targetArcId": null,
+        "text": "Dance",
+        "toId": "T4cg54Jr7chbHXKuuR8o9"
+      }
+    ],
+    "clueIds": [],
+    "conditions": null,
+    "effects": null,
+    "end": false,
+    "id": "wzuZC-lzao8RzjQJgFFIV",
+    "miniGameRef": null,
+    "start": false,
+    "text": "Sleep\n",
+    "title": "Stay in bed"
+  }
+]

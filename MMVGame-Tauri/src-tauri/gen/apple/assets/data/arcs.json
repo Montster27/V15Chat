@@ -1,0 +1,29 @@
+[
+  {
+    "createdAt": 1755599140437,
+    "description": "",
+    "exitStoryletIds": [],
+    "id": "6I6y7tQzk33kYor7O2dr8",
+    "name": "New Arc",
+    "updatedAt": 1755599140437,
+    "version": 1
+  },
+  {
+    "createdAt": 1755626756209,
+    "description": "",
+    "exitStoryletIds": [],
+    "id": "C66K0TKaqoxLxz6qu8N5k",
+    "name": "start",
+    "updatedAt": 1755626795532,
+    "version": 1
+  },
+  {
+    "createdAt": 1755590880677,
+    "description": "",
+    "exitStoryletIds": [],
+    "id": "htiQYz_kWqtaei-_rRfb2",
+    "name": "Three",
+    "updatedAt": 1755599138147,
+    "version": 1
+  }
+]

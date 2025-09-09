@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run build:*)",
+      "Bash(rm:*)",
+      "Bash(npm run dev:*)",
+      "Bash(pkill:*)",
+      "mcp__zen__analyze",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git remote add:*)",
+      "Bash(git push:*)",
+      "Bash(git config:*)",
+      "Bash(pnpm add:*)",
+      "Bash(cargo check:*)",
+      "mcp__zen__planner"
+    ],
+    "deny": [],
+    "additionalDirectories": [
+      "/Users/montysharma"
+    ]
+  }
+}

@@ -188,7 +188,16 @@ export default function RightInspector(){
         )}
       </div>
     ))}
-    <button className="button" onClick={()=>addChoice(node.id)}>＋ Add Choice</button>
+    <button className="button" onClick={async ()=>{
+      console.log('Add Choice button clicked for node:', node.id);
+      try {
+        const choiceId = await addChoice(node.id);
+        console.log('Successfully added choice with ID:', choiceId);
+      } catch (error) {
+        console.error('Failed to add choice:', error);
+        alert('Failed to add choice: ' + (error instanceof Error ? error.message : String(error)));
+      }
+    }}>＋ Add Choice</button>
   </div>
 </div>
 

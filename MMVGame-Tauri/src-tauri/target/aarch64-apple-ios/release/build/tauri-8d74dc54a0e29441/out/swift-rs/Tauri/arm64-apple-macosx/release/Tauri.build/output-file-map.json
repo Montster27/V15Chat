@@ -1,0 +1,47 @@
+{
+  "": {
+    "dependencies": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Tauri.d",
+    "object": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Tauri.o",
+    "swift-dependencies": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/master.swiftdeps"
+  },
+  "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Channel.swift": {
+    "object": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Channel.swift.o",
+    "swiftmodule": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Channel~partial.swiftmodule",
+    "swift-dependencies": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Channel.swiftdeps"
+  },
+  "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Invoke.swift": {
+    "object": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Invoke.swift.o",
+    "swiftmodule": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Invoke~partial.swiftmodule",
+    "swift-dependencies": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Invoke.swiftdeps"
+  },
+  "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/JSTypes.swift": {
+    "object": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/JSTypes.swift.o",
+    "swiftmodule": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/JSTypes~partial.swiftmodule",
+    "swift-dependencies": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/JSTypes.swiftdeps"
+  },
+  "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/JsonValue.swift": {
+    "object": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/JsonValue.swift.o",
+    "swiftmodule": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/JsonValue~partial.swiftmodule",
+    "swift-dependencies": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/JsonValue.swiftdeps"
+  },
+  "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Logger.swift": {
+    "object": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Logger.swift.o",
+    "swiftmodule": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Logger~partial.swiftmodule",
+    "swift-dependencies": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Logger.swiftdeps"
+  },
+  "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Plugin/Plugin.swift": {
+    "object": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Plugin.swift.o",
+    "swiftmodule": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Plugin~partial.swiftmodule",
+    "swift-dependencies": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Plugin.swiftdeps"
+  },
+  "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Tauri.swift": {
+    "object": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Tauri.swift.o",
+    "swiftmodule": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Tauri~partial.swiftmodule",
+    "swift-dependencies": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Tauri.swiftdeps"
+  },
+  "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/UiUtils.swift": {
+    "object": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/UiUtils.swift.o",
+    "swiftmodule": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/UiUtils~partial.swiftmodule",
+    "swift-dependencies": "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/UiUtils.swiftdeps"
+  }
+}

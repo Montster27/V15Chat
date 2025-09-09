@@ -1,0 +1,1 @@
+["/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/scripts/bundle.global.js","/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-plugin-fs-2.4.2/api-iife.js","/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-plugin-log-2.6.0/api-iife.js"]

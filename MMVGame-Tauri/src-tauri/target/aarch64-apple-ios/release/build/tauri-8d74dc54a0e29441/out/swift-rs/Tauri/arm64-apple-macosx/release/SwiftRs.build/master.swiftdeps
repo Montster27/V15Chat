@@ -1,0 +1,7 @@
+version: "Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)"
+options: "b6c82555bc11920ffcd1311517f494ae0a8d101b0d684a9308734ff3db1f2116"
+build_start_time: [1755809043, 65217000]
+build_end_time: [1755809044, 153650000]
+inputs:
+  ? "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/checkouts/swift-rs/src-swift/lib.swift"
+  : [1755809042, 421340972]

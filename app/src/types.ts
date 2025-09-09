@@ -9,16 +9,15 @@ export type ChoiceKind = 'Effect' | 'Link' | 'Create' | 'Clue' | 'ArcJump';
 export interface Choice {
   id: string;
   text: string;
-
   kind: ChoiceKind;
 
-  // Link/Create
-  toId: string | null;         // target storylet (same-arc)
-  // Effect
+  // Link/Create - target storylet (same-arc)
+  toId: string | null;         
+  // Effect - variable changes
   effect?: { stress?: number; money?: number; [k: string]: number | undefined };
-  // Clue
+  // Clue - trigger clue
   clueId?: string | null;
-  // ArcJump
+  // ArcJump - jump to different arc
   targetArcId?: string | null;
 }
 

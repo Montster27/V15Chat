@@ -1,0 +1,971 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.xctest/Contents/MacOS/TauriPackageTests",
+      "packagePath" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api",
+      "productName" : "TauriPackageTests"
+    }
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.SwiftRs-arm64-apple-macosx15.0-release.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/sources",
+      "importPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/checkouts/swift-rs/src-swift/lib.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "SwiftRs",
+      "moduleOutputPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules/SwiftRs.swiftmodule",
+      "objects" : [
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/lib.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx10.13",
+        "-O",
+        "-j14",
+        "-DSWIFT_PACKAGE",
+        "-module-cache-path",
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/SwiftRs-Swift.h",
+        "-swift-version",
+        "5",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+        "-target",
+        "arm64-apple-ios14.0",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-Xcc",
+        "--target=arm64-apple-ios14.0",
+        "-suppress-warnings"
+      ],
+      "outputFileMapPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/lib.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules/SwiftRs.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/checkouts/swift-rs/src-swift/lib.swift"
+      ],
+      "tempsPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build",
+      "wholeModuleOptimization" : true
+    },
+    "C.Tauri-arm64-apple-macosx15.0-release.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/sources",
+      "importPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Channel.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Invoke.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/JSTypes.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/JsonValue.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Logger.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Plugin/Plugin.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Tauri.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/UiUtils.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules/SwiftRs.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "Tauri",
+      "moduleOutputPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules/Tauri.swiftmodule",
+      "objects" : [
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Channel.swift.o",
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Invoke.swift.o",
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/JSTypes.swift.o",
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/JsonValue.swift.o",
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Logger.swift.o",
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Plugin.swift.o",
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Tauri.swift.o",
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/UiUtils.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx10.13",
+        "-O",
+        "-j14",
+        "-DSWIFT_PACKAGE",
+        "-module-cache-path",
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Tauri-Swift.h",
+        "-swift-version",
+        "5",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+        "-target",
+        "arm64-apple-ios14.0",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-Xcc",
+        "--target=arm64-apple-ios14.0"
+      ],
+      "outputFileMapPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Channel.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Invoke.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/JSTypes.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/JsonValue.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Logger.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Plugin.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Tauri.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/UiUtils.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules/Tauri.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Channel.swift",
+        "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Invoke.swift",
+        "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/JSTypes.swift",
+        "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/JsonValue.swift",
+        "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Logger.swift",
+        "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Plugin/Plugin.swift",
+        "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Tauri.swift",
+        "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/UiUtils.swift"
+      ],
+      "tempsPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build",
+      "wholeModuleOptimization" : true
+    },
+    "C.TauriPackageTests-arm64-apple-macosx15.0-release.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.build/sources",
+      "importPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules/TauriTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "TauriPackageTests",
+      "moduleOutputPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules/TauriPackageTests.swiftmodule",
+      "objects" : [
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx10.13",
+        "-O",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j14",
+        "-DSWIFT_PACKAGE",
+        "-module-cache-path",
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.build/TauriPackageTests-Swift.h",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+        "-target",
+        "arm64-apple-ios14.0",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-Xcc",
+        "--target=arm64-apple-ios14.0"
+      ],
+      "outputFileMapPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules/TauriPackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.build",
+      "wholeModuleOptimization" : true
+    },
+    "C.TauriTests-arm64-apple-macosx15.0-release.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriTests.build/sources",
+      "importPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Tests/TauriTests/TauriTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules/Tauri.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "TauriTests",
+      "moduleOutputPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules/TauriTests.swiftmodule",
+      "objects" : [
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriTests.build/TauriTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-index-store-path",
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/index/store",
+        "-O",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j14",
+        "-DSWIFT_PACKAGE",
+        "-module-cache-path",
+        "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+        "-target",
+        "arm64-apple-ios14.0",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-Xcc",
+        "--target=arm64-apple-ios14.0"
+      ],
+      "outputFileMapPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriTests.build/TauriTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules/TauriTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Tests/TauriTests/TauriTests.swift"
+      ],
+      "tempsPath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriTests.build",
+      "wholeModuleOptimization" : true
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "SwiftRs" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "SwiftRs",
+      "-whole-module-optimization",
+      "-num-threads",
+      "14",
+      "-c",
+      "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/checkouts/swift-rs/src-swift/lib.swift",
+      "-I",
+      "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules",
+      "-target",
+      "arm64-apple-macosx10.13",
+      "-O",
+      "-j14",
+      "-DSWIFT_PACKAGE",
+      "-module-cache-path",
+      "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/SwiftRs-Swift.h",
+      "-swift-version",
+      "5",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+      "-target",
+      "arm64-apple-ios14.0",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-Xcc",
+      "--target=arm64-apple-ios14.0",
+      "-suppress-warnings",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "Tauri" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "Tauri",
+      "-whole-module-optimization",
+      "-num-threads",
+      "14",
+      "-c",
+      "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Channel.swift",
+      "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Invoke.swift",
+      "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/JSTypes.swift",
+      "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/JsonValue.swift",
+      "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Logger.swift",
+      "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Plugin/Plugin.swift",
+      "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Tauri.swift",
+      "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/UiUtils.swift",
+      "-I",
+      "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules",
+      "-target",
+      "arm64-apple-macosx10.13",
+      "-O",
+      "-j14",
+      "-DSWIFT_PACKAGE",
+      "-module-cache-path",
+      "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Tauri-Swift.h",
+      "-swift-version",
+      "5",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+      "-target",
+      "arm64-apple-ios14.0",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-Xcc",
+      "--target=arm64-apple-ios14.0",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "TauriPackageTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "TauriPackageTests",
+      "-whole-module-optimization",
+      "-num-threads",
+      "14",
+      "-c",
+      "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.derived/runner.swift",
+      "-I",
+      "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules",
+      "-target",
+      "arm64-apple-macosx10.13",
+      "-O",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j14",
+      "-DSWIFT_PACKAGE",
+      "-module-cache-path",
+      "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.build/TauriPackageTests-Swift.h",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+      "-target",
+      "arm64-apple-ios14.0",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-Xcc",
+      "--target=arm64-apple-ios14.0",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "TauriTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "TauriTests",
+      "-whole-module-optimization",
+      "-num-threads",
+      "14",
+      "-c",
+      "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Tests/TauriTests/TauriTests.swift",
+      "-I",
+      "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-index-store-path",
+      "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/index/store",
+      "-O",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j14",
+      "-DSWIFT_PACKAGE",
+      "-module-cache-path",
+      "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+      "-target",
+      "arm64-apple-ios14.0",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-Xcc",
+      "--target=arm64-apple-ios14.0",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "SwiftRs" : [
+
+    ],
+    "Tauri" : [
+      "SwiftRs"
+    ],
+    "TauriPackageTests" : [
+      "TauriTests",
+      "Tauri",
+      "SwiftRs"
+    ],
+    "TauriTests" : [
+      "Tauri",
+      "SwiftRs"
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+    "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.derived/runner.swift" : {
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.derived/runner.swift"
+        }
+      ]
+    }
+  },
+  "traitConfiguration" : {
+    "enableAllTraits" : false
+  },
+  "writeCommands" : {
+    "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/checkouts/swift-rs/src-swift/lib.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/sources"
+    },
+    "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Channel.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Invoke.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/JSTypes.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/JsonValue.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Logger.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Plugin/Plugin.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/Tauri.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Sources/Tauri/UiUtils.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/sources"
+    },
+    "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/lib.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Channel.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Invoke.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/JSTypes.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/JsonValue.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Logger.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Plugin.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Tauri.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/UiUtils.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.product/Objects.LinkFileList"
+    },
+    "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.build/sources"
+    },
+    "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/SwiftRs.build/lib.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Channel.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Invoke.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/JSTypes.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/JsonValue.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Logger.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Plugin.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/Tauri.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/Tauri.build/UiUtils.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriTests.build/TauriTests.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriPackageTests.product/Objects.LinkFileList"
+    },
+    "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/montysharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.8.2/mobile/ios-api/Tests/TauriTests/TauriTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/TauriTests.build/sources"
+    },
+    "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/montysharma/v15Chat/MMVGame-Tauri/src-tauri/target/aarch64-apple-ios/release/build/tauri-8d74dc54a0e29441/out/swift-rs/Tauri/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"
+    }
+  }
+}

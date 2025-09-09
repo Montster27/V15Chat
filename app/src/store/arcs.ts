@@ -11,6 +11,8 @@ type ArcState = {
   setCurrent: (id: string)=>void;
   renameArc: (id: string, name: string)=>Promise<void>;
   deleteArc: (id: string)=>Promise<void>;
+  // Selectors for publishing
+  getAllArcs: () => Promise<Arc[]>;
 };
 
 export const useArcs = create<ArcState>((set,get)=>({
@@ -58,5 +60,9 @@ export const useArcs = create<ArcState>((set,get)=>({
       arcs: newArcs, 
       currentArcId: newCurrentId 
     });
+  },
+  // Selectors for publishing
+  getAllArcs: async () => {
+    return await db.arcs.toArray();
   },
 }));

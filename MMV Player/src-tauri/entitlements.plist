@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- App Sandbox -->
+    <key>com.apple.security.app-sandbox</key>
+    <true/>
+    
+    <!-- Network access for bundle downloads -->
+    <key>com.apple.security.network.client</key>
+    <true/>
+    
+    <!-- File system access for story bundles -->
+    <key>com.apple.security.files.user-selected.read-write</key>
+    <true/>
+    
+    <!-- Access to user's Downloads folder -->
+    <key>com.apple.security.files.downloads.read-write</key>
+    <true/>
+    
+    <!-- Access to user's Documents folder -->
+    <key>com.apple.security.files.documents.read-write</key>
+    <true/>
+    
+    <!-- Hardware access for accessibility features -->
+    <key>com.apple.security.device.audio-input</key>
+    <false/>
+    
+    <!-- Microphone access disabled for privacy -->
+    <key>com.apple.security.device.microphone</key>
+    <false/>
+    
+    <!-- Camera access disabled -->
+    <key>com.apple.security.device.camera</key>
+    <false/>
+    
+    <!-- USB access disabled -->
+    <key>com.apple.security.device.usb</key>
+    <false/>
+    
+    <!-- Print access -->
+    <key>com.apple.security.print</key>
+    <true/>
+    
+    <!-- Accessibility API access for screen readers -->
+    <key>com.apple.security.automation.apple-events</key>
+    <true/>
+    
+    <!-- JIT compilation disabled for security -->
+    <key>com.apple.security.cs.allow-jit</key>
+    <false/>
+    
+    <!-- Unsigned executable memory disabled -->
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <false/>
+    
+    <!-- DYLD environment variables disabled -->
+    <key>com.apple.security.cs.allow-dyld-environment-variables</key>
+    <false/>
+    
+    <!-- Runtime exceptions disabled -->
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <false/>
+</dict>
+</plist>

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "rune-puzzle",
+    "name": "Ancient Rune Puzzle",
+    "description": "Decode the meaning of the glowing runes by arranging them in the correct pattern.",
+    "type": "puzzle",
+    "difficulty": "medium",
+    "timeLimit": 300,
+    "maxAttempts": 3,
+    "relatedStorylets": ["mystery-unfolds"],
+    "relatedClues": ["glowing-runes", "forest-markings"],
+    "config": {
+      "puzzleType": "pattern-match",
+      "symbols": ["forest", "light", "shadow", "magic", "ancient"],
+      "correctPattern": ["ancient", "forest", "magic", "light", "shadow"],
+      "hints": [
+        "Start with the oldest symbol",
+        "The forest connects all things",
+        "Magic flows between light and shadow"
+      ]
+    },
+    "rewards": {
+      "success": [
+        {
+          "type": "unlock_storylet",
+          "storylet": "secret-path"
+        },
+        {
+          "type": "add_clue",
+          "clue": "rune-translation"
+        }
+      ],
+      "failure": [
+        {
+          "type": "set_flag",
+          "flag": "puzzle_failed",
+          "value": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "forest-navigation",
+    "name": "Navigate the Shifting Forest",
+    "description": "Find your way through the forest as the paths mysteriously change around you.",
+    "type": "navigation",
+    "difficulty": "easy",
+    "timeLimit": 180,
+    "maxAttempts": null,
+    "relatedStorylets": ["path-left", "path-right"],
+    "relatedClues": ["path-convergence"],
+    "config": {
+      "mapSize": "5x5",
+      "startPosition": [2, 0],
+      "goalPosition": [2, 4],
+      "movingObstacles": true,
+      "visibilityRadius": 2
+    },
+    "rewards": {
+      "success": [
+        {
+          "type": "set_flag", 
+          "flag": "master_navigator",
+          "value": true
+        }
+      ],
+      "failure": []
+    }
+  }
+]

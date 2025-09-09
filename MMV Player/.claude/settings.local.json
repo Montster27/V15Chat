@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(npx create-tauri-app:*)",
+      "Bash(mv:*)",
+      "Bash(rmdir:*)",
+      "Bash(npm install)",
+      "Bash(npm run tauri:dev:*)",
+      "Bash(npm run tauri ios:*)",
+      "Bash(npm run tauri:ios:*)",
+      "Bash(npx tauri ios build:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run dev:*)",
+      "Bash(npm run build:*)",
+      "Read(//Users/montysharma/v15Chat/**)",
+      "Bash(chmod:*)",
+      "Bash(npx tsc:*)",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm run:*)",
+      "Bash(grep:*)",
+      "Bash(pnpm build:*)",
+      "Bash(pnpm add:*)",
+      "Bash(tsx scripts/harness/goldenTrace.ts:*)",
+      "Bash(npx tsx:*)",
+      "Bash(npm run qa:preflight:*)",
+      "Bash(timeout 10s npm run qa:preflight)",
+      "Bash(gtimeout 10s npm run qa:preflight)",
+      "Bash(npm run qa:*)",
+      "Bash(timeout 45s npm run tauri:dev)",
+      "Bash(gtimeout:*)",
+      "Bash(cargo:*)",
+      "mcp__zen__debug",
+      "WebSearch"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

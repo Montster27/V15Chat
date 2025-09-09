@@ -1,0 +1,368 @@
+#!/usr/bin/env tsx
+/**
+ * Save/Load Stress Test Harness
+ * 
+ * Tests save/load functionality under stress to detect state drift
+ * and serialization/deserialization issues.
+ */
+
+import { createHash } from 'crypto';
+import { GameEngine } from '@mmv/runtime-core';
+import type { ContentBundle, GameState } from '@mmv/runtime-core';
+import type { SaveStateBlob } from '../../src/services/database';
+
+interface StressTestResult {
+  iteration: number;
+  stateHash: string;
+  saveSuccess: boolean;
+  loadSuccess: boolean;
+  hashMatch: boolean;
+  error?: string;
+}
+
+class SaveLoadStressHarness {
+  private engine: GameEngine;
+  private bundle: ContentBundle;
+  private seed: number;
+  private mockSaveService: MockSaveService;
+
+  constructor(seed: number = 54321) {
+    this.seed = seed;
+    this.engine = new GameEngine({
+      debugMode: false, // Reduce noise during stress testing
+      autoSave: false,
+      strictMode: true,
+      trackHistory: true,
+      profileId: 1,
+      autosaveSlot: 0
+    });
+    
+    this.mockSaveService = new MockSaveService();
+    this.bundle = this.createStressTestBundle();
+    
+    // Seed deterministic RNG
+    this.seededRandom(seed);
+  }
+
+  /**
+   * Simple seeded RNG for deterministic behavior
+   */
+  private seededRandom(seed: number) {
+    let currentSeed = seed;
+    Math.random = function() {
+      currentSeed = (currentSeed * 9301 + 49297) % 233280;
+      return currentSeed / 233280;
+    };
+  }
+
+  /**
+   * Create a more complex bundle for stress testing
+   */
+  private createStressTestBundle(): ContentBundle {
+    const storylets = [];
+    const choices = [];
+    
+    // Generate a chain of storylets for stress testing
+    for (let i = 0; i < 20; i++) {
+      storylets.push({
+        id: `stress_${i}`,
+        title: `Stress Test ${i}`,
+        content: `This is stress test storylet ${i}. Various flags and state changes occur here.`,
+        arcId: 'stress_arc',
+        choices: i < 19 ? [`choice_${i}_0`, `choice_${i}_1`] : [],
+        effects: [
+          { type: 'set_flag', flag: `step_${i}`, value: true },
+          { type: 'increment_flag', flag: 'step_counter', value: 1 }
+        ],
+        requirements: [],
+        clueRefs: i % 5 === 0 ? [`clue_${Math.floor(i / 5)}`] : []
+      });
+
+      if (i < 19) {
+        // Two choices per storylet (except the last)
+        choices.push({
+          id: `choice_${i}_0`,
+          text: `Option A from ${i}`,
+          targetStorylet: `stress_${i + 1}`,
+          requirements: [],
+          effects: [{ type: 'set_flag', flag: `chose_a_${i}`, value: true }]
+        });
+
+        choices.push({
+          id: `choice_${i}_1`,
+          text: `Option B from ${i}`,
+          targetStorylet: `stress_${i + 1}`,
+          requirements: [],
+          effects: [{ type: 'set_flag', flag: `chose_b_${i}`, value: true }]
+        });
+      }
+    }
+
+    return {
+      manifest: {
+        id: 'stress-test-bundle',
+        name: 'Stress Test Bundle',
+        description: 'Bundle designed for save/load stress testing',
+        version: '1.0.0',
+        buildId: 'stress-v1',
+        entryStorylet: 'stress_0'
+      },
+      arcs: [
+        {
+          id: 'stress_arc',
+          name: 'Stress Test Arc',
+          description: 'Linear progression for stress testing',
+          storylets: storylets.map(s => s.id)
+        }
+      ],
+      storylets,
+      choices,
+      clues: Array.from({ length: 4 }, (_, i) => ({
+        id: `clue_${i}`,
+        name: `Stress Clue ${i}`,
+        description: `This is clue ${i} for stress testing`,
+        category: 'stress',
+        hints: [`Hint for clue ${i}`]
+      })),
+      minigames: []
+    };
+  }
+
+  /**
+   * Calculate a stable hash of the game state
+   */
+  private calculateStateHash(gameState: GameState): string {
+    // Create a stable representation of the game state
+    const stableState = {
+      currentStorylet: gameState.currentStorylet,
+      currentArc: gameState.currentArc,
+      completedArcs: [...gameState.completedArcs].sort(),
+      discoveredClues: [...gameState.discoveredClues].sort(),
+      flags: Object.keys(gameState.flags).sort().reduce((acc, key) => {
+        acc[key] = gameState.flags[key];
+        return acc;
+      }, {} as Record<string, any>),
+      completedMinigames: [...gameState.completedMinigames].sort(),
+      unlockedStorylets: [...gameState.unlockedStorylets].sort(),
+      history: [...gameState.history],
+      saveTimestamp: gameState.saveTimestamp // Include timestamp for drift detection
+    };
+
+    const stableJson = JSON.stringify(stableState, null, 0);
+    return createHash('sha256').update(stableJson).digest('hex').substring(0, 16);
+  }
+
+  /**
+   * Get deterministic choice for stress testing
+   */
+  private getDeterministicChoice(iteration: number): string {
+    const currentState = this.engine.getCurrentState();
+    const currentStorylet = currentState.gameState.currentStorylet;
+    
+    if (!currentStorylet) {
+      throw new Error('No current storylet available for choice');
+    }
+
+    // Find storylet index
+    const match = currentStorylet.match(/stress_(\d+)/);
+    if (!match) {
+      throw new Error(`Unexpected storylet format: ${currentStorylet}`);
+    }
+    
+    const storyletIndex = parseInt(match[1]);
+    const choiceIndex = iteration % 2; // Alternate between choices
+    
+    return `choice_${storyletIndex}_${choiceIndex}`;
+  }
+
+  /**
+   * Run the stress test
+   */
+  async runStressTest(iterations: number = 100): Promise<StressTestResult[]> {
+    console.log(`🔄 Starting save/load stress test with ${iterations} iterations...`);
+    
+    // Initialize engine with stress test bundle
+    const loadResult = this.engine.initialize(this.bundle);
+    if (!loadResult.success) {
+      throw new Error(`Failed to load stress test bundle: ${loadResult.errors.join(', ')}`);
+    }
+
+    const results: StressTestResult[] = [];
+    let baselineHash: string | null = null;
+
+    for (let i = 0; i < iterations; i++) {
+      try {
+        // Get current state hash before save/load
+        const currentState = this.engine.getCurrentState();
+        const preHash = this.calculateStateHash(currentState.gameState);
+        
+        if (baselineHash === null) {
+          baselineHash = preHash;
+        }
+
+        // Create save state blob
+        const saveStateBlob: SaveStateBlob = {
+          gameState: {
+            currentStorylet: currentState.gameState.currentStorylet,
+            currentArc: currentState.gameState.currentArc,
+            completedArcs: currentState.gameState.completedArcs,
+            discoveredClues: currentState.gameState.discoveredClues,
+            flags: currentState.gameState.flags,
+            completedMinigames: currentState.gameState.completedMinigames,
+            unlockedStorylets: currentState.gameState.unlockedStorylets,
+            history: currentState.gameState.history,
+            saveTimestamp: new Date().toISOString()
+          },
+          metadata: {
+            version: '1.0.0',
+            timestamp: new Date().toISOString(),
+            contentBundleId: this.bundle.manifest.id
+          }
+        };
+
+        // Save state
+        const saveSuccess = await this.mockSaveService.saveSlot(1, 0, `Stress Test ${i}`, false, saveStateBlob);
+
+        // Load state
+        const loadedData = await this.mockSaveService.loadSlot(1, 0);
+        const loadSuccess = loadedData !== null;
+
+        let postHash: string = preHash;
+        let hashMatch = true;
+
+        if (loadSuccess && loadedData) {
+          // Apply loaded state to engine (simplified for testing)
+          postHash = this.calculateStateHash(loadedData.state.gameState);
+          hashMatch = preHash === postHash;
+        }
+
+        results.push({
+          iteration: i + 1,
+          stateHash: preHash,
+          saveSuccess,
+          loadSuccess,
+          hashMatch,
+          error: !saveSuccess ? 'Save failed' : !loadSuccess ? 'Load failed' : !hashMatch ? 'Hash mismatch' : undefined
+        });
+
+        // Make a deterministic choice to advance state
+        if (currentState.gameState.currentStorylet !== 'stress_19') { // Not at the end
+          const choiceId = this.getDeterministicChoice(i);
+          const navResult = this.engine.makeChoice(choiceId);
+          
+          if (!navResult.success) {
+            console.warn(`Warning: Navigation failed at iteration ${i + 1}: ${navResult.errors.join(', ')}`);
+          }
+        }
+
+        // Progress indicator
+        if ((i + 1) % 10 === 0) {
+          console.log(`  ✅ Completed ${i + 1}/${iterations} iterations`);
+        }
+
+      } catch (error) {
+        results.push({
+          iteration: i + 1,
+          stateHash: 'error',
+          saveSuccess: false,
+          loadSuccess: false,
+          hashMatch: false,
+          error: error instanceof Error ? error.message : String(error)
+        });
+      }
+    }
+
+    return results;
+  }
+
+  /**
+   * Analyze stress test results
+   */
+  analyzeResults(results: StressTestResult[]): { passed: boolean; summary: string } {
+    const totalIterations = results.length;
+    const saveFailures = results.filter(r => !r.saveSuccess).length;
+    const loadFailures = results.filter(r => !r.loadSuccess).length;
+    const hashMismatches = results.filter(r => !r.hashMatch).length;
+    const totalErrors = results.filter(r => r.error).length;
+
+    const passed = totalErrors === 0;
+
+    const summary = [
+      `Save/Load Stress Test Results:`,
+      `  Total iterations: ${totalIterations}`,
+      `  Save failures: ${saveFailures}`,
+      `  Load failures: ${loadFailures}`,
+      `  Hash mismatches: ${hashMismatches}`,
+      `  Total errors: ${totalErrors}`,
+      `  Success rate: ${((totalIterations - totalErrors) / totalIterations * 100).toFixed(1)}%`
+    ].join('\n');
+
+    return { passed, summary };
+  }
+}
+
+/**
+ * Mock SaveService for testing without database dependencies
+ */
+class MockSaveService {
+  private storage = new Map<string, SaveStateBlob>();
+
+  async saveSlot(profileId: number, slot: number, label: string, isAuto: boolean, state: SaveStateBlob): Promise<boolean> {
+    try {
+      const key = `${profileId}-${slot}`;
+      // Deep clone to simulate serialization/deserialization
+      const serialized = JSON.stringify(state);
+      const deserialized = JSON.parse(serialized);
+      this.storage.set(key, deserialized);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async loadSlot(profileId: number, slot: number): Promise<{ state: SaveStateBlob } | null> {
+    const key = `${profileId}-${slot}`;
+    const state = this.storage.get(key);
+    return state ? { state } : null;
+  }
+}
+
+async function main() {
+  const iterations = process.argv.includes('--quick') ? 10 : 100;
+  
+  try {
+    const harness = new SaveLoadStressHarness(54321);
+    const results = await harness.runStressTest(iterations);
+    const analysis = harness.analyzeResults(results);
+    
+    console.log('\n' + analysis.summary);
+    
+    if (analysis.passed) {
+      console.log('✅ Save/Load stress test PASSED');
+      process.exit(0);
+    } else {
+      console.log('❌ Save/Load stress test FAILED');
+      
+      // Show first few errors
+      const errorResults = results.filter(r => r.error).slice(0, 5);
+      if (errorResults.length > 0) {
+        console.log('\nFirst few errors:');
+        errorResults.forEach(result => {
+          console.log(`  Iteration ${result.iteration}: ${result.error}`);
+        });
+      }
+      
+      process.exit(1);
+    }
+  } catch (error) {
+    console.error('❌ Save/Load stress test harness failed:', error);
+    process.exit(1);
+  }
+}
+
+// ESM module check
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch(console.error);
+}
+
+export { SaveLoadStressHarness, StressTestResult };

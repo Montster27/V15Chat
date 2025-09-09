@@ -22,6 +22,8 @@ type SLState = {
   setChoiceArc: (storyletId:string, choiceId:string, arcId:string|null)=>Promise<void>;
 
   createTargetForChoice: (storyletId:string, choiceId:string)=>Promise<string>;
+  // Selectors for publishing
+  getAllStorylets: () => Promise<Storylet[]>;
 };
 
 export const useStorylets = create<SLState>((set,get)=>({
@@ -197,5 +199,9 @@ export const useStorylets = create<SLState>((set,get)=>({
       selectedId: s.id
     });
     return id;
+  },
+  // Selectors for publishing
+  getAllStorylets: async () => {
+    return await db.storylets.toArray();
   },
 }));

@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "timestamp": "2025-01-05T10:00:00.000Z",
+  "bundleId": "demo-qa-bundle",
+  "seed": 12345,
+  "steps": [
+    {
+      "storyletId": "start",
+      "choiceText": "Take the left path",
+      "nextStoryletId": "choice1",
+      "step": 1
+    },
+    {
+      "storyletId": "choice1",
+      "choiceText": "Explore the grove",
+      "nextStoryletId": "end",
+      "step": 2
+    }
+  ]
+}

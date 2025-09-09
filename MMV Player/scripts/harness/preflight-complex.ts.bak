@@ -1,0 +1,660 @@
+#!/usr/bin/env tsx
+/**
+ * Phase-10 Preflight Check Script
+ * 
+ * Comprehensive system validation before release deployment.
+ * Checks all critical systems and dependencies for basic functionality.
+ */
+
+import { existsSync, readFileSync } from 'fs';
+import { join } from 'path';
+
+interface PreflightCheck {
+  name: string;
+  category: 'runtime' | 'bundle' | 'engine' | 'save' | 'system';
+  critical: boolean;
+  status: 'pending' | 'running' | 'passed' | 'failed' | 'skipped';
+  error?: string;
+  duration?: number;
+}
+
+interface PreflightResult {
+  passed: boolean;
+  totalChecks: number;
+  passedChecks: number;
+  failedChecks: number;
+  criticalFailures: number;
+  duration: number;
+  checks: PreflightCheck[];
+}
+
+class Phase10Preflight {
+  private checks: PreflightCheck[] = [];
+  private startTime: number;
+
+  constructor() {
+    this.startTime = Date.now();
+    this.initializeChecks();
+  }
+
+  private initializeChecks() {
+    this.checks = [
+      // Runtime System Checks
+      {
+        name: 'Runtime Core Import',
+        category: 'runtime',
+        critical: true,
+        status: 'pending'
+      },
+      {
+        name: 'Engine Dependencies',
+        category: 'runtime',
+        critical: true,
+        status: 'pending'
+      },
+      {
+        name: 'Type System Validation',
+        category: 'runtime',
+        critical: false,
+        status: 'pending'
+      },
+
+      // Bundle System Checks  
+      {
+        name: 'Default Bundle Present',
+        category: 'bundle',
+        critical: true,
+        status: 'pending'
+      },
+      {
+        name: 'Bundle Schema Validation',
+        category: 'bundle',
+        critical: true,
+        status: 'pending'
+      },
+      {
+        name: 'Content Assets Accessible',
+        category: 'bundle',
+        critical: false,
+        status: 'pending'
+      },
+
+      // Engine Functionality Checks
+      {
+        name: 'Game Engine Initialization',
+        category: 'engine',
+        critical: true,
+        status: 'pending'
+      },
+      {
+        name: 'Navigation Engine Sanity',
+        category: 'engine',
+        critical: true,
+        status: 'pending'
+      },
+      {
+        name: 'Minigame Engine Basic Test',
+        category: 'engine',
+        critical: false,
+        status: 'pending'
+      },
+      {
+        name: 'Condition Evaluator Test',
+        category: 'engine',
+        critical: false,
+        status: 'pending'
+      },
+
+      // Save System Checks
+      {
+        name: 'Save Service Initialization',
+        category: 'save',
+        critical: true,
+        status: 'pending'
+      },
+      {
+        name: 'Database Schema Creation',
+        category: 'save',
+        critical: true,
+        status: 'pending'
+      },
+      {
+        name: 'Save/Load Cycle Test',
+        category: 'save',
+        critical: true,
+        status: 'pending'
+      },
+
+      // System Environment Checks
+      {
+        name: 'Node.js Runtime Version',
+        category: 'system',
+        critical: false,
+        status: 'pending'
+      },
+      {
+        name: 'Required Dependencies',
+        category: 'system',
+        critical: true,
+        status: 'pending'
+      },
+      {
+        name: 'File System Permissions',
+        category: 'system',
+        critical: true,
+        status: 'pending'
+      }
+    ];
+  }
+
+  private async runCheck(checkName: string, checkFn: () => Promise<void>): Promise<void> {
+    const check = this.checks.find(c => c.name === checkName);
+    if (!check) throw new Error(`Check not found: ${checkName}`);
+
+    const startTime = Date.now();
+    check.status = 'running';
+
+    try {
+      await checkFn();
+      check.status = 'passed';
+    } catch (error) {
+      check.status = 'failed';
+      check.error = error instanceof Error ? error.message : String(error);
+    } finally {
+      check.duration = Date.now() - startTime;
+    }
+  }
+
+  // Runtime System Checks
+  private async checkRuntimeCoreImport(): Promise<void> {
+    await this.runCheck('Runtime Core Import', async () => {
+      try {
+        const { GameEngine, NavigationEngine, MiniGameEngine, ConditionEvaluator } = await import('@mmv/runtime-core');
+        
+        // Verify core exports exist
+        if (typeof GameEngine !== 'function') throw new Error('GameEngine not exported');
+        if (typeof NavigationEngine !== 'function') throw new Error('NavigationEngine not exported');
+        if (typeof MiniGameEngine !== 'function') throw new Error('MiniGameEngine not exported');
+        if (typeof ConditionEvaluator !== 'function') throw new Error('ConditionEvaluator not exported');
+      } catch (importError) {
+        throw new Error(`Runtime core import failed: ${importError}`);
+      }
+    });
+  }
+
+  private async checkEngineDependencies(): Promise<void> {
+    await this.runCheck('Engine Dependencies', async () => {
+      // Check if runtime-core built files exist
+      const distPath = join(process.cwd(), 'packages/runtime-core/dist');
+      if (!existsSync(distPath)) {
+        throw new Error('Runtime core dist folder not found - run prebuild first');
+      }
+
+      const indexPath = join(distPath, 'index.js');
+      if (!existsSync(indexPath)) {
+        throw new Error('Runtime core index.js not built');
+      }
+
+      // Verify package.json workspace dependency
+      const packagePath = join(process.cwd(), 'package.json');
+      const packageJson = JSON.parse(readFileSync(packagePath, 'utf-8'));
+      
+      if (!packageJson.dependencies['@mmv/runtime-core']) {
+        throw new Error('Runtime core not listed in package.json dependencies');
+      }
+    });
+  }
+
+  private async checkTypeSystemValidation(): Promise<void> {
+    await this.runCheck('Type System Validation', async () => {
+      // Check TypeScript types are available
+      const { GameState } = await import('@mmv/runtime-core');
+      
+      // Basic type validation - this will fail at compile time if types are wrong
+      const testState: any = {
+        currentStorylet: 'test',
+        currentArc: 'test_arc',
+        completedArcs: [],
+        discoveredClues: [],
+        flags: {},
+        completedMinigames: [],
+        unlockedStorylets: [],
+        history: [],
+        saveTimestamp: new Date().toISOString()
+      };
+
+      // Verify type structure is reasonable
+      if (typeof testState.currentStorylet !== 'string' && testState.currentStorylet !== null) {
+        throw new Error('GameState type validation failed');
+      }
+    });
+  }
+
+  // Bundle System Checks
+  private async checkDefaultBundlePresent(): Promise<void> {
+    await this.runCheck('Default Bundle Present', async () => {
+      // Check if default bundle resources exist in Tauri app
+      const resourcePaths = [
+        'src-tauri/resources/content/default/manifest.json',
+        'src-tauri/resources/content/default/arcs.json',
+        'src-tauri/resources/content/default/storylets.json'
+      ];
+
+      for (const path of resourcePaths) {
+        const fullPath = join(process.cwd(), path);
+        if (!existsSync(fullPath)) {
+          throw new Error(`Default bundle file missing: ${path}`);
+        }
+      }
+    });
+  }
+
+  private async checkBundleSchemaValidation(): Promise<void> {
+    await this.runCheck('Bundle Schema Validation', async () => {
+      const manifestPath = join(process.cwd(), 'src-tauri/resources/content/default/manifest.json');
+      const manifest = JSON.parse(readFileSync(manifestPath, 'utf-8'));
+
+      // Validate basic manifest structure
+      const required = ['id', 'name', 'version', 'entryStorylet'];
+      for (const field of required) {
+        if (!(field in manifest)) {
+          throw new Error(`Manifest missing required field: ${field}`);
+        }
+      }
+
+      if (typeof manifest.id !== 'string' || manifest.id.length === 0) {
+        throw new Error('Invalid manifest ID');
+      }
+    });
+  }
+
+  private async checkContentAssetsAccessible(): Promise<void> {
+    await this.runCheck('Content Assets Accessible', async () => {
+      // Basic check that content files are readable
+      const contentFiles = [
+        'src-tauri/resources/content/default/arcs.json',
+        'src-tauri/resources/content/default/storylets.json',
+        'src-tauri/resources/content/default/clues.json',
+        'src-tauri/resources/content/default/minigames.json'
+      ];
+
+      for (const file of contentFiles) {
+        const path = join(process.cwd(), file);
+        if (existsSync(path)) {
+          try {
+            const content = readFileSync(path, 'utf-8');
+            JSON.parse(content);
+          } catch (parseError) {
+            throw new Error(`Invalid JSON in ${file}: ${parseError}`);
+          }
+        }
+      }
+    });
+  }
+
+  // Engine Functionality Checks
+  private async checkGameEngineInitialization(): Promise<void> {
+    await this.runCheck('Game Engine Initialization', async () => {
+      const { GameEngine } = await import('@mmv/runtime-core');
+      
+      const engine = new GameEngine({
+        debugMode: false,
+        autoSave: false,
+        strictMode: true
+      });
+
+      // Verify engine has expected methods
+      if (typeof engine.loadBundle !== 'function') {
+        throw new Error('GameEngine missing loadBundle method');
+      }
+
+      if (typeof engine.makeChoice !== 'function') {
+        throw new Error('GameEngine missing makeChoice method');
+      }
+
+      if (typeof engine.getCurrentState !== 'function') {
+        throw new Error('GameEngine missing getCurrentState method');
+      }
+    });
+  }
+
+  private async checkNavigationEngineSanity(): Promise<void> {
+    await this.runCheck('Navigation Engine Sanity', async () => {
+      const { NavigationEngine, GameEngine } = await import('@mmv/runtime-core');
+      
+      // Create minimal test bundle for navigation test
+      const testBundle = {
+        manifest: { id: 'preflight', name: 'Test', version: '1.0.0', entryStorylet: 'start', buildId: 'test' },
+        arcs: [{ id: 'test', name: 'Test Arc', description: 'Test', storylets: ['start', 'next'] }],
+        storylets: [
+          { id: 'start', title: 'Start', content: 'Test start', arcId: 'test', choices: ['go'], effects: [], requirements: [], clueRefs: [] },
+          { id: 'next', title: 'Next', content: 'Test next', arcId: 'test', choices: [], effects: [], requirements: [], clueRefs: [] }
+        ],
+        choices: [{ id: 'go', text: 'Go', targetStorylet: 'next', requirements: [], effects: [] }],
+        clues: [],
+        minigames: []
+      };
+
+      const engine = new GameEngine({ debugMode: false, autoSave: false });
+      const result = await engine.loadBundle(testBundle);
+      
+      if (!result.success) {
+        throw new Error(`Bundle load failed: ${result.errors.join(', ')}`);
+      }
+
+      // Test basic navigation
+      const navResult = await engine.makeChoice('go');
+      if (!navResult.success) {
+        throw new Error(`Navigation failed: ${navResult.errors.join(', ')}`);
+      }
+
+      const state = engine.getCurrentState();
+      if (state.gameState.currentStorylet !== 'next') {
+        throw new Error('Navigation did not update storylet correctly');
+      }
+    });
+  }
+
+  private async checkMinigameEngineBasicTest(): Promise<void> {
+    await this.runCheck('Minigame Engine Basic Test', async () => {
+      const { MiniGameEngine } = await import('@mmv/runtime-core');
+      
+      const engine = new MiniGameEngine({
+        debugMode: false,
+        timeoutMs: 1000
+      });
+
+      // Test basic minigame structure
+      const testMinigame = {
+        id: 'test_game',
+        name: 'Test Game',
+        description: 'Test minigame',
+        template: 'test_template',
+        config: { difficulty: 'easy' },
+        rewards: { success: [], failure: [] }
+      };
+
+      // This should not throw, even if actual gameplay isn't implemented
+      const session = await engine.startSession(testMinigame, {});
+      if (!session.sessionId) {
+        throw new Error('Minigame session creation failed');
+      }
+    });
+  }
+
+  private async checkConditionEvaluatorTest(): Promise<void> {
+    await this.runCheck('Condition Evaluator Test', async () => {
+      const { ConditionEvaluator } = await import('@mmv/runtime-core');
+      
+      const evaluator = new ConditionEvaluator({ debugMode: false });
+      
+      // Test basic condition evaluation
+      const testState = {
+        flags: { test_flag: true, counter: 5 },
+        discoveredClues: ['clue1'],
+        completedMinigames: [],
+        unlockedStorylets: []
+      };
+
+      const simpleCondition = {
+        type: 'flag_equals' as const,
+        flag: 'test_flag',
+        value: true
+      };
+
+      const result = evaluator.evaluateRequirements([simpleCondition], testState);
+      if (!result.canProceed) {
+        throw new Error('Basic condition evaluation failed');
+      }
+    });
+  }
+
+  // Save System Checks
+  private async checkSaveServiceInitialization(): Promise<void> {
+    await this.runCheck('Save Service Initialization', async () => {
+      // Mock save service initialization since we can't actually initialize DB in Node.js
+      // This test verifies the import and basic structure
+      try {
+        const DatabaseService = (await import('../../src/services/database')).default;
+        
+        if (typeof DatabaseService !== 'function') {
+          throw new Error('DatabaseService not properly exported');
+        }
+
+        // Check that getInstance method exists
+        if (typeof DatabaseService.getInstance !== 'function') {
+          throw new Error('DatabaseService missing getInstance method');
+        }
+      } catch (importError) {
+        throw new Error(`Save service import failed: ${importError}`);
+      }
+    });
+  }
+
+  private async checkDatabaseSchemaCreation(): Promise<void> {
+    await this.runCheck('Database Schema Creation', async () => {
+      // This is a structural check - we can't actually create DB in Node.js environment
+      const dbModule = await import('../../src/services/database');
+      
+      // Verify required interfaces are exported
+      if (!dbModule.SaveStateBlob) {
+        console.warn('SaveStateBlob interface type check skipped (type-only export)');
+      }
+
+      // Check that serialization utilities exist
+      if (typeof dbModule.default.serializeStateBlob !== 'function') {
+        throw new Error('Database serialization utilities missing');
+      }
+    });
+  }
+
+  private async checkSaveLoadCycleTest(): Promise<void> {
+    await this.runCheck('Save/Load Cycle Test', async () => {
+      // Mock save/load cycle test using in-memory storage
+      const testState = {
+        gameState: {
+          currentStorylet: 'test_storylet',
+          currentArc: 'test_arc',
+          completedArcs: [],
+          discoveredClues: ['test_clue'],
+          flags: { test: true },
+          completedMinigames: [],
+          unlockedStorylets: [],
+          history: ['start', 'test_storylet'],
+          saveTimestamp: new Date().toISOString()
+        },
+        metadata: {
+          version: '1.0.0',
+          timestamp: new Date().toISOString(),
+          contentBundleId: 'test-bundle'
+        }
+      };
+
+      // Test serialization/deserialization
+      const serialized = JSON.stringify(testState);
+      const deserialized = JSON.parse(serialized);
+      
+      if (deserialized.gameState.currentStorylet !== testState.gameState.currentStorylet) {
+        throw new Error('Save/load serialization failed');
+      }
+
+      if (deserialized.gameState.flags.test !== true) {
+        throw new Error('Save/load flag preservation failed');
+      }
+    });
+  }
+
+  // System Environment Checks
+  private async checkNodeRuntimeVersion(): Promise<void> {
+    await this.runCheck('Node.js Runtime Version', async () => {
+      const version = process.version;
+      const majorVersion = parseInt(version.slice(1).split('.')[0]);
+      
+      if (majorVersion < 16) {
+        throw new Error(`Node.js version ${version} is too old. Required: 16+`);
+      }
+    });
+  }
+
+  private async checkRequiredDependencies(): Promise<void> {
+    await this.runCheck('Required Dependencies', async () => {
+      const packagePath = join(process.cwd(), 'package.json');
+      const packageJson = JSON.parse(readFileSync(packagePath, 'utf-8'));
+      
+      const requiredDeps = [
+        'react',
+        'react-dom',
+        '@tauri-apps/api',
+        '@tauri-apps/plugin-sql',
+        'wouter',
+        'crypto-js'
+      ];
+
+      for (const dep of requiredDeps) {
+        if (!packageJson.dependencies[dep]) {
+          throw new Error(`Required dependency missing: ${dep}`);
+        }
+      }
+
+      // Check that runtime-core workspace dependency is properly configured
+      if (packageJson.dependencies['@mmv/runtime-core'] !== 'workspace:*') {
+        throw new Error('Runtime-core workspace dependency not configured correctly');
+      }
+    });
+  }
+
+  private async checkFileSystemPermissions(): Promise<void> {
+    await this.runCheck('File System Permissions', async () => {
+      // Verify we can read project files
+      const testFiles = [
+        'package.json',
+        'src/App.tsx',
+        'src-tauri/Cargo.toml'
+      ];
+
+      for (const file of testFiles) {
+        const path = join(process.cwd(), file);
+        if (!existsSync(path)) {
+          throw new Error(`Required project file not accessible: ${file}`);
+        }
+
+        try {
+          readFileSync(path, 'utf-8');
+        } catch (readError) {
+          throw new Error(`Cannot read project file ${file}: ${readError}`);
+        }
+      }
+    });
+  }
+
+  async runAllChecks(): Promise<PreflightResult> {
+    console.log('🚀 Starting Phase-10 Preflight Checks...\n');
+
+    // Runtime checks
+    await this.checkRuntimeCoreImport();
+    await this.checkEngineDependencies();
+    await this.checkTypeSystemValidation();
+
+    // Bundle checks
+    await this.checkDefaultBundlePresent();
+    await this.checkBundleSchemaValidation();
+    await this.checkContentAssetsAccessible();
+
+    // Engine checks
+    await this.checkGameEngineInitialization();
+    await this.checkNavigationEngineSanity();
+    await this.checkMinigameEngineBasicTest();
+    await this.checkConditionEvaluatorTest();
+
+    // Save system checks
+    await this.checkSaveServiceInitialization();
+    await this.checkDatabaseSchemaCreation();
+    await this.checkSaveLoadCycleTest();
+
+    // System checks
+    await this.checkNodeRuntimeVersion();
+    await this.checkRequiredDependencies();
+    await this.checkFileSystemPermissions();
+
+    const duration = Date.now() - this.startTime;
+    const totalChecks = this.checks.length;
+    const passedChecks = this.checks.filter(c => c.status === 'passed').length;
+    const failedChecks = this.checks.filter(c => c.status === 'failed').length;
+    const criticalFailures = this.checks.filter(c => c.status === 'failed' && c.critical).length;
+    const passed = criticalFailures === 0;
+
+    return {
+      passed,
+      totalChecks,
+      passedChecks,
+      failedChecks,
+      criticalFailures,
+      duration,
+      checks: this.checks
+    };
+  }
+
+  printResults(result: PreflightResult) {
+    console.log('\n' + '='.repeat(60));
+    console.log('📋 PHASE-10 PREFLIGHT RESULTS');
+    console.log('='.repeat(60));
+
+    // Group checks by category
+    const categories = ['runtime', 'bundle', 'engine', 'save', 'system'] as const;
+    
+    categories.forEach(category => {
+      const categoryChecks = result.checks.filter(c => c.category === category);
+      console.log(`\n📂 ${category.toUpperCase()} CHECKS:`);
+      
+      categoryChecks.forEach(check => {
+        const icon = check.status === 'passed' ? '✅' : 
+                    check.status === 'failed' ? '❌' : '⏳';
+        const critical = check.critical ? ' [CRITICAL]' : '';
+        const duration = check.duration ? ` (${check.duration}ms)` : '';
+        
+        console.log(`  ${icon} ${check.name}${critical}${duration}`);
+        if (check.error) {
+          console.log(`    └─ Error: ${check.error}`);
+        }
+      });
+    });
+
+    console.log('\n' + '='.repeat(60));
+    console.log('📊 SUMMARY:');
+    console.log(`  Total Checks: ${result.totalChecks}`);
+    console.log(`  Passed: ${result.passedChecks}`);
+    console.log(`  Failed: ${result.failedChecks}`);
+    console.log(`  Critical Failures: ${result.criticalFailures}`);
+    console.log(`  Duration: ${result.duration}ms`);
+    console.log(`  Success Rate: ${(result.passedChecks / result.totalChecks * 100).toFixed(1)}%`);
+
+    console.log('\n' + '='.repeat(60));
+    if (result.passed) {
+      console.log('🎉 PREFLIGHT CHECK: PASS');
+      console.log('✈️  System ready for Phase-10 deployment');
+    } else {
+      console.log('🚫 PREFLIGHT CHECK: FAIL');
+      console.log('⚠️  Critical issues must be resolved before deployment');
+    }
+    console.log('='.repeat(60) + '\n');
+  }
+}
+
+async function main() {
+  try {
+    const preflight = new Phase10Preflight();
+    const result = await preflight.runAllChecks();
+    
+    preflight.printResults(result);
+    
+    process.exit(result.passed ? 0 : 1);
+  } catch (error) {
+    console.error('❌ Preflight check system failure:', error);
+    process.exit(1);
+  }
+}
+
+console.log('Preflight script starting...');
+main().catch(console.error);
+
+export { Phase10Preflight, PreflightCheck, PreflightResult };

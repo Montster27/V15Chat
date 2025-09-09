@@ -23,8 +23,11 @@ export interface PublishResult {
 
 /**
  * Export all Interactive Fiction content to the game directory
+ * @deprecated This legacy export function writes to hardcoded paths. Use PublishService instead.
  */
 export async function publishToGame(): Promise<PublishResult> {
+  console.warn('⚠️ publishToGame() is DEPRECATED. Use PublishService.createBundle() instead for proper bundle management.');
+  
   try {
     console.log('🚀 Starting content export...');
     

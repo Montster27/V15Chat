@@ -1,0 +1,26 @@
+[
+  {
+    "id": "welcome_puzzle",
+    "name": "Welcome Puzzle",
+    "description": "A simple puzzle to demonstrate mini-game integration",
+    "type": "puzzle",
+    "difficulty": "easy",
+    "timeLimit": 60,
+    "maxAttempts": 3,
+    "config": {
+      "puzzleType": "pattern-match",
+      "correctPattern": ["A", "B", "C"]
+    },
+    "rewards": {
+      "success": [
+        {
+          "type": "add_clue",
+          "clue": "puzzle_solver",
+          "amount": 1
+        }
+      ],
+      "failure": []
+    },
+    "relatedStorylets": ["explore"]
+  }
+]

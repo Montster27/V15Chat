@@ -1,0 +1,44 @@
+[
+  {
+    "id": "forest-markings",
+    "name": "Strange Tree Markings",
+    "description": "Mysterious symbols carved into the bark of ancient trees. They seem to form a pattern, though their meaning remains unclear.",
+    "category": "observation",
+    "discoveredAt": null,
+    "relatedStorylets": ["first-choice"],
+    "relatedClues": ["glowing-runes"],
+    "hints": [
+      "The markings appear to be very old",
+      "They might be related to the forest's history",
+      "Similar symbols might appear elsewhere"
+    ]
+  },
+  {
+    "id": "glowing-runes",
+    "name": "Glowing Pedestal Runes", 
+    "description": "Ancient runes carved into a stone pedestal that glow with blue light when approached. The symbols match those seen on the forest trees.",
+    "category": "magic",
+    "discoveredAt": null,
+    "relatedStorylets": ["mystery-unfolds"],
+    "relatedClues": ["forest-markings"],
+    "hints": [
+      "The blue glow suggests magical properties",
+      "The runes connect to the tree markings",
+      "This pedestal might be a key to understanding the forest's secrets"
+    ]
+  },
+  {
+    "id": "path-convergence",
+    "name": "All Paths Lead Here",
+    "description": "Despite taking different routes through the forest, all paths seem to lead to the same clearing with the ancient pedestal.",
+    "category": "mystery",
+    "discoveredAt": null,
+    "relatedStorylets": ["chapter1-start"],
+    "relatedClues": [],
+    "hints": [
+      "The forest itself might be guiding travelers",
+      "This clearing holds special significance", 
+      "The convergence might not be coincidental"
+    ]
+  }
+]

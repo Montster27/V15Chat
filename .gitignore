@@ -1,6 +1,9 @@
 # Ignore zip files (often contain large binaries)
 *.zip
 
+# Ignore MMVGame-Tauri directory (contains large files and node_modules)
+MMVGame-Tauri/
+
 # Node modules
 node_modules/
 

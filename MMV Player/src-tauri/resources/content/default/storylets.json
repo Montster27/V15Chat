@@ -1,0 +1,83 @@
+[
+  {
+    "id": "start",
+    "title": "Welcome to MMV Interactive Fiction",
+    "content": "Welcome to the MMV Interactive Fiction Player! This is a sample story to demonstrate the basic features of the platform.\n\nYou find yourself in a digital realm where choices shape reality. What would you like to do?",
+    "arc": "welcome",
+    "requirements": [],
+    "effects": [
+      {
+        "type": "set_flag",
+        "flag": "started",
+        "value": true
+      }
+    ],
+    "choices": [
+      {
+        "id": "explore_choice",
+        "text": "Explore the interactive fiction system",
+        "targetStorylet": "explore",
+        "requirements": []
+      },
+      {
+        "id": "finish_choice", 
+        "text": "Skip to the end",
+        "targetStorylet": "finish",
+        "requirements": []
+      }
+    ]
+  },
+  {
+    "id": "explore",
+    "title": "Exploring the System",
+    "content": "Excellent choice! The MMV Interactive Fiction Player supports:\n\n• Rich narrative branching with conditions\n• Character progression and flags\n• Mini-games and interactive elements\n• Save/load functionality\n• Multiple story bundles\n\nYou've gained some experience exploring the system!",
+    "arc": "welcome",
+    "requirements": [],
+    "effects": [
+      {
+        "type": "set_flag",
+        "flag": "explored",
+        "value": true
+      },
+      {
+        "type": "add_clue",
+        "clue": "system_knowledge"
+      }
+    ],
+    "choices": [
+      {
+        "id": "continue_choice",
+        "text": "Continue to finish",
+        "targetStorylet": "finish",
+        "requirements": []
+      }
+    ]
+  },
+  {
+    "id": "finish",
+    "title": "Journey Complete",
+    "content": "Congratulations! You've completed your first experience with the MMV Interactive Fiction Player.\n\nThis was just a taste of what's possible. You can now:\n• Load other story bundles\n• Create your own interactive fiction\n• Save your progress across multiple stories\n\nThank you for trying MMV Interactive Fiction!",
+    "arc": "welcome", 
+    "requirements": [],
+    "effects": [
+      {
+        "type": "complete_arc",
+        "arc": "welcome"
+      }
+    ],
+    "choices": [
+      {
+        "id": "restart_choice",
+        "text": "Start over",
+        "targetStorylet": "start",
+        "requirements": []
+      },
+      {
+        "id": "end_choice",
+        "text": "End story",
+        "targetStorylet": null,
+        "requirements": []
+      }
+    ]
+  }
+]

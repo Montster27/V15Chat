@@ -1,0 +1,167 @@
+[
+  {
+    "id": "intro",
+    "title": "A New Beginning",
+    "content": "Welcome, traveler. You find yourself at the edge of a mysterious forest. Two paths stretch before you - one leads to the left through shadow and mist, the other to the right where sunlight dances through the leaves.",
+    "arc": "prologue",
+    "choices": [
+      {
+        "id": "go-left",
+        "text": "Take the shadowy path to the left",
+        "targetStorylet": "path-left",
+        "requirements": []
+      },
+      {
+        "id": "go-right", 
+        "text": "Follow the sunlit path to the right",
+        "targetStorylet": "path-right",
+        "requirements": []
+      },
+      {
+        "id": "examine-area",
+        "text": "Look around more carefully first",
+        "targetStorylet": "first-choice",
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": ["entry", "forest"]
+  },
+  {
+    "id": "first-choice",
+    "title": "Careful Observation",
+    "content": "You take a moment to study your surroundings more carefully. The forest seems ancient and alive with subtle sounds. You notice strange markings on some of the trees and catch glimpses of movement in the underbrush.",
+    "arc": "prologue",
+    "choices": [
+      {
+        "id": "go-left-informed",
+        "text": "Now take the shadowy path, feeling more prepared",
+        "targetStorylet": "path-left",
+        "requirements": []
+      },
+      {
+        "id": "go-right-informed",
+        "text": "Choose the sunlit path with greater confidence", 
+        "targetStorylet": "path-right",
+        "requirements": []
+      }
+    ],
+    "effects": [
+      {
+        "type": "add_clue",
+        "clue": "forest-markings"
+      }
+    ],
+    "requirements": [],
+    "tags": ["observation", "clue-discovery"]
+  },
+  {
+    "id": "path-left",
+    "title": "Into the Shadows",
+    "content": "The shadowy path leads you deeper into the forest. The air grows cooler and the sounds of the forest seem muffled here. You sense you're being watched, but when you look around, you see nothing.",
+    "arc": "prologue",
+    "choices": [
+      {
+        "id": "continue-forward",
+        "text": "Press forward into the darkness",
+        "targetStorylet": "chapter1-start",
+        "requirements": []
+      },
+      {
+        "id": "turn-back",
+        "text": "Turn back to the crossroads",
+        "targetStorylet": "intro",
+        "requirements": []
+      }
+    ],
+    "effects": [
+      {
+        "type": "set_flag",
+        "flag": "chose_shadow_path",
+        "value": true
+      }
+    ],
+    "requirements": [],
+    "tags": ["shadow", "mysterious"]
+  },
+  {
+    "id": "path-right", 
+    "title": "Following the Light",
+    "content": "The sunlit path is warm and welcoming. Birds chirp overhead and flowers bloom along the way. Yet something feels almost too perfect about this peaceful scene.",
+    "arc": "prologue",
+    "choices": [
+      {
+        "id": "enjoy-peace",
+        "text": "Relax and enjoy the peaceful journey",
+        "targetStorylet": "chapter1-start",
+        "requirements": []
+      },
+      {
+        "id": "stay-alert",
+        "text": "Remain cautious despite the beauty",
+        "targetStorylet": "chapter1-start", 
+        "requirements": []
+      }
+    ],
+    "effects": [
+      {
+        "type": "set_flag",
+        "flag": "chose_light_path", 
+        "value": true
+      }
+    ],
+    "requirements": [],
+    "tags": ["light", "peaceful", "suspicious"]
+  },
+  {
+    "id": "chapter1-start",
+    "title": "The Clearing",
+    "content": "Both paths converge at a circular clearing in the heart of the forest. In the center stands an ancient stone pedestal with mysterious runes carved into its surface.",
+    "arc": "chapter1",
+    "choices": [
+      {
+        "id": "examine-pedestal",
+        "text": "Examine the stone pedestal closely",
+        "targetStorylet": "mystery-unfolds",
+        "requirements": []
+      },
+      {
+        "id": "circle-clearing",
+        "text": "Walk around the perimeter of the clearing",
+        "targetStorylet": "mystery-unfolds",
+        "requirements": []
+      }
+    ],
+    "effects": [
+      {
+        "type": "complete_arc",
+        "arc": "prologue"
+      }
+    ],
+    "requirements": [],
+    "tags": ["convergence", "mystery", "ancient"]
+  },
+  {
+    "id": "mystery-unfolds",
+    "title": "Ancient Secrets",
+    "content": "As you approach the pedestal, the runes begin to glow with a soft blue light. You realize this is just the beginning of a much larger mystery...",
+    "arc": "chapter1", 
+    "choices": [
+      {
+        "id": "to-be-continued",
+        "text": "To be continued...",
+        "targetStorylet": null,
+        "requirements": []
+      }
+    ],
+    "effects": [
+      {
+        "type": "add_clue",
+        "clue": "glowing-runes"
+      }
+    ],
+    "requirements": [],
+    "tags": ["revelation", "magic", "cliffhanger"]
+  }
+]

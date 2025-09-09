@@ -1,0 +1,31 @@
+{
+  "name": "@mmv/runtime-core",
+  "version": "0.1.0",
+  "description": "Core runtime engines for MMV Interactive Fiction Player",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**/*"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "interactive-fiction",
+    "game-engine",
+    "storytelling",
+    "runtime"
+  ],
+  "author": "MMV Team",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  },
+  "peerDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

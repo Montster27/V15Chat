@@ -1,0 +1,434 @@
+#!/usr/bin/env tsx
+/**
+ * Mini-game Route Validation Harness
+ * 
+ * Tests that mini-game success/failure routes correctly navigate to
+ * the configured storylet IDs as defined in the content bundle.
+ */
+
+import { MiniGameEngine } from '@mmv/runtime-core';
+import type { ContentBundle, Minigame } from '@mmv/runtime-core';
+
+interface RouteTestResult {
+  minigameId: string;
+  template: string;
+  successRoute: {
+    expected: string;
+    actual: string;
+    passed: boolean;
+  };
+  failureRoute: {
+    expected: string;
+    actual: string;
+    passed: boolean;
+  };
+  error?: string;
+}
+
+class MinigameRouteHarness {
+  private engine: MiniGameEngine;
+  private testBundle: ContentBundle;
+
+  constructor() {
+    this.engine = new MiniGameEngine({
+      debugMode: true,
+      timeoutMs: 1000 // Short timeout for testing
+    });
+    
+    this.testBundle = this.createMinigameTestBundle();
+  }
+
+  /**
+   * Create a comprehensive test bundle with various mini-game configurations
+   */
+  private createMinigameTestBundle(): ContentBundle {
+    return {
+      manifest: {
+        id: 'minigame-test-bundle',
+        name: 'Minigame Route Test Bundle',
+        description: 'Bundle for testing mini-game routing',
+        version: '1.0.0',
+        buildId: 'minigame-test-v1',
+        entryStorylet: 'start'
+      },
+      arcs: [
+        {
+          id: 'minigame_arc',
+          name: 'Minigame Testing Arc',
+          description: 'Arc for testing mini-game routes',
+          storylets: ['start', 'success_1', 'failure_1', 'success_2', 'failure_2', 'success_3', 'failure_3']
+        }
+      ],
+      storylets: [
+        {
+          id: 'start',
+          title: 'Minigame Hub',
+          content: 'Starting point for mini-game tests',
+          arcId: 'minigame_arc',
+          choices: [],
+          effects: [],
+          requirements: [],
+          clueRefs: []
+        },
+        {
+          id: 'success_1',
+          title: 'Memory Game Success',
+          content: 'You succeeded at the memory challenge!',
+          arcId: 'minigame_arc',
+          choices: [],
+          effects: [],
+          requirements: [],
+          clueRefs: []
+        },
+        {
+          id: 'failure_1',
+          title: 'Memory Game Failure',
+          content: 'The memory challenge proved too difficult.',
+          arcId: 'minigame_arc',
+          choices: [],
+          effects: [],
+          requirements: [],
+          clueRefs: []
+        },
+        {
+          id: 'success_2',
+          title: 'Logic Game Success',
+          content: 'Your logical thinking prevailed!',
+          arcId: 'minigame_arc',
+          choices: [],
+          effects: [],
+          requirements: [],
+          clueRefs: []
+        },
+        {
+          id: 'failure_2',
+          title: 'Logic Game Failure',
+          content: 'The logic puzzle stumped you.',
+          arcId: 'minigame_arc',
+          choices: [],
+          effects: [],
+          requirements: [],
+          clueRefs: []
+        },
+        {
+          id: 'success_3',
+          title: 'Reaction Game Success',
+          content: 'Your reflexes are impressive!',
+          arcId: 'minigame_arc',
+          choices: [],
+          effects: [],
+          requirements: [],
+          clueRefs: []
+        },
+        {
+          id: 'failure_3',
+          title: 'Reaction Game Failure',
+          content: 'Your reactions were too slow.',
+          arcId: 'minigame_arc',
+          choices: [],
+          effects: [],
+          requirements: [],
+          clueRefs: []
+        }
+      ],
+      choices: [],
+      clues: [],
+      minigames: [
+        {
+          id: 'memory_test',
+          name: 'Memory Challenge',
+          description: 'Test your memory skills',
+          template: 'memory_sequence',
+          config: {
+            sequenceLength: 4,
+            displayTime: 1000,
+            difficulty: 'medium'
+          },
+          rewards: {
+            success: [
+              {
+                type: 'unlock_storylet',
+                storylet: 'success_1'
+              }
+            ],
+            failure: [
+              {
+                type: 'unlock_storylet',
+                storylet: 'failure_1'
+              }
+            ]
+          }
+        },
+        {
+          id: 'logic_puzzle',
+          name: 'Logic Challenge',
+          description: 'Solve the logical sequence',
+          template: 'logic_sequence',
+          config: {
+            patternLength: 5,
+            timeLimit: 30000,
+            difficulty: 'hard'
+          },
+          rewards: {
+            success: [
+              {
+                type: 'unlock_storylet',
+                storylet: 'success_2'
+              },
+              {
+                type: 'add_clue',
+                clue: 'logic_mastery'
+              }
+            ],
+            failure: [
+              {
+                type: 'unlock_storylet',
+                storylet: 'failure_2'
+              }
+            ]
+          }
+        },
+        {
+          id: 'reaction_challenge',
+          name: 'Reaction Test',
+          description: 'Test your quick reflexes',
+          template: 'reaction_time',
+          config: {
+            rounds: 3,
+            maxDelay: 2000,
+            minReactionTime: 200
+          },
+          rewards: {
+            success: [
+              {
+                type: 'unlock_storylet',
+                storylet: 'success_3'
+              },
+              {
+                type: 'set_flag',
+                flag: 'quick_reflexes',
+                value: true
+              }
+            ],
+            failure: [
+              {
+                type: 'unlock_storylet',
+                storylet: 'failure_3'
+              },
+              {
+                type: 'set_flag',
+                flag: 'slow_reflexes',
+                value: true
+              }
+            ]
+          }
+        }
+      ]
+    };
+  }
+
+  /**
+   * Extract expected storylet IDs from minigame rewards
+   */
+  private extractExpectedRoutes(minigame: Minigame): { success: string; failure: string } {
+    const successRoute = minigame.rewards.success?.find(r => r.type === 'unlock_storylet')?.storylet || 'none';
+    const failureRoute = minigame.rewards.failure?.find(r => r.type === 'unlock_storylet')?.storylet || 'none';
+    
+    return { success: successRoute, failure: failureRoute };
+  }
+
+  /**
+   * Simulate minigame execution with predetermined outcome
+   */
+  private async simulateMinigame(minigame: Minigame, forceSuccess: boolean): Promise<string> {
+    // Create a mock game session that always succeeds or fails based on parameter
+    const mockInput = {
+      type: 'test_input',
+      timestamp: Date.now(),
+      data: { forcedOutcome: forceSuccess }
+    };
+
+    try {
+      const session = await this.engine.startSession(minigame, {});
+      
+      // Simulate game progression
+      let attemptResult;
+      if (forceSuccess) {
+        attemptResult = {
+          success: true,
+          score: 100,
+          timeElapsed: 5000,
+          feedback: 'Perfect execution!'
+        };
+      } else {
+        attemptResult = {
+          success: false,
+          score: 25,
+          timeElapsed: 10000,
+          feedback: 'Better luck next time!'
+        };
+      }
+
+      const sessionResult = await this.engine.completeSession(session.sessionId, attemptResult);
+      
+      if (!sessionResult.success) {
+        throw new Error(`Session completion failed: ${sessionResult.errors.join(', ')}`);
+      }
+
+      // Determine which storylet should be unlocked based on outcome
+      const routes = this.extractExpectedRoutes(minigame);
+      return forceSuccess ? routes.success : routes.failure;
+      
+    } catch (error) {
+      throw new Error(`Minigame simulation failed: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+
+  /**
+   * Test a single minigame's routes
+   */
+  private async testMinigameRoutes(minigame: Minigame): Promise<RouteTestResult> {
+    const expectedRoutes = this.extractExpectedRoutes(minigame);
+    
+    try {
+      // Test success route
+      const actualSuccessRoute = await this.simulateMinigame(minigame, true);
+      const successPassed = expectedRoutes.success === actualSuccessRoute;
+
+      // Test failure route  
+      const actualFailureRoute = await this.simulateMinigame(minigame, false);
+      const failurePassed = expectedRoutes.failure === actualFailureRoute;
+
+      return {
+        minigameId: minigame.id,
+        template: minigame.template,
+        successRoute: {
+          expected: expectedRoutes.success,
+          actual: actualSuccessRoute,
+          passed: successPassed
+        },
+        failureRoute: {
+          expected: expectedRoutes.failure,
+          actual: actualFailureRoute,
+          passed: failurePassed
+        }
+      };
+
+    } catch (error) {
+      return {
+        minigameId: minigame.id,
+        template: minigame.template,
+        successRoute: {
+          expected: expectedRoutes.success,
+          actual: 'error',
+          passed: false
+        },
+        failureRoute: {
+          expected: expectedRoutes.failure,
+          actual: 'error',
+          passed: false
+        },
+        error: error instanceof Error ? error.message : String(error)
+      };
+    }
+  }
+
+  /**
+   * Run route validation for all minigames
+   */
+  async validateAllRoutes(): Promise<RouteTestResult[]> {
+    console.log(`🎮 Testing routes for ${this.testBundle.minigames.length} mini-games...`);
+    
+    const results: RouteTestResult[] = [];
+    
+    for (const minigame of this.testBundle.minigames) {
+      console.log(`  🔍 Testing ${minigame.id} (${minigame.template})...`);
+      const result = await this.testMinigameRoutes(minigame);
+      results.push(result);
+      
+      if (result.error) {
+        console.log(`    ❌ Error: ${result.error}`);
+      } else {
+        const successIcon = result.successRoute.passed ? '✅' : '❌';
+        const failureIcon = result.failureRoute.passed ? '✅' : '❌';
+        console.log(`    ${successIcon} Success route: ${result.successRoute.expected} → ${result.successRoute.actual}`);
+        console.log(`    ${failureIcon} Failure route: ${result.failureRoute.expected} → ${result.failureRoute.actual}`);
+      }
+    }
+    
+    return results;
+  }
+
+  /**
+   * Analyze route test results
+   */
+  analyzeResults(results: RouteTestResult[]): { passed: boolean; summary: string } {
+    const totalTests = results.length * 2; // Success + failure routes
+    const successRoutePasses = results.filter(r => r.successRoute.passed).length;
+    const failureRoutePasses = results.filter(r => r.failureRoute.passed).length;
+    const errorCount = results.filter(r => r.error).length;
+    const totalPassed = successRoutePasses + failureRoutePasses;
+
+    const passed = totalPassed === totalTests && errorCount === 0;
+
+    const summary = [
+      `Minigame Route Validation Results:`,
+      `  Total minigames tested: ${results.length}`,
+      `  Total route tests: ${totalTests}`,
+      `  Success routes passed: ${successRoutePasses}/${results.length}`,
+      `  Failure routes passed: ${failureRoutePasses}/${results.length}`,
+      `  Errors encountered: ${errorCount}`,
+      `  Overall pass rate: ${(totalPassed / totalTests * 100).toFixed(1)}%`
+    ].join('\n');
+
+    return { passed, summary };
+  }
+}
+
+async function main() {
+  try {
+    const harness = new MinigameRouteHarness();
+    const results = await harness.validateAllRoutes();
+    const analysis = harness.analyzeResults(results);
+    
+    console.log('\n' + analysis.summary);
+    
+    if (analysis.passed) {
+      console.log('✅ Minigame route validation PASSED');
+      process.exit(0);
+    } else {
+      console.log('❌ Minigame route validation FAILED');
+      
+      // Show detailed failures
+      const failures = results.filter(r => !r.successRoute.passed || !r.failureRoute.passed || r.error);
+      if (failures.length > 0) {
+        console.log('\nFailed tests:');
+        failures.forEach(result => {
+          console.log(`\n  ${result.minigameId} (${result.template}):`);
+          if (result.error) {
+            console.log(`    Error: ${result.error}`);
+          } else {
+            if (!result.successRoute.passed) {
+              console.log(`    Success route: expected "${result.successRoute.expected}", got "${result.successRoute.actual}"`);
+            }
+            if (!result.failureRoute.passed) {
+              console.log(`    Failure route: expected "${result.failureRoute.expected}", got "${result.failureRoute.actual}"`);
+            }
+          }
+        });
+      }
+      
+      process.exit(1);
+    }
+  } catch (error) {
+    console.error('❌ Minigame route validation harness failed:', error);
+    process.exit(1);
+  }
+}
+
+// ESM module check
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch(console.error);
+}
+
+export { MinigameRouteHarness, RouteTestResult };

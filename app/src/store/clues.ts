@@ -8,6 +8,8 @@ type ClueState = {
   load: ()=>Promise<void>;
   create: (title:string)=>Promise<string>;
   update: (patch: Partial<Clue> & {id:string})=>Promise<void>;
+  // Selectors for publishing
+  getAllClues: () => Promise<Clue[]>;
 };
 
 export const useClues = create<ClueState>((set,get)=>({
@@ -20,5 +22,9 @@ export const useClues = create<ClueState>((set,get)=>({
   update: async (patch)=>{
     await db.clues.update(patch.id, patch);
     set({ clues: (get().clues).map(c=> c.id===patch.id ? {...c, ...patch} : c) });
-  }
+  },
+  // Selectors for publishing
+  getAllClues: async () => {
+    return await db.clues.toArray();
+  },
 }));

@@ -1,0 +1,12 @@
+{
+  "id": "default-content",
+  "name": "Welcome to MMV Interactive Fiction",
+  "version": "1.0.0",
+  "author": "MMV Team",
+  "description": "A sample interactive fiction story to get you started with the MMV Player.",
+  "entryArc": "welcome",
+  "created": "2024-01-01T00:00:00Z",
+  "lastModified": "2024-01-01T00:00:00Z",
+  "tags": ["sample", "tutorial", "welcome"],
+  "minEngineVersion": "1.0.0"
+}

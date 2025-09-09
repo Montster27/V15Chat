@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <script>
+        function createIcon(size) {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Black background with rounded corners
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Snake body
+            const gridSize = size / 8;
+            ctx.fillStyle = '#00ff00';
+            
+            // Snake segments
+            const snake = [
+                {x: 1.5, y: 1.5}, {x: 2.5, y: 1.5}, {x: 3.5, y: 1.5}, 
+                {x: 4.5, y: 1.5}, {x: 4.5, y: 2.5}, {x: 4.5, y: 3.5}, 
+                {x: 5.5, y: 3.5}, {x: 6.5, y: 3.5}
+            ];
+            
+            snake.forEach((segment, index) => {
+                if (index === 0) {
+                    ctx.fillStyle = '#00cc00'; // Head
+                } else {
+                    ctx.fillStyle = '#00ff00'; // Body
+                }
+                ctx.fillRect(segment.x * gridSize, segment.y * gridSize, gridSize * 0.8, gridSize * 0.8);
+            });
+            
+            // Food
+            ctx.fillStyle = '#ff0000';
+            ctx.fillRect(5.5 * gridSize, 5.5 * gridSize, gridSize * 0.6, gridSize * 0.6);
+            
+            // Download the image
+            const link = document.createElement('a');
+            link.download = `icon-${size}x${size}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        // Generate different sizes
+        const sizes = [32, 64, 128, 256, 512, 1024];
+        sizes.forEach((size, index) => {
+            setTimeout(() => createIcon(size), index * 100);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Distribution method -->
+    <key>method</key>
+    <string>app-store</string>
+    
+    <!-- Upload to App Store Connect -->
+    <key>uploadBitcode</key>
+    <false/>
+    
+    <!-- Upload symbols for crash reporting -->
+    <key>uploadSymbols</key>
+    <true/>
+    
+    <!-- Compile bitcode -->
+    <key>compileBitcode</key>
+    <false/>
+    
+    <!-- Team ID -->
+    <key>teamID</key>
+    <string>9C4LVC9DR6</string>
+    
+    <!-- Signing style -->
+    <key>signingStyle</key>
+    <string>automatic</string>
+    
+    <!-- Strip Swift symbols -->
+    <key>stripSwiftSymbols</key>
+    <true/>
+    
+    <!-- App thinning -->
+    <key>thinning</key>
+    <string>&lt;none&gt;</string>
+    
+    <!-- Destination -->
+    <key>destination</key>
+    <string>upload</string>
+    
+    <!-- Provisioning profiles (will be auto-selected) -->
+    <key>provisioningProfiles</key>
+    <dict>
+        <key>com.montysharma.mmvplayer</key>
+        <string>Automatic</string>
+    </dict>
+    
+    <!-- Signing certificate -->
+    <key>signingCertificate</key>
+    <string>iOS Distribution</string>
+    
+    <!-- Include manifest for enterprise distribution (not needed for App Store) -->
+    <key>generateAppStoreInformation</key>
+    <true/>
+</dict>
+</plist>

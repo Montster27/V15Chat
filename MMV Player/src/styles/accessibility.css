@@ -1,0 +1,468 @@
+/* Enhanced Accessibility Styles */
+
+/* High Contrast Theme */
+html[data-theme="high-contrast"] {
+  --color-primary: #ffffff;
+  --color-primary-hover: #f0f0f0;
+  --color-secondary: #ffffff;
+  --color-background: #000000;
+  --color-surface: #000000;
+  --color-surface-variant: #1a1a1a;
+  --color-text: #ffffff;
+  --color-text-secondary: #e0e0e0;
+  --color-text-muted: #cccccc;
+  --color-border: #ffffff;
+  --color-outline: #ffffff;
+  --color-success: #00ff00;
+  --color-warning: #ffff00;
+  --color-error: #ff0000;
+  --color-focus: #ffff00;
+  
+  /* Enhanced contrast ratios */
+  --focus-outline-width: 3px;
+  --border-width: 2px;
+}
+
+/* Reduced Motion Support */
+html[data-reduce-motion="true"] * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-reduce-motion="true"] .loading-spinner,
+html[data-reduce-motion="true"] .progress-spinner {
+  animation: none !important;
+}
+
+/* Screen Reader Optimizations */
+html[data-screen-reader="true"] .sr-only {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  clip: none !important;
+  clip-path: none !important;
+  overflow: visible !important;
+}
+
+/* Simplified UI Mode */
+html[data-simplified-ui="true"] .decorative-element,
+html[data-simplified-ui="true"] .visual-flourish,
+html[data-simplified-ui="true"] .background-pattern {
+  display: none !important;
+}
+
+html[data-simplified-ui="true"] .btn {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+/* Color Blindness Support Filters */
+.colorblind-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+html[data-color-blindness="protanopia"] * {
+  filter: url(#protanopia-filter);
+}
+
+html[data-color-blindness="deuteranopia"] * {
+  filter: url(#deuteranopia-filter);
+}
+
+html[data-color-blindness="tritanopia"] * {
+  filter: url(#tritanopia-filter);
+}
+
+/* Enhanced Focus Indicators */
+.focus-enhanced,
+html[data-theme="high-contrast"] *:focus,
+html[data-theme="high-contrast"] *:focus-visible {
+  outline: var(--focus-outline-width, 2px) solid var(--color-focus, #4d9fff) !important;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Keyboard Navigation Helpers */
+.keyboard-navigation-active *:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.keyboard-navigation-active *:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Skip Links */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--color-primary);
+  color: var(--color-background);
+  padding: 8px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 10000;
+  font-weight: bold;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* ARIA Live Regions */
+.status-region {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* High Contrast Images */
+html[data-high-contrast-images="true"] img,
+html[data-high-contrast-images="true"] .image-content {
+  filter: contrast(150%) brightness(120%);
+}
+
+/* Text Size Enhancements */
+html[data-text-size="extra-large"] {
+  font-size: 24px;
+}
+
+html[data-text-size="extra-large"] .minigame-overlay {
+  font-size: 1.2rem;
+}
+
+/* Animation Quality Settings */
+html[data-animation-quality="low"] * {
+  animation-duration: 0.1s !important;
+  transition-duration: 0.1s !important;
+}
+
+html[data-animation-quality="high"] * {
+  animation-duration: 0.5s;
+  transition-duration: 0.3s;
+}
+
+/* Error and Success States - Non-Color-Only Indicators */
+.error-state::before {
+  content: "⚠️ ";
+  color: var(--color-error);
+  font-weight: bold;
+}
+
+.success-state::before {
+  content: "✅ ";
+  color: var(--color-success);
+  font-weight: bold;
+}
+
+.warning-state::before {
+  content: "⚠️ ";
+  color: var(--color-warning);
+  font-weight: bold;
+}
+
+/* Form Validation - Beyond Color */
+.input-error {
+  border: 2px solid var(--color-error);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ef4444'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 16px;
+}
+
+.input-success {
+  border: 2px solid var(--color-success);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2310b981'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 16px;
+}
+
+/* Progress Indicators - Beyond Color */
+.progress-bar {
+  position: relative;
+}
+
+.progress-bar::after {
+  content: attr(data-progress) "%";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+  color: var(--color-text);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Button States - Beyond Color */
+.btn:disabled::before {
+  content: "🚫 ";
+}
+
+.btn-loading::before {
+  content: "⏳ ";
+}
+
+/* Status Badges - Pattern and Text */
+.badge {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 2px solid currentColor;
+}
+
+.badge.success {
+  background-pattern: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,0.1) 2px, rgba(255,255,255,0.1) 4px);
+}
+
+.badge.error {
+  background-pattern: repeating-linear-gradient(-45deg, transparent, transparent 2px, rgba(255,255,255,0.1) 2px, rgba(255,255,255,0.1) 4px);
+}
+
+.badge.warning {
+  background-pattern: repeating-linear-gradient(90deg, transparent, transparent 4px, rgba(255,255,255,0.1) 4px, rgba(255,255,255,0.1) 8px);
+}
+
+/* Tooltip Enhancements */
+.tooltip {
+  position: relative;
+}
+
+.tooltip[aria-describedby]::after {
+  content: "ℹ️";
+  display: inline-block;
+  margin-left: 4px;
+  opacity: 0.7;
+  font-size: 0.8em;
+}
+
+/* Link Styling - Beyond Color */
+a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 2px;
+}
+
+a:not(.btn):hover {
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--color-primary);
+}
+
+a:not(.btn):visited {
+  text-decoration-style: dotted;
+}
+
+/* Interactive Element Identification */
+button,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+a[href] {
+  cursor: pointer;
+}
+
+button:disabled,
+[role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Table Accessibility */
+table {
+  border-collapse: collapse;
+}
+
+th {
+  background: var(--color-surface-variant);
+  font-weight: bold;
+  text-align: left;
+  border: 1px solid var(--color-border);
+}
+
+td {
+  border: 1px solid var(--color-border);
+}
+
+tr:nth-child(even) {
+  background: rgba(var(--color-text-rgb), 0.05);
+}
+
+/* Form Label Associations */
+label {
+  font-weight: bold;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.required-field::after {
+  content: " *";
+  color: var(--color-error);
+  font-weight: bold;
+}
+
+/* Modal Accessibility */
+.modal-overlay[aria-hidden="true"] {
+  display: none !important;
+}
+
+.modal-container {
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+}
+
+/* Screen Reader Text Patterns */
+.sr-context::before {
+  content: "Context: ";
+  font-weight: bold;
+}
+
+.sr-instructions::before {
+  content: "Instructions: ";
+  font-weight: bold;
+}
+
+.sr-status::before {
+  content: "Status: ";
+  font-weight: bold;
+}
+
+/* Keyboard Shortcut Indicators */
+.keyboard-shortcut {
+  font-family: monospace;
+  background: var(--color-surface-variant);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+  font-size: 0.9em;
+  margin: 0 2px;
+}
+
+/* Accessibility Test Results */
+.a11y-test-results {
+  margin: 20px 0;
+}
+
+.a11y-test-item {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.a11y-test-item.critical {
+  border-left: 4px solid var(--color-error);
+  background: rgba(var(--color-error-rgb), 0.1);
+}
+
+.a11y-test-item.serious {
+  border-left: 4px solid var(--color-warning);
+  background: rgba(var(--color-warning-rgb), 0.1);
+}
+
+.a11y-test-item.moderate {
+  border-left: 4px solid var(--color-primary);
+  background: rgba(var(--color-primary-rgb), 0.1);
+}
+
+.a11y-test-item.minor {
+  border-left: 4px solid var(--color-success);
+  background: rgba(var(--color-success-rgb), 0.1);
+}
+
+.a11y-test-severity {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.8em;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-right: 8px;
+}
+
+.a11y-test-category {
+  background: var(--color-surface-variant);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  margin-left: 8px;
+}
+
+/* Color Blindness Filter Definitions */
+.colorblind-filters svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Print Styles for Accessibility Reports */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .a11y-test-results {
+    break-inside: avoid;
+  }
+  
+  .a11y-test-item {
+    break-inside: avoid;
+    margin-bottom: 20px;
+  }
+}
+
+/* Animation Optimization */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High Contrast Media Query Support */
+@media (prefers-contrast: high) {
+  :root {
+    --focus-outline-width: 3px;
+    --border-width: 2px;
+  }
+  
+  button, 
+  input, 
+  select, 
+  textarea {
+    border-width: var(--border-width);
+  }
+}
+
+/* Color Scheme Support */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --color-background: #1a1a1a;
+    --color-text: #ffffff;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) {
+    --color-background: #ffffff;
+    --color-text: #000000;
+  }
+}

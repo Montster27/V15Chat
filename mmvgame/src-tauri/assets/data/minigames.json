@@ -1,0 +1,23 @@
+[
+  {
+    "assetRefs": [],
+    "failureStoryletId": "NeU0oNXFROyuQKB8J2PN0",
+    "id": "OtWDNkEMjXCEvhzKiHJH3",
+    "name": "clue Mini-Game",
+    "params": {
+      "length": 4,
+      "speed": 10
+    },
+    "successStoryletId": "gRVHihUu48IecKsMDzh8O",
+    "template": "sequence-recall"
+  },
+  {
+    "assetRefs": [],
+    "failureStoryletId": "DVhh6-pqukHY8q8CN8kpa",
+    "id": "xUUhYlB01ieb81K6TwQLw",
+    "name": "Dance  Mini-Game",
+    "params": {},
+    "successStoryletId": "wsgznE2LQTfypJ9xFnuxl",
+    "template": "sequence-recall"
+  }
+]

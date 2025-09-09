@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(npx create-tauri-app:*)",
+      "Bash(npm init:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tauri init:*)",
+      "Bash(rustup target:*)",
+      "Bash(npx tauri:*)",
+      "Bash(npm run build:*)",
+      "Bash(python3:*)",
+      "Bash(curl:*)",
+      "Bash(cargo check:*)",
+      "Bash(pkill:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

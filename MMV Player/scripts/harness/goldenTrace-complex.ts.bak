@@ -1,0 +1,362 @@
+#!/usr/bin/env tsx
+/**
+ * Golden Navigation Trace Generator and Validator
+ * 
+ * Creates deterministic navigation traces for regression testing.
+ * Can generate expected traces or validate against existing golden traces.
+ */
+
+import { readFileSync, writeFileSync, existsSync } from 'fs';
+import { join } from 'path';
+import { GameEngine } from '@mmv/runtime-core';
+import type { ContentBundle, GameState } from '@mmv/runtime-core';
+
+interface TraceStep {
+  storyletId: string;
+  choiceText: string;
+  nextStoryletId: string;
+  step: number;
+}
+
+interface GoldenTrace {
+  version: string;
+  timestamp: string;
+  bundleId: string;
+  seed: number;
+  steps: TraceStep[];
+}
+
+class GoldenTraceHarness {
+  private engine: GameEngine;
+  private bundle: ContentBundle | null = null;
+  private seed: number;
+
+  constructor(seed: number = 12345) {
+    this.seed = seed;
+    this.engine = new GameEngine({
+      debugMode: true,
+      autoSave: false,
+      strictMode: true,
+      trackHistory: true
+    });
+    
+    // Seed deterministic RNG
+    Math.seedrandom = this.seededRandom(seed);
+  }
+
+  /**
+   * Simple seeded RNG for deterministic behavior
+   */
+  private seededRandom(seed: number) {
+    return function() {
+      seed = (seed * 9301 + 49297) % 233280;
+      return seed / 233280;
+    };
+  }
+
+  /**
+   * Load demo bundle for testing
+   */
+  private loadDemoBundle(): ContentBundle {
+    const demoBundle: ContentBundle = {
+      manifest: {
+        id: 'demo-qa-bundle',
+        name: 'QA Demo Bundle',
+        description: 'Minimal bundle for QA regression testing',
+        version: '1.0.0',
+        buildId: 'qa-demo-v1',
+        entryStorylet: 'start'
+      },
+      arcs: [
+        {
+          id: 'intro',
+          name: 'Introduction Arc',
+          description: 'Tutorial storyline',
+          storylets: ['start', 'choice1', 'choice2', 'end']
+        }
+      ],
+      storylets: [
+        {
+          id: 'start',
+          title: 'The Beginning',
+          content: 'You find yourself at a crossroads. Two paths stretch before you.',
+          arcId: 'intro',
+          choices: ['go_left', 'go_right'],
+          effects: [],
+          requirements: [],
+          clueRefs: []
+        },
+        {
+          id: 'choice1',
+          title: 'The Left Path',
+          content: 'You chose the left path and discover a hidden grove.',
+          arcId: 'intro',
+          choices: ['explore_grove', 'return_back'],
+          effects: [{ type: 'set_flag', flag: 'chose_left', value: true }],
+          requirements: [],
+          clueRefs: ['grove_clue']
+        },
+        {
+          id: 'choice2',
+          title: 'The Right Path',
+          content: 'You chose the right path and find an ancient tower.',
+          arcId: 'intro',
+          choices: ['enter_tower', 'return_back'],
+          effects: [{ type: 'set_flag', flag: 'chose_right', value: true }],
+          requirements: [],
+          clueRefs: ['tower_clue']
+        },
+        {
+          id: 'end',
+          title: 'Journey\'s End',
+          content: 'Your adventure concludes here. You have learned much.',
+          arcId: 'intro',
+          choices: [],
+          effects: [],
+          requirements: [],
+          clueRefs: []
+        }
+      ],
+      choices: [
+        {
+          id: 'go_left',
+          text: 'Take the left path',
+          targetStorylet: 'choice1',
+          requirements: [],
+          effects: []
+        },
+        {
+          id: 'go_right',
+          text: 'Take the right path',
+          targetStorylet: 'choice2',
+          requirements: [],
+          effects: []
+        },
+        {
+          id: 'explore_grove',
+          text: 'Explore the grove',
+          targetStorylet: 'end',
+          requirements: [],
+          effects: []
+        },
+        {
+          id: 'return_back',
+          text: 'Return to the crossroads',
+          targetStorylet: 'start',
+          requirements: [],
+          effects: []
+        },
+        {
+          id: 'enter_tower',
+          text: 'Enter the tower',
+          targetStorylet: 'end',
+          requirements: [],
+          effects: []
+        }
+      ],
+      clues: [
+        {
+          id: 'grove_clue',
+          name: 'Grove Secrets',
+          description: 'The grove holds ancient wisdom.',
+          category: 'discovery',
+          hints: ['Look for symbols on the trees']
+        },
+        {
+          id: 'tower_clue',
+          name: 'Tower Mystery',
+          description: 'The tower reaches toward forgotten skies.',
+          category: 'discovery',
+          hints: ['Ancient runes mark the entrance']
+        }
+      ],
+      minigames: []
+    };
+
+    return demoBundle;
+  }
+
+  /**
+   * Generate a golden trace following a fixed path
+   */
+  async generateTrace(fixedPath: string[]): Promise<GoldenTrace> {
+    this.bundle = this.loadDemoBundle();
+    
+    // Initialize engine with demo bundle
+    const result = this.engine.initialize(this.bundle);
+    if (!result.success) {
+      throw new Error(`Failed to load demo bundle: ${result.errors.join(', ')}`);
+    }
+
+    const steps: TraceStep[] = [];
+    let currentStorylet = this.bundle.manifest.entryStorylet;
+
+    for (let i = 0; i < fixedPath.length; i++) {
+      const choiceId = fixedPath[i];
+      
+      // Get current storylet details
+      const storylet = this.bundle.storylets.find(s => s.id === currentStorylet);
+      if (!storylet) {
+        throw new Error(`Storylet not found: ${currentStorylet}`);
+      }
+
+      // Find the choice
+      const choice = this.bundle.choices.find(c => c.id === choiceId);
+      if (!choice) {
+        throw new Error(`Choice not found: ${choiceId}`);
+      }
+
+      // Make the choice
+      const navResult = this.engine.makeChoice(choiceId);
+      if (!navResult.success) {
+        throw new Error(`Navigation failed: ${navResult.errors.join(', ')}`);
+      }
+
+      // Record the step
+      steps.push({
+        storyletId: currentStorylet,
+        choiceText: choice.text,
+        nextStoryletId: choice.targetStorylet,
+        step: i + 1
+      });
+
+      currentStorylet = choice.targetStorylet;
+    }
+
+    return {
+      version: '1.0.0',
+      timestamp: new Date().toISOString(),
+      bundleId: this.bundle.manifest.id,
+      seed: this.seed,
+      steps
+    };
+  }
+
+  /**
+   * Save golden trace to file
+   */
+  saveGoldenTrace(trace: GoldenTrace, filePath: string) {
+    writeFileSync(filePath, JSON.stringify(trace, null, 2));
+    console.log(`✅ Golden trace saved to: ${filePath}`);
+  }
+
+  /**
+   * Load existing golden trace
+   */
+  loadGoldenTrace(filePath: string): GoldenTrace {
+    if (!existsSync(filePath)) {
+      throw new Error(`Golden trace file not found: ${filePath}`);
+    }
+    
+    const content = readFileSync(filePath, 'utf-8');
+    return JSON.parse(content);
+  }
+
+  /**
+   * Compare two traces for equality
+   */
+  compareTraces(expected: GoldenTrace, actual: GoldenTrace): { passed: boolean; errors: string[] } {
+    const errors: string[] = [];
+
+    // Check basic metadata
+    if (expected.bundleId !== actual.bundleId) {
+      errors.push(`Bundle ID mismatch: expected ${expected.bundleId}, got ${actual.bundleId}`);
+    }
+
+    if (expected.seed !== actual.seed) {
+      errors.push(`Seed mismatch: expected ${expected.seed}, got ${actual.seed}`);
+    }
+
+    if (expected.steps.length !== actual.steps.length) {
+      errors.push(`Step count mismatch: expected ${expected.steps.length}, got ${actual.steps.length}`);
+      return { passed: false, errors };
+    }
+
+    // Compare each step
+    for (let i = 0; i < expected.steps.length; i++) {
+      const expectedStep = expected.steps[i];
+      const actualStep = actual.steps[i];
+
+      if (expectedStep.storyletId !== actualStep.storyletId) {
+        errors.push(`Step ${i + 1}: storylet ID mismatch: expected ${expectedStep.storyletId}, got ${actualStep.storyletId}`);
+      }
+
+      if (expectedStep.choiceText !== actualStep.choiceText) {
+        errors.push(`Step ${i + 1}: choice text mismatch: expected "${expectedStep.choiceText}", got "${actualStep.choiceText}"`);
+      }
+
+      if (expectedStep.nextStoryletId !== actualStep.nextStoryletId) {
+        errors.push(`Step ${i + 1}: next storylet mismatch: expected ${expectedStep.nextStoryletId}, got ${actualStep.nextStoryletId}`);
+      }
+    }
+
+    return { passed: errors.length === 0, errors };
+  }
+}
+
+async function main() {
+  console.log('📝 Golden trace script starting...');
+  const args = process.argv.slice(2);
+  const isCheckMode = args.includes('--check');
+  const goldenFilePath = join(process.cwd(), 'scripts/harness/golden/trace.json');
+  console.log('Mode:', isCheckMode ? 'check' : 'generate');
+
+  try {
+    const harness = new GoldenTraceHarness(12345);
+    
+    // Fixed navigation path for deterministic testing
+    const fixedPath = ['go_left', 'explore_grove'];
+    
+    if (isCheckMode) {
+      console.log('🔍 Running golden trace validation...');
+      
+      // Load expected trace
+      const expectedTrace = harness.loadGoldenTrace(goldenFilePath);
+      console.log(`📖 Loaded expected trace with ${expectedTrace.steps.length} steps`);
+      
+      // Generate actual trace
+      const actualTrace = await harness.generateTrace(fixedPath);
+      console.log(`🎯 Generated actual trace with ${actualTrace.steps.length} steps`);
+      
+      // Compare traces
+      const comparison = harness.compareTraces(expectedTrace, actualTrace);
+      
+      if (comparison.passed) {
+        console.log('✅ Golden trace validation PASSED');
+        process.exit(0);
+      } else {
+        console.log('❌ Golden trace validation FAILED');
+        comparison.errors.forEach(error => console.log(`  - ${error}`));
+        process.exit(1);
+      }
+    } else {
+      console.log('📝 Generating golden trace...');
+      
+      const trace = await harness.generateTrace(fixedPath);
+      harness.saveGoldenTrace(trace, goldenFilePath);
+      
+      console.log(`✅ Golden trace generated successfully:`);
+      console.log(`  - Bundle: ${trace.bundleId}`);
+      console.log(`  - Steps: ${trace.steps.length}`);
+      console.log(`  - Seed: ${trace.seed}`);
+      console.log(`\nTo validate: npm run qa:trace`);
+    }
+  } catch (error) {
+    console.error('❌ Golden trace harness failed:', error);
+    process.exit(1);
+  }
+}
+
+// Add seeded random to Math for deterministic behavior
+declare global {
+  namespace Math {
+    var seedrandom: (seed: number) => () => number;
+  }
+}
+
+// ESM module check
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch(console.error);
+}
+
+export { GoldenTraceHarness, TraceStep, GoldenTrace };

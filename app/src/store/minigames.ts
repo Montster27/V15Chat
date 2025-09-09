@@ -18,6 +18,8 @@ type MGState = {
   setParams: (mgId: string, params: Record<string,any>) => Promise<void>;
   addAssets: (mgId: string, assets: string[]) => Promise<void>;
   listByArc: (arcId: string) => Promise<MiniGame[]>;
+  // Selectors for publishing
+  getAllMiniGames: () => Promise<MiniGame[]>;
 };
 
 export const useMiniGames = create<MGState>(() => ({
@@ -107,5 +109,10 @@ export const useMiniGames = create<MGState>(() => ({
       // accept any; you can tighten by checking the target storylets' arc later
       return true;
     });
-  }
+  },
+  
+  // Selectors for publishing
+  getAllMiniGames: async () => {
+    return await db.minigames.toArray();
+  },
 }));

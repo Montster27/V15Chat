@@ -1,0 +1,11 @@
+[
+  {
+    "id": "welcome",
+    "name": "Welcome Arc",
+    "description": "Introduction to the MMV Interactive Fiction Player",
+    "initialStorylet": "start",
+    "storylets": ["start", "explore", "finish"],
+    "requirements": [],
+    "rewards": []
+  }
+]

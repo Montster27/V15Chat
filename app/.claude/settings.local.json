@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm install:*)",
+      "Bash(chmod:*)",
+      "Bash(pnpm run dev:check:*)",
+      "Bash(node:*)",
+      "Bash(pnpm run:*)",
+      "Bash(cargo check:*)",
+      "Bash(pnpm tauri:*)",
+      "Read(//Users/montysharma/v15Chat/**)",
+      "Bash(find:*)",
+      "Bash(npm install:*)",
+      "Bash(pnpm add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

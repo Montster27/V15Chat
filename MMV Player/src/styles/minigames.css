@@ -1,0 +1,958 @@
+/* Mini-game Overlay Styles */
+.minigame-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.minigame-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.minigame-container {
+  position: relative;
+  width: 90vw;
+  max-width: 800px;
+  max-height: 90vh;
+  background: var(--color-surface);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  animation: scaleIn 0.3s ease-in-out;
+}
+
+.minigame-header {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: 1rem 1.5rem;
+  position: relative;
+}
+
+.minigame-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+}
+
+.minigame-description {
+  font-size: 0.9rem;
+  margin: 0 0 1rem 0;
+  opacity: 0.9;
+}
+
+.minigame-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.minigame-difficulty {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.difficulty-easy { color: #4ade80; }
+.difficulty-medium { color: #fbbf24; }
+.difficulty-hard { color: #ef4444; }
+
+.minigame-time-limit {
+  padding: 0.25rem 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.minigame-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: var(--color-on-primary);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+}
+
+.minigame-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.minigame-content {
+  padding: 1.5rem;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* Game Status Bar */
+.game-status {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--color-surface-variant);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.status-label {
+  font-size: 0.75rem;
+  color: var(--color-on-surface-variant);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.status-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+
+.status-value.time-critical {
+  color: var(--color-error);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+/* Game Feedback */
+.game-feedback {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Game Controls */
+.game-controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-outline);
+}
+
+/* Pattern Memory Game */
+.pattern-memory-game {
+  text-align: center;
+}
+
+.pattern-grid {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 400px;
+  margin: 1rem auto;
+  padding: 1rem;
+}
+
+.pattern-cell {
+  aspect-ratio: 1;
+  background: var(--color-surface-variant);
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.pattern-cell:hover:not(:disabled) {
+  background: var(--color-primary-container);
+  border-color: var(--color-primary);
+}
+
+.pattern-cell.active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px var(--color-primary);
+}
+
+.pattern-cell.clicked {
+  background: var(--color-secondary-container);
+  border-color: var(--color-secondary);
+}
+
+.pattern-cell:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sequence-info {
+  margin: 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.sequence-progress {
+  width: 200px;
+  height: 6px;
+  background: var(--color-outline);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.sequence-progress-bar {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 0.3s ease;
+}
+
+/* Word Puzzle Game */
+.word-puzzle-game {
+  text-align: center;
+}
+
+.puzzle-area {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.scrambled-word {
+  margin-bottom: 2rem;
+}
+
+.word-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--color-on-surface-variant);
+}
+
+.letter-display {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.letter-tile {
+  display: inline-block;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.word-input-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+.word-input {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font-size: 1rem;
+  text-align: center;
+  text-transform: uppercase;
+  min-width: 200px;
+}
+
+.word-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-container);
+}
+
+.puzzle-progress {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.letters-count {
+  font-size: 0.9rem;
+  color: var(--color-on-surface-variant);
+  margin-bottom: 0.5rem;
+}
+
+.input-progress {
+  width: 200px;
+  height: 6px;
+  background: var(--color-outline);
+  border-radius: 3px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.input-progress-bar {
+  height: 100%;
+  background: var(--color-secondary);
+  transition: width 0.3s ease;
+}
+
+/* Navigation Maze Game */
+.navigation-maze-game {
+  text-align: center;
+}
+
+.maze-container {
+  max-width: 500px;
+  margin: 1rem auto;
+  padding: 1rem;
+}
+
+.maze-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--color-outline);
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+
+.maze-cell {
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.maze-cell.wall {
+  background: var(--color-on-surface);
+}
+
+.maze-cell.path {
+  background: var(--color-surface);
+}
+
+.maze-cell.visited {
+  background: var(--color-secondary-container);
+}
+
+.maze-cell.player {
+  background: var(--color-primary);
+  box-shadow: 0 0 8px var(--color-primary);
+}
+
+.maze-cell.goal {
+  background: var(--color-tertiary);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.maze-cell.start {
+  background: var(--color-secondary);
+}
+
+.maze-cell.obstacle {
+  background: var(--color-error);
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+.maze-cell.hidden {
+  background: #333;
+}
+
+.maze-cell:hover:not(.wall) {
+  opacity: 0.8;
+}
+
+.player-icon,
+.goal-icon,
+.start-icon,
+.obstacle-icon {
+  font-size: 0.8rem;
+}
+
+.movement-hint {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--color-on-surface-variant);
+}
+
+/* Quick Reaction Game */
+.quick-reaction-game {
+  text-align: center;
+}
+
+.reaction-area {
+  margin: 2rem auto;
+  max-width: 400px;
+}
+
+.reaction-target {
+  width: 300px;
+  height: 300px;
+  margin: 0 auto;
+  border: 3px solid var(--color-outline);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.reaction-target.waiting {
+  border-color: var(--color-outline);
+  background: var(--color-surface-variant);
+}
+
+.reaction-target.ready.is-target {
+  border-color: var(--color-primary);
+  background: var(--color-primary-container);
+  box-shadow: 0 0 20px var(--color-primary);
+  animation: pulse 0.5s ease-in-out;
+}
+
+.reaction-target.ready.not-target {
+  border-color: var(--color-error);
+  background: var(--color-error-container);
+}
+
+.displayed-item {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+
+.displayed-item.color {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.displayed-item.symbol {
+  font-size: 4rem;
+}
+
+.displayed-item.direction {
+  font-size: 5rem;
+}
+
+.displayed-item.word {
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.waiting-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pulse-dot {
+  width: 20px;
+  height: 20px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.challenge-info {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.instruction {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--color-on-surface);
+}
+
+.reaction-hint {
+  font-size: 0.9rem;
+  color: var(--color-on-surface-variant);
+}
+
+.reaction-progress {
+  margin-top: 2rem;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--color-outline);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 0.9rem;
+  color: var(--color-on-surface-variant);
+}
+
+.reaction-results {
+  text-align: center;
+  padding: 1rem;
+}
+
+.results-summary {
+  margin-bottom: 1.5rem;
+}
+
+.results-summary p {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.reaction-times {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.times-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.reaction-time {
+  padding: 0.5rem;
+  background: var(--color-surface-variant);
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+/* Logic Sequence Game */
+.logic-sequence-game {
+  text-align: center;
+}
+
+.sequence-area {
+  max-width: 600px;
+  margin: 1rem auto;
+}
+
+.sequence-display {
+  margin-bottom: 2rem;
+}
+
+.sequence-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--color-on-surface-variant);
+}
+
+.sequence-items {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sequence-item {
+  width: 3rem;
+  height: 3rem;
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.sequence-item.next-item {
+  background: var(--color-surface-variant);
+  color: var(--color-on-surface-variant);
+  border: 2px dashed var(--color-outline);
+  font-size: 2rem;
+}
+
+.sequence-study {
+  margin: 2rem 0;
+}
+
+.sequence-study p {
+  margin-bottom: 1rem;
+  color: var(--color-on-surface-variant);
+}
+
+.sequence-input-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.input-label {
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.sequence-input {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font-size: 1.1rem;
+  text-align: center;
+  min-width: 150px;
+}
+
+.sequence-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-container);
+}
+
+.pattern-hint {
+  background: var(--color-tertiary-container);
+  color: var(--color-on-tertiary-container);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+.pattern-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: var(--color-on-surface-variant);
+}
+
+/* Loading and Pause States */
+.minigame-loading {
+  text-align: center;
+  padding: 3rem;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-outline);
+  border-top: 3px solid var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem auto;
+}
+
+.loading-text {
+  color: var(--color-on-surface-variant);
+  font-size: 1.1rem;
+}
+
+.minigame-paused {
+  text-align: center;
+  padding: 3rem;
+}
+
+.pause-overlay h3 {
+  margin-bottom: 1rem;
+  color: var(--color-on-surface);
+}
+
+.pause-overlay p {
+  margin-bottom: 2rem;
+  color: var(--color-on-surface-variant);
+}
+
+.pause-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.minigame-result {
+  text-align: center;
+  padding: 2rem;
+}
+
+.result-overlay h3 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.result-title.completed {
+  color: var(--color-primary);
+}
+
+.result-title.failed {
+  color: var(--color-error);
+}
+
+.result-details {
+  margin: 1.5rem 0;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.result-details p {
+  margin: 0.25rem 0;
+  font-weight: 600;
+}
+
+.result-continue {
+  margin-top: 1rem;
+}
+
+.minigame-error {
+  text-align: center;
+  padding: 2rem;
+}
+
+.minigame-error h3 {
+  color: var(--color-error);
+  margin-bottom: 1rem;
+}
+
+.minigame-error p {
+  color: var(--color-on-surface-variant);
+  margin-bottom: 2rem;
+}
+
+/* Instructions Screen */
+.minigame-instructions {
+  text-align: center;
+  padding: 2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.minigame-instructions h3 {
+  margin-bottom: 1rem;
+  color: var(--color-on-surface);
+  font-size: 1.5rem;
+}
+
+.instructions-content {
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+.instructions-content p {
+  margin-bottom: 1rem;
+  color: var(--color-on-surface-variant);
+  font-size: 1.1rem;
+}
+
+.instructions-content ul {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.instructions-content li {
+  margin: 0.5rem 0;
+  color: var(--color-on-surface-variant);
+}
+
+.game-info {
+  background: var(--color-surface-variant);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1.5rem;
+}
+
+.game-info p {
+  margin: 0.5rem 0;
+  color: var(--color-on-surface);
+}
+
+.start-game {
+  font-size: 1.1rem;
+  padding: 0.75rem 2rem;
+}
+
+/* Background interaction lock */
+body[data-minigame-active="true"] {
+  overflow: hidden;
+}
+
+body[data-minigame-active="true"] .screen:not(.minigame-overlay) {
+  pointer-events: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .minigame-container {
+    width: 95vw;
+    max-height: 95vh;
+  }
+  
+  .minigame-header {
+    padding: 1rem;
+  }
+  
+  .minigame-content {
+    padding: 1rem;
+    max-height: 75vh;
+  }
+  
+  .game-status {
+    gap: 0.5rem;
+  }
+  
+  .status-item {
+    min-width: 60px;
+  }
+  
+  .pattern-grid {
+    max-width: 300px;
+  }
+  
+  .pattern-cell {
+    font-size: 0.8rem;
+  }
+  
+  .maze-grid {
+    max-width: 300px;
+  }
+  
+  .reaction-target {
+    width: 250px;
+    height: 250px;
+  }
+  
+  .sequence-items {
+    gap: 0.5rem;
+  }
+  
+  .sequence-item {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .minigame-overlay {
+    background: rgba(0, 0, 0, 0.95);
+  }
+  
+  .pattern-cell,
+  .maze-cell,
+  .reaction-target {
+    border-width: 3px;
+  }
+  
+  .pattern-cell.active,
+  .maze-cell.player {
+    border-width: 4px;
+    border-color: white;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .minigame-overlay,
+  .minigame-container {
+    animation: none;
+  }
+  
+  .pattern-cell.active,
+  .maze-cell.goal,
+  .pulse-dot,
+  .loading-spinner {
+    animation: none;
+  }
+  
+  .pattern-cell.active {
+    transform: none;
+    box-shadow: 0 0 0 3px var(--color-primary);
+  }
+}

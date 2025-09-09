@@ -1,0 +1,21 @@
+{
+  "id": "default-if-story",
+  "name": "Sample Interactive Fiction",
+  "version": "1.0.0",
+  "author": "MMV Team",
+  "description": "A sample interactive fiction story to demonstrate the MMV Player",
+  "entryArc": "prologue",
+  "files": {
+    "arcs": "arcs.json",
+    "storylets": "storylets.json", 
+    "clues": "clues.json",
+    "minigames": "minigames.json"
+  },
+  "assets": {
+    "images": ["assets/cover.png"],
+    "sounds": ["assets/ambient.mp3"],
+    "music": ["assets/theme.mp3"]
+  },
+  "createdAt": "2024-01-01T00:00:00Z",
+  "updatedAt": "2024-01-01T00:00:00Z"
+}

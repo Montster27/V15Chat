@@ -1,0 +1,25 @@
+[
+  {
+    "id": "prologue",
+    "name": "The Beginning",
+    "description": "Your journey starts here...",
+    "initialStorylet": "intro",
+    "storylets": ["intro", "first-choice", "path-left", "path-right"],
+    "order": 0,
+    "requirements": []
+  },
+  {
+    "id": "chapter1",
+    "name": "The First Chapter", 
+    "description": "The adventure continues",
+    "initialStorylet": "chapter1-start",
+    "storylets": ["chapter1-start", "mystery-unfolds"],
+    "order": 1,
+    "requirements": [
+      {
+        "type": "arc_completed",
+        "arc": "prologue"
+      }
+    ]
+  }
+]

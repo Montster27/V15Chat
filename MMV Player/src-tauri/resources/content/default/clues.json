@@ -1,0 +1,10 @@
+[
+  {
+    "id": "system_knowledge",
+    "name": "System Knowledge",
+    "description": "Understanding of the MMV Interactive Fiction Player's capabilities",
+    "category": "tutorial",
+    "discoveredText": "You have learned how the interactive fiction system works!",
+    "value": 10
+  }
+]

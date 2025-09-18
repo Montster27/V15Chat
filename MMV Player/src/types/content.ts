@@ -5,7 +5,7 @@ export interface StoryManifest {
   author: string;
   description: string;
   entryArc: string;
-  buildId?: string;
+  engineVersion?: string;
   files: {
     arcs: string;
     storylets: string;
@@ -64,6 +64,8 @@ export interface Storylet {
     alt?: string;
     autoplay?: boolean;
   };
+  clueIds?: string[];
+  miniGameRef?: string;
 }
 
 export interface Arc {
@@ -85,6 +87,7 @@ export interface Clue {
   relatedStorylets: string[];
   relatedClues: string[];
   hints: string[];
+  miniGameRef?: string; // Reference to associated minigame
 }
 
 export interface MinigameConfig {

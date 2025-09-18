@@ -1,4 +1,4 @@
-import { bundleService } from './BundleService';
+import { isTauri, safeInvoke, fsPlugin } from '../tauri/bridge';
 import { useBundle } from '../store/bundle';
 import type { Arc, Storylet, Clue, MiniGame } from '../types';
 import { appDataDir, join } from '@tauri-apps/api/path';
@@ -28,8 +28,7 @@ export class ContentLoader {
 
   public async initialize(): Promise<void> {
     try {
-      await bundleService.initialize();
-      await bundleService.ensureDefaultBundle();
+      // Initialize is now minimal - just set status
       useBundle.getState().setStatus('idle');
     } catch (error) {
       useBundle.getState().setErrorWithMessage(error instanceof Error ? error.message : 'Unknown error');
@@ -243,7 +242,7 @@ export class ContentLoader {
   }
 
   public async loadContent(forceReload = false): Promise<GameContent> {
-    const currentBundle = await bundleService.readActive();
+    const currentBundle = await this.readActiveBundleName();
     
     // Return cached content if available and bundle hasn't changed
     if (!forceReload && this.cachedContent && this.activeBundle === currentBundle) {
@@ -255,19 +254,7 @@ export class ContentLoader {
     }
 
     try {
-      const [arcs, storylets, clues, minigames] = await Promise.all([
-        this.loadContentFile<Arc[]>('arcs.json'),
-        this.loadContentFile<Storylet[]>('storylets.json'),
-        this.loadContentFile<Clue[]>('clues.json'),
-        this.loadContentFile<MiniGame[]>('minigames.json')
-      ]);
-
-      const content: GameContent = {
-        arcs: arcs || [],
-        storylets: storylets || [],
-        clues: clues || [],
-        minigames: minigames || []
-      };
+      const content = await this.loadContentFromBundle(currentBundle);
 
       // Cache the content
       this.cachedContent = content;
@@ -283,15 +270,6 @@ export class ContentLoader {
       return content;
     } catch (error) {
       throw new Error(`Failed to load content from bundle '${currentBundle}': ${error instanceof Error ? error.message : 'Unknown error'}`);
-    }
-  }
-
-  private async loadContentFile<T>(fileName: string): Promise<T | null> {
-    try {
-      return await bundleService.loadActiveContent<T>(fileName);
-    } catch (error) {
-      console.error(`Failed to load ${fileName}:`, error);
-      throw new Error(`Missing or invalid content file: ${fileName}`);
     }
   }
 
@@ -349,7 +327,7 @@ export class ContentLoader {
   }
 
   public async getActiveBundle(): Promise<string | null> {
-    return await bundleService.readActive();
+    return await this.readActiveBundleName();
   }
 
   public async validateContent(): Promise<{ valid: boolean; errors: string[] }> {

@@ -237,19 +237,19 @@ export const GameMenu: React.FC<GameMenuProps> = ({ onStartGame }) => {
   const renderProfiles = () => (
     <div className="game-menu profiles">
       <div className="menu-header">
-        <h2>Select Profile</h2>
-        <p>Choose a profile to load or start a new game</p>
+        <h2>Select Character</h2>
+        <p>Choose a character to load or start a new game</p>
       </div>
 
       <div className="profiles-list">
         {profiles.length === 0 ? (
           <div className="no-profiles">
-            <p>No profiles found</p>
+            <p>No characters found</p>
             <button 
               className="menu-button"
               onClick={() => setCurrentView('newProfile')}
             >
-              Create New Profile
+              Create New Character
             </button>
           </div>
         ) : (
@@ -347,7 +347,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({ onStartGame }) => {
           className="menu-button secondary"
           onClick={() => setCurrentView('profiles')}
         >
-          Back to Profiles
+          Back to Characters
         </button>
       </div>
     </div>

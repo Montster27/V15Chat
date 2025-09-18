@@ -95,7 +95,7 @@ const NavigationMazeGame: React.FC<MiniGameComponentProps> = ({
       pos: start,
       f: 0,
       g: 0,
-      parent: null
+      parent: null as number[] | null
     });
 
     while (openList.length > 0) {
@@ -110,12 +110,13 @@ const NavigationMazeGame: React.FC<MiniGameComponentProps> = ({
       if (x === goal[0] && y === goal[1]) {
         // Reconstruct path
         const path: number[][] = [];
-        let node = current;
+        let node: {pos: number[], f: number, g: number, parent: number[] | null} | null = current;
         while (node) {
           path.unshift(node.pos);
-          node = openList.find(n => n.pos === node!.parent) || null;
-          if (!node && current.parent) {
-            break;
+          if (node.parent) {
+            node = openList.find(n => n.pos[0] === node!.parent![0] && n.pos[1] === node!.parent![1]) || null;
+          } else {
+            node = null;
           }
         }
         return path;

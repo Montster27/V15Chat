@@ -1,8 +1,8 @@
 import Database from '@tauri-apps/plugin-sql';
-// TODO: Implement Tauri filesystem operations when available
-// import { createDir, exists, BaseDirectory } from '@tauri-apps/plugin-fs';
+import { mkdir, exists, BaseDirectory } from '@tauri-apps/plugin-fs';
 
 let db: Database | null = null;
+let initializing: Promise<void> | null = null;
 
 export interface SaveStateBlob {
   gameState: {
@@ -84,22 +84,34 @@ export class DatabaseService {
 
   async initialize(): Promise<void> {
     if (db) return;
+     try {
+      initializing = (async () => {
+        // Ensure the app data directory exists
+        const appDataExists = await exists('', { baseDir: BaseDirectory.AppData });
+        if (!appDataExists) {
+          await mkdir('', { baseDir: BaseDirectory.AppData, recursive: true });
+        }
 
-    try {
-      // TODO: Ensure the app data directory exists when Tauri APIs are available
-      // const appDataExists = await exists('', { baseDir: BaseDirectory.AppData });
-      // if (!appDataExists) {
-      //   await createDir('', { baseDir: BaseDirectory.AppData });
-      // }
+        // Open SQLite database in app data directory
+        db = await Database.load('sqlite:player.db');
 
-      // Open SQLite database in app data directory
-      db = await Database.load('sqlite:player.db');
-      
-      await this.createTables();
-      console.log('Database initialized successfully');
+        // Apply pragmas to reduce lock contention
+        await db!.execute(`
+PRAGMA journal_mode = WAL; 
+PRAGMA synchronous = NORMAL; 
+PRAGMA foreign_keys = ON; 
+PRAGMA busy_timeout = 3000;`);
+
+        await this.createTables();
+        console.log('Database initialized successfully');
+      })();
+
+      await initializing;
     } catch (error) {
       console.error('Failed to initialize database:', error);
       throw error;
+    } finally {
+      initializing = null;
     }
   }
 
@@ -180,6 +192,22 @@ export class DatabaseService {
     await db.execute(`CREATE INDEX IF NOT EXISTS idx_journal_storylet_id ON journal_entries (storylet_id)`);
     
     console.log('Database tables created successfully');
+  }
+
+  // Simple async mutex to serialize DB operations when needed
+  private queue: Promise<any> = Promise.resolve();
+
+  async runExclusive<T>(fn: (db: Database) => Promise<T>): Promise<T> {
+    this.queue = this.queue.catch(() => {}).then(async () => {
+      // no-op to ensure queue stays intact
+    });
+    const resultPromise = this.queue.then(async () => {
+      const database = await this.getDatabase();
+      return await fn(database);
+    });
+    // set queue to resultPromise to chain operations
+    this.queue = resultPromise.then(() => {}).catch(() => {});
+    return resultPromise as Promise<T>;
   }
 
   async getDatabase(): Promise<Database> {

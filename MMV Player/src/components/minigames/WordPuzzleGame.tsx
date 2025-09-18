@@ -50,7 +50,6 @@ const WordPuzzleGame: React.FC<MiniGameComponentProps> = ({
 
   const [timeLeft, setTimeLeft] = useState<number>(minigame.timeLimit);
   const [feedback, setFeedback] = useState<string>('');
-  const [currentWordData, setCurrentWordData] = useState<any>(null);
 
   // Scramble a word
   const scrambleWord = useCallback((word: string): string => {
@@ -84,7 +83,6 @@ const WordPuzzleGame: React.FC<MiniGameComponentProps> = ({
     const scrambled = scrambleWord(word);
     const hints = typeof wordData === 'object' ? [wordData.hint] : minigame.config.hints || [];
 
-    setCurrentWordData(wordData);
     setState(prev => ({
       ...prev,
       currentWord: word.toUpperCase(),

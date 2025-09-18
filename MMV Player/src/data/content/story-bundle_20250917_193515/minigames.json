@@ -1,0 +1,38 @@
+[
+  {
+    "id": "9U6TWyUoXudvfASz3aq8S",
+    "name": "Bed Clue Challenge",
+    "template": "memory-tiles",
+    "params": {
+      "gridSize": 4,
+      "timeLimit": 30,
+      "pairs": 6,
+      "showTime": 2
+    }
+  },
+  {
+    "id": "I-adDfMgDYQ0iIFHdM2oK",
+    "name": "First clue Challenge",
+    "template": "memory-tiles",
+    "params": {
+      "gridSize": 4,
+      "timeLimit": 30,
+      "pairs": 6,
+      "showTime": 2,
+      "length": 3
+    }
+  },
+  {
+    "id": "Rp8Q_Qs_3t3Q-jc5HL3pS",
+    "name": "Meme Challenge",
+    "template": "memory-tiles",
+    "params": {
+      "gridSize": 4,
+      "timeLimit": 30,
+      "pairs": 6,
+      "showTime": 2
+    },
+    "successStoryletId": "yS8IeEG57hfRMWCZlFcRL",
+    "failureStoryletId": "Q-9Za_in7GEAwWfl4ZOzp"
+  }
+]

@@ -14,13 +14,14 @@ interface PatternMemoryState {
 
 const PatternMemoryGame: React.FC<MiniGameComponentProps> = ({
   minigame,
-  isPaused,
   onComplete,
   onPause
 }) => {
-  const gridSize = Math.sqrt(minigame.config.symbols?.length || 9); // Default 3x3 grid
+  const config = minigame.config as any;
+  const timeLimit = Number(config?.timeLimit ?? minigame.timeLimit ?? 60);
+  const gridSize = Number(config?.gridSize ?? 4);
+  const sequenceLength = Number(config?.sequenceLength ?? Math.min(8, gridSize * gridSize));
   const maxLevel = 8;
-  const baseSequenceLength = 3;
 
   const [state, setState] = useState<PatternMemoryState>({
     sequence: [],
@@ -33,79 +34,60 @@ const PatternMemoryGame: React.FC<MiniGameComponentProps> = ({
     level: 1
   });
 
-  const [timeLeft, setTimeLeft] = useState<number>(minigame.timeLimit);
+  const [timeLeft, setTimeLeft] = useState<number>(timeLimit);
   const [feedback, setFeedback] = useState<string>('');
+  const [isGamePaused, setIsGamePaused] = useState(false);
+  const timersRef = React.useRef<number[]>([]);
+  const clearTimers = useCallback(() => {
+    timersRef.current.forEach(id => clearTimeout(id));
+    timersRef.current = [];
+  }, []);
 
   // Generate a random sequence for the current level
-  const generateSequence = useCallback((level: number): number[] => {
-    const sequenceLength = baseSequenceLength + Math.floor(level / 2);
-    const maxCells = gridSize * gridSize;
+  const generateSequence = useCallback((seqLength: number, grid: number): number[] => {
+    const maxCells = grid * grid;
     const sequence: number[] = [];
-    
-    for (let i = 0; i < sequenceLength; i++) {
+
+    for (let i = 0; i < seqLength; i++) {
       sequence.push(Math.floor(Math.random() * maxCells));
     }
-    
+
     return sequence;
-  }, [gridSize, baseSequenceLength]);
+  }, []);
 
-  // Initialize game
-  useEffect(() => {
-    if (!isPaused && state.gamePhase === 'instructions') {
-      const sequence = generateSequence(state.level);
-      setState(prev => ({
-        ...prev,
-        sequence,
-        playerSequence: [],
-        currentStep: 0
-      }));
-    }
-  }, [isPaused, generateSequence, state.level, state.gamePhase]);
+  // MUST be declared before any effect that references it:
+  const handleGameEnd = useCallback((success: boolean, finalScore?: number) => {
+    const result: MiniGameResult = {
+      success,
+      score: finalScore ?? state.score,
+      timeElapsed: 0,
+      attempts: state.attempts,
+      data: { level: state.level, maxLevel }
+    };
+    onComplete(result);
+  }, [state.score, state.attempts, state.level, maxLevel, onComplete]);
 
-  // Timer countdown
+  // Timer countdown — references handleGameEnd (declared above)
   useEffect(() => {
-    if (isPaused || state.gamePhase === 'instructions') return;
-    
-    let timer: number;
+    if (isGamePaused || state.gamePhase === 'instructions') return;
+
+    let timer: number | undefined;
     if (timeLeft > 0) {
-      timer = setTimeout(() => {
-        setTimeLeft(prev => prev - 1);
-      }, 1000);
+      timer = window.setTimeout(() => setTimeLeft(prev => prev - 1), 1000);
+      timersRef.current.push(timer);
     } else {
       // Time's up
       handleGameEnd(false);
     }
 
-    return () => clearTimeout(timer);
-  }, [timeLeft, isPaused, state.gamePhase]);
-
-  // Show pattern sequence
-  const showPattern = useCallback(async () => {
-    setState(prev => ({ ...prev, gamePhase: 'showing', showingPattern: true }));
-    setFeedback('Watch the pattern...');
-
-    for (let i = 0; i < state.sequence.length; i++) {
-      if (isPaused) return;
-      
-      setState(prev => ({ ...prev, currentStep: i }));
-      await new Promise(resolve => setTimeout(resolve, 800));
-      
-      setState(prev => ({ ...prev, currentStep: -1 }));
-      await new Promise(resolve => setTimeout(resolve, 200));
-    }
-
-    setState(prev => ({
-      ...prev,
-      gamePhase: 'input',
-      showingPattern: false,
-      currentStep: 0
-    }));
-    setFeedback('Now repeat the pattern!');
-  }, [state.sequence, isPaused]);
+    return () => {
+      if (timer !== undefined) clearTimeout(timer);
+    };
+  }, [timeLeft, isGamePaused, state.gamePhase, handleGameEnd]);
 
   // Handle cell click
   const handleCellClick = useCallback((cellIndex: number) => {
-    if (isPaused || state.gamePhase !== 'input') return;
+    if (isGamePaused || state.gamePhase !== 'input') return;
 
     const newPlayerSequence = [...state.playerSequence, cellIndex];
     const isCorrect = newPlayerSequence[newPlayerSequence.length - 1] === state.sequence[newPlayerSequence.length - 1];
@@ -136,19 +118,20 @@ const PatternMemoryGame: React.FC<MiniGameComponentProps> = ({
           ...prev,
           score: newScore,
           level: newLevel,
-          sequence: generateSequence(newLevel),
+          sequence: generateSequence(sequenceLength + Math.floor((newLevel - 1) / 2), gridSize),
           playerSequence: [],
           gamePhase: 'feedback'
         }));
         
         setFeedback(`Level ${state.level} complete! Get ready for level ${newLevel}...`);
         
-        setTimeout(() => {
-          showPattern();
+        const id = window.setTimeout(() => {
+          setState(prev => ({ ...prev, gamePhase: 'showing' }));
         }, 2000);
+        timersRef.current.push(id);
       }
     }
-  }, [isPaused, state, timeLeft, maxLevel, generateSequence, showPattern]);
+  }, [isGamePaused, state, timeLeft, maxLevel, handleGameEnd, sequenceLength, gridSize]);
 
   const handleWrongInput = useCallback(() => {
     const newAttempts = state.attempts + 1;
@@ -163,31 +146,88 @@ const PatternMemoryGame: React.FC<MiniGameComponentProps> = ({
       handleGameEnd(false);
     } else {
       setFeedback(`Wrong! Try again. ${(minigame.maxAttempts || 3) - newAttempts} attempts left.`);
-      setTimeout(() => {
-        showPattern();
+      const id = window.setTimeout(() => {
+        setState(prev => ({ ...prev, gamePhase: 'showing' }));
       }, 2000);
+      timersRef.current.push(id);
     }
-  }, [state.attempts, minigame.maxAttempts, showPattern]);
-
-  const handleGameEnd = useCallback((success: boolean, finalScore?: number) => {
-    const result: MiniGameResult = {
-      success,
-      score: finalScore || state.score,
-      timeElapsed: 0, // Will be calculated by overlay
-      attempts: state.attempts,
-      data: {
-        level: state.level,
-        maxLevel: maxLevel
-      }
-    };
-    
-    onComplete(result);
-  }, [state.score, state.attempts, state.level, maxLevel, onComplete]);
+  }, [state.attempts, minigame.maxAttempts]);
 
   const startGame = useCallback(() => {
-    setState(prev => ({ ...prev, gamePhase: 'showing' }));
-    showPattern();
-  }, [showPattern]);
+    // 1) hard reset timers and pause
+    clearTimers();
+    setIsGamePaused(false);
+
+    // 2) seed countdown
+    setTimeLeft(timeLimit);
+
+    // 3) create a fresh sequence
+    const seq = generateSequence(sequenceLength, gridSize);
+
+    // 4) advance state to "showing"
+    setState(prev => ({
+      ...prev,
+      gamePhase: 'showing',
+      level: 1,
+      attempts: 0,
+      score: 0,
+      sequence: seq,
+      playerSequence: [],
+    }));
+  }, [clearTimers, timeLimit, sequenceLength, gridSize]);
+
+  // Playback effect: when phase becomes "showing", animate the sequence then switch to "input"
+  useEffect(() => {
+    if (state.gamePhase !== 'showing') return;
+
+    // Guard: if sequence is missing, create one (shouldn't happen but keeps it safe)
+    if (!state.sequence || state.sequence.length === 0) {
+      const regen = generateSequence(sequenceLength, gridSize);
+      setState(prev => ({ ...prev, sequence: regen }));
+      return;
+    }
+
+    setFeedback('Watch the pattern...');
+    setState(prev => ({ ...prev, showingPattern: true, currentStep: -1 }));
+
+    // Animate cells in order; record timers so we can clear on unmount/phase change
+    const timers: number[] = [];
+    let i = 0;
+
+    const playNext = () => {
+      if (i >= state.sequence.length) {
+        // Done showing → go to input
+        setState(prev => ({
+          ...prev,
+          gamePhase: 'input',
+          showingPattern: false,
+          currentStep: 0
+        }));
+        setFeedback('Now repeat the pattern!');
+        return;
+      }
+
+      setState(prev => ({ ...prev, currentStep: i }));
+
+      // Flash cell, then move to next after gap
+      const hideTimer = window.setTimeout(() => {
+        setState(prev => ({ ...prev, currentStep: -1 }));
+        const nextTimer = window.setTimeout(() => {
+          i++;
+          playNext();
+        }, 200);
+        timers.push(nextTimer);
+      }, 600);
+      timers.push(hideTimer);
+    };
+
+    const startTimer = window.setTimeout(playNext, 500);
+    timers.push(startTimer);
+
+    return () => {
+      timers.forEach(t => clearTimeout(t));
+    };
+  }, [state.gamePhase, state.sequence, gridSize, sequenceLength]);
 
   const renderGrid = () => {
     const cells = [];
@@ -225,6 +265,27 @@ const PatternMemoryGame: React.FC<MiniGameComponentProps> = ({
     );
   };
 
+  // Keyboard accessibility: allow numeric keys 1..N to select cells during input
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (state.gamePhase !== 'input' || isGamePaused) return;
+      const key = e.key;
+      const num = parseInt(key, 10);
+      if (!isNaN(num)) {
+        const index = num - 1;
+        if (index >= 0 && index < gridSize * gridSize) {
+          e.preventDefault();
+          handleCellClick(index);
+        }
+      }
+    };
+    document.addEventListener('keydown', handler);
+    return () => document.removeEventListener('keydown', handler);
+  }, [state.gamePhase, isGamePaused, gridSize, handleCellClick]);
+
+  // Cleanup timers on unmount
+  useEffect(() => clearTimers, [clearTimers]);
+
   if (state.gamePhase === 'instructions') {
     return (
       <div className="minigame-instructions">
@@ -245,7 +306,8 @@ const PatternMemoryGame: React.FC<MiniGameComponentProps> = ({
           </div>
         </div>
         
-        <button 
+        <button
+          type="button"
           className="btn btn-primary start-game"
           onClick={startGame}
           autoFocus

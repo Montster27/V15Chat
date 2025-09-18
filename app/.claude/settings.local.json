@@ -11,7 +11,14 @@
       "Read(//Users/montysharma/v15Chat/**)",
       "Bash(find:*)",
       "Bash(npm install:*)",
-      "Bash(pnpm add:*)"
+      "Bash(pnpm add:*)",
+      "Bash(npm run test:run:*)",
+      "Bash(tsx:*)",
+      "Bash(npm run test:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx eslint:*)",
+      "Bash(npx prettier:*)",
+      "Bash(mkdir:*)"
     ],
     "deny": [],
     "ask": []

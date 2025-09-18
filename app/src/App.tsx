@@ -3,7 +3,7 @@ import Shell from './components/Shell';
 import { contentLoader } from './services/ContentLoader';
 import { bundleEventEmitter } from './services/PublishService';
 import { useBundle } from './store/bundle';
-import { invoke } from '@tauri-apps/api/core';
+import { safeInvoke, isTauri } from './tauri/bridge';
 
 export default function App() {
   const [isInitialized, setIsInitialized] = useState(false);
@@ -18,11 +18,13 @@ export default function App() {
         // Check if we have an active bundle
         const activeBundle = await contentLoader.getActiveBundle();
         
-        if (!activeBundle) {
+        if (!activeBundle && isTauri()) {
           console.log('No active bundle found, installing default...');
           // Install default bundle if none exists
-          await invoke('install_default_bundle');
+          await safeInvoke('install_default_bundle');
           console.log('✅ Default bundle installed');
+        } else if (!activeBundle && !isTauri()) {
+          console.log('⚠️ Running in web mode - no bundle management available');
         }
 
         // Load active bundle content and hydrate stores

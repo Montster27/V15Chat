@@ -1,0 +1,16 @@
+{
+  "id": "Test-warp-2",
+  "name": "Test warp 2",
+  "version": "1.0.0",
+  "engineVersion": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "createdAt": "2025-09-16T13:01:08.272Z",
+  "description": "",
+  "author": "",
+  "files": [
+    "arcs.json",
+    "storylets.json",
+    "clues.json",
+    "minigames.json"
+  ]
+}

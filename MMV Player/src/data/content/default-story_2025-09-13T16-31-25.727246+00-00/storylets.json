@@ -1,0 +1,24 @@
+[
+  {
+    "arcId": "intro-arc",
+    "choices": [
+      {
+        "id": "choice-1",
+        "kind": "End",
+        "text": "Continue exploring",
+        "toId": null
+      }
+    ],
+    "clueIds": [],
+    "conditions": null,
+    "effects": null,
+    "end": false,
+    "id": "welcome",
+    "miniGameRef": null,
+    "start": true,
+    "text": "Welcome to the MMV Player! This is your first storylet. You can import new story bundles or create your own content.",
+    "title": "Welcome",
+    "x": 100,
+    "y": 100
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "I-adDfMgDYQ0iIFHdM2oK",
+    "name": "First clue Challenge",
+    "template": "memory-tiles",
+    "params": {
+      "gridSize": 4,
+      "timeLimit": 30,
+      "pairs": 6,
+      "showTime": 2
+    },
+    "successStoryletId": "MgxVk8WoIsI_CCj2woQI2",
+    "failureStoryletId": "YsJ9_dOCsbDoXCKRO8eEy"
+  }
+]

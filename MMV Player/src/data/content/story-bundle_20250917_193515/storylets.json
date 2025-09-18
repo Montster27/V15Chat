@@ -1,0 +1,83 @@
+[
+  {
+    "id": "6Qs6zi7FKFpU2t182EliT",
+    "arcId": "Bo6RTzyKkNp2edARlJxVj",
+    "title": "Start",
+    "text": "You start",
+    "x": 250,
+    "y": 215,
+    "choices": [
+      {
+        "id": "Gijx7IOf5adwks1U7plCI",
+        "text": "Jump",
+        "kind": "Create",
+        "toId": "UXKBOTMjbh_MKHDgAI9zJ",
+        "clueId": null,
+        "targetArcId": null
+      }
+    ],
+    "clueIds": []
+  },
+  {
+    "id": "HAMaeYqL-b9rZU9PujXnX",
+    "arcId": "Bo6RTzyKkNp2edARlJxVj",
+    "title": "Meme — Challenge",
+    "text": "You must complete the Memory Challenge to proceed.",
+    "x": 767,
+    "y": 212,
+    "choices": [],
+    "clueIds": [],
+    "miniGameRef": "Rp8Q_Qs_3t3Q-jc5HL3pS",
+    "hasMiniGame": true
+  },
+  {
+    "id": "MC8MKRTVipGv9M3MyyDTr",
+    "arcId": "-jjkcC3yVdG46VVv7T-pK",
+    "title": "Look around",
+    "text": "as you look around a young woman approaches you",
+    "x": 715,
+    "y": 324,
+    "choices": [],
+    "clueIds": []
+  },
+  {
+    "id": "Q-9Za_in7GEAwWfl4ZOzp",
+    "arcId": "Bo6RTzyKkNp2edARlJxVj",
+    "title": "Meme — Failure",
+    "text": "The challenge proved too difficult.",
+    "x": 1017,
+    "y": 350,
+    "choices": [],
+    "clueIds": []
+  },
+  {
+    "id": "UXKBOTMjbh_MKHDgAI9zJ",
+    "arcId": "Bo6RTzyKkNp2edARlJxVj",
+    "title": "Jump",
+    "text": "Up",
+    "x": 510,
+    "y": 215,
+    "choices": [
+      {
+        "id": "6lKPOFEzBN-tWkhVtddKW",
+        "text": "Investigate: Meme",
+        "kind": "Clue",
+        "toId": "HAMaeYqL-b9rZU9PujXnX",
+        "clueId": "p-4UQ-bH6pPLgNITbcK4M"
+      }
+    ],
+    "clueIds": [
+      "p-4UQ-bH6pPLgNITbcK4M"
+    ]
+  },
+  {
+    "id": "yS8IeEG57hfRMWCZlFcRL",
+    "arcId": "Bo6RTzyKkNp2edARlJxVj",
+    "title": "Meme — Success",
+    "text": "You successfully completed the challenge!",
+    "x": 1049,
+    "y": 139,
+    "choices": [],
+    "clueIds": []
+  }
+]

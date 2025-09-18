@@ -1,0 +1,18 @@
+[
+  {
+    "id": "-jjkcC3yVdG46VVv7T-pK",
+    "name": "Library",
+    "version": 1,
+    "createdAt": 1758027887274,
+    "updatedAt": 1758027896864,
+    "exitStoryletIds": []
+  },
+  {
+    "id": "htiQYz_kWqtaei-_rRfb2",
+    "name": "Start",
+    "version": 1,
+    "createdAt": 1755590880677,
+    "updatedAt": 1757967409681,
+    "exitStoryletIds": []
+  }
+]

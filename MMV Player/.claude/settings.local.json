@@ -31,7 +31,21 @@
       "Bash(gtimeout:*)",
       "Bash(cargo:*)",
       "mcp__zen__debug",
-      "WebSearch"
+      "WebSearch",
+      "Bash(pkill:*)",
+      "Bash(lsof:*)",
+      "Bash(kill:*)",
+      "Read(//Users/montysharma/Library/**)",
+      "Bash(ln:*)",
+      "Bash(curl:*)",
+      "Bash(zip:*)",
+      "Bash(npm run tauri:*)",
+      "Bash(cat:*)",
+      "Bash(shasum:*)",
+      "Bash(./bundle_dmg.sh:*)",
+      "Bash(brew install:*)",
+      "Bash(xargs kill:*)",
+      "Bash(npm run prebuild:*)"
     ],
     "deny": [],
     "ask": []

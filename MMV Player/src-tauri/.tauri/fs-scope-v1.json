@@ -1,0 +1,38 @@
+{
+  "scopes": {
+    "fs": [
+      {
+        "path": "$APPDATA",
+        "recursive": true
+      },
+      {
+        "path": "$APPDATA/**",
+        "recursive": true
+      },
+      {
+        "path": "$RESOURCE",
+        "recursive": true
+      },
+      {
+        "path": "$RESOURCE/**",
+        "recursive": true
+      },
+      {
+        "path": "/Users/montysharma/v15Chat/MMV Player/src/data",
+        "recursive": true
+      },
+      {
+        "path": "/Users/montysharma/v15Chat/MMV Player/src/data/**",
+        "recursive": true
+      },
+      {
+        "path": "/Users/montysharma/v15Chat/MMV Player/src/data/content",
+        "recursive": true
+      },
+      {
+        "path": "/Users/montysharma/v15Chat/MMV Player/src/data/content/**",
+        "recursive": true
+      }
+    ]
+  }
+}

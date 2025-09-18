@@ -1,0 +1,16 @@
+{
+  "id": "story-bundle",
+  "name": "Story Bundle",
+  "version": "1.0.0",
+  "engineVersion": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "createdAt": "2025-09-17T19:35:15.569Z",
+  "description": "",
+  "author": "",
+  "files": [
+    "arcs.json",
+    "storylets.json",
+    "clues.json",
+    "minigames.json"
+  ]
+}

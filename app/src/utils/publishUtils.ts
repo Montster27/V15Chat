@@ -1,3 +1,21 @@
+/**
+ * @fileoverview DEPRECATED - Legacy export utilities
+ * @deprecated This entire file is deprecated. Use PublishService from '../services/PublishService' instead.
+ * 
+ * This file contains legacy export functionality that writes directly to hardcoded paths.
+ * The new bundle system provides:
+ * - Atomic bundle operations (write → flip active)
+ * - Proper error handling and validation
+ * - Checksum verification
+ * - Bundle versioning and metadata
+ * - Web development support
+ * 
+ * Migration guide:
+ * - Replace publishToGame() calls with PublishService.createBundle()
+ * - Use BundleExportDialog component for UI
+ * - Use bundle store for state management
+ */
+
 import { db } from '../db/dexie';
 import type { Arc, Storylet, Clue, MiniGame } from '../types';
 import { invoke } from '@tauri-apps/api/core';
@@ -24,9 +42,27 @@ export interface PublishResult {
 /**
  * Export all Interactive Fiction content to the game directory
  * @deprecated This legacy export function writes to hardcoded paths. Use PublishService instead.
+ * 
+ * **DEPRECATED**: This function is no longer supported and will be removed in a future version.
+ * 
+ * **Migration**: Use `PublishService.createBundle()` instead:
+ * ```typescript
+ * import { PublishService } from '../services/PublishService';
+ * 
+ * const result = await PublishService.createBundle({
+ *   bundleId: 'my-story-v1',
+ *   name: 'My Story',
+ *   version: '1.0.0',
+ *   author: 'Author Name',
+ *   description: 'Story description',
+ *   dryRun: false
+ * });
+ * ```
  */
 export async function publishToGame(): Promise<PublishResult> {
   console.warn('⚠️ publishToGame() is DEPRECATED. Use PublishService.createBundle() instead for proper bundle management.');
+  console.warn('⚠️ This function writes to hardcoded paths and lacks proper error handling.');
+  console.warn('⚠️ See file header for migration guide to the new bundle system.');
   
   try {
     console.log('🚀 Starting content export...');
@@ -254,8 +290,10 @@ function transformMinigamesForGame(minigames: MiniGame[]) {
 
 /**
  * Get export statistics
+ * @deprecated Use ContentLoader or the new bundle validation system instead
  */
 export async function getExportStats() {
+  console.warn('⚠️ getExportStats() is DEPRECATED. Use ContentLoader.validateContent() or bundle store instead.');
   const [arcs, storylets, clues, minigames] = await Promise.all([
     db.arcs.toArray(),
     db.storylets.toArray(),

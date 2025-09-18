@@ -28,7 +28,6 @@ const LogicSequenceGame: React.FC<MiniGameComponentProps> = ({
   onPause
 }) => {
   const maxLevel = 8;
-  const sequencesPerLevel = 3;
 
   const sequencePatterns: Record<string, SequencePattern> = {
     arithmetic: {

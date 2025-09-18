@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef, useCallback } from 'react';
 import { useArcs } from '../store/arcs';
 import { useClues } from '../store/clues';
 import ConfirmDialog from './ConfirmDialog';
@@ -14,11 +14,143 @@ export default function LeftSidebar(){
   // delete confirmation state
   const [deleteConfirm, setDeleteConfirm] = useState<{ id: string; name: string } | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  
+  // Resize state
+  const [width, setWidth] = useState(() => {
+    const saved = localStorage.getItem('leftSidebarWidth');
+    return saved ? parseInt(saved, 10) : 260;
+  });
+  const [isResizing, setIsResizing] = useState(false);
+  const sidebarRef = useRef<HTMLDivElement>(null);
+  const startX = useRef(0);
+  const startWidth = useRef(0);
 
   useEffect(()=>{ load(); loadClues(); },[]);
 
+  // Handle resize mouse down
+  const handleMouseDown = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsResizing(true);
+    startX.current = e.clientX;
+    startWidth.current = width;
+  }, [width]);
+
+  // Handle mouse move during resize
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!isResizing) return;
+      
+      const diff = e.clientX - startX.current;
+      const newWidth = Math.max(200, Math.min(500, startWidth.current + diff));
+      setWidth(newWidth);
+    };
+
+    const handleMouseUp = () => {
+      if (isResizing) {
+        setIsResizing(false);
+        // Save to localStorage
+        localStorage.setItem('leftSidebarWidth', width.toString());
+      }
+    };
+
+    if (isResizing) {
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
+      // Prevent text selection while dragging
+      document.body.style.userSelect = 'none';
+      document.body.style.cursor = 'col-resize';
+    }
+
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+      document.body.style.userSelect = '';
+      document.body.style.cursor = '';
+    };
+  }, [isResizing, width]);
+
   return (
-    <div className="panel" style={{width:260,padding:12,display:'flex',flexDirection:'column',gap:8}}>
+    <div 
+      ref={sidebarRef}
+      className="panel" 
+      style={{
+        width,
+        padding:12,
+        display:'flex',
+        flexDirection:'column',
+        gap:8,
+        position:'relative',
+        flexShrink: 0
+      }}
+    >
+      {/* Resize Handle */}
+      <div
+        onMouseDown={handleMouseDown}
+        title="Drag to resize panel"
+        style={{
+          position: 'absolute',
+          right: -4,
+          top: 0,
+          bottom: 0,
+          width: 8,
+          cursor: 'col-resize',
+          zIndex: 10,
+          background: isResizing ? 'var(--accent)' : 'transparent',
+          transition: 'background 0.2s',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center'
+        }}
+        onMouseEnter={(e) => {
+          if (!isResizing) {
+            e.currentTarget.style.background = 'var(--border)';
+          }
+        }}
+        onMouseLeave={(e) => {
+          if (!isResizing) {
+            e.currentTarget.style.background = 'transparent';
+          }
+        }}
+      >
+        {/* Visual dots indicator */}
+        <div style={{
+          width: 2,
+          height: 30,
+          background: isResizing ? 'white' : 'var(--ink)',
+          opacity: isResizing ? 0.8 : 0.3,
+          borderRadius: 1,
+          position: 'relative'
+        }}>
+          <div style={{
+            position: 'absolute',
+            top: -8,
+            left: -1,
+            width: 4,
+            height: 4,
+            background: 'inherit',
+            borderRadius: '50%'
+          }} />
+          <div style={{
+            position: 'absolute',
+            top: '50%',
+            left: -1,
+            transform: 'translateY(-50%)',
+            width: 4,
+            height: 4,
+            background: 'inherit',
+            borderRadius: '50%'
+          }} />
+          <div style={{
+            position: 'absolute',
+            bottom: -8,
+            left: -1,
+            width: 4,
+            height: 4,
+            background: 'inherit',
+            borderRadius: '50%'
+          }} />
+        </div>
+      </div>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
         <h3 style={{margin:0}}>Arcs</h3>
         <button className="button" onClick={()=>createArc('New Arc')}>＋</button>

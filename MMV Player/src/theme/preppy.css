@@ -1,0 +1,117 @@
+/* Preppy theme applied to MMV Player */
+:root{
+  --bg: #f9fafb;
+  --ink: #2b2b33;
+  --pastel-mint: #c9f7e8;
+  --pastel-peach:#ffd9c7;
+  --pastel-lav:#e6d9ff;
+  --pastel-rose:#ffd3e0;
+  --pastel-sea:#d9f0ff;
+  --accent:#8b7bd1;
+  --accent-strong:#6d5fc0;
+  --warn:#ffb0b0;
+  --ok:#b7f0c4;
+  --grid:#e8eef6;
+  --panel:#ffffffd9;
+  --border:#dcdfe6;
+  --shadow: 0 1px 2px rgb(0 0 0 / 8%);
+
+  /* Bridge: map preppy tokens to app tokens used across screens */
+  /* Primary palette and containers */
+  --color-primary: var(--accent);
+  --color-primary-hover: var(--accent-strong);
+  --color-primary-container: var(--pastel-lav);
+  --color-on-primary-container: var(--ink);
+
+  /* Surfaces and text */
+  --color-surface: var(--panel);
+  --color-surface-variant: #f2f4f8;
+  --color-on-surface: var(--ink);
+  --color-on-surface-variant: #5b6470;
+  --color-outline: var(--border);
+
+  /* Tertiary (success/info style containers) */
+  --color-tertiary: #4fb3a6;
+  --color-tertiary-container: var(--pastel-mint);
+  --color-on-tertiary-container: var(--ink);
+
+  /* Error states */
+  --color-error: #e25555;
+  --color-error-container: var(--warn);
+  --color-on-error-container: #5a1a1a;
+  --color-on-error: #ffffff;
+
+  /* Background suite used by App.css */
+  --bg-primary: var(--bg);
+  --bg-secondary: #f2f6fb;
+  --bg-tertiary: #e9eef6;
+  --bg-card: var(--panel);
+  --bg-overlay: rgba(0,0,0,0.5);
+
+  --text-primary: var(--ink);
+  --text-secondary: #5b6470;
+  --text-muted: #7a8592;
+  --text-inverse: #ffffff;
+}
+
+html,body,#root{height:100%}
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.button{
+  background: var(--accent);
+  color: white; border: 1px solid var(--accent-strong);
+  padding: 8px 12px; border-radius: 10px; box-shadow: var(--shadow);
+}
+.button:hover{ background: var(--accent-strong) }
+
+.panel{
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px; box-shadow: var(--shadow);
+}
+
+.canvas-bg{
+  background-image:
+    linear-gradient(0deg, transparent 24px, var(--grid) 25px),
+    linear-gradient(90deg, transparent 24px, var(--grid) 25px);
+  background-size: 25px 25px;
+  background-color: var(--pastel-sea);
+}
+
+.storylet-node{
+  fill: white; stroke: var(--border); stroke-width: 1.5px;
+  rx: 10;
+}
+
+.storylet-node text{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  fill: var(--ink);
+  dominant-baseline: text-before-edge;
+  text-anchor: start;
+}
+
+.storylet-node--start{ stroke: var(--pastel-mint); stroke-width: 2px; }
+.storylet-node--end{ stroke: var(--pastel-rose); stroke-width: 2px; }
+.storylet-node--has-clue{ outline: 2px dashed var(--pastel-peach); }
+.storylet-node--has-minigame{ outline: 3px dotted var(--pastel-lav); }
+.storylet-node--selected{ stroke: var(--accent-strong); stroke-width: 3px; }
+
+.link{ stroke: #9aa6b2; stroke-width: 1.5px; fill: none; }
+.link--selected{ stroke: var(--accent-strong); stroke-width: 2px; }
+.link-label{ font-size: 12px; fill: #556; }
+
+.link-minigame-success{ stroke: #22c55e; stroke-width: 2px; fill: none; }
+.link-minigame-failure{ stroke: #ef4444; stroke-width: 2px; fill: none; }
+
+.warning{ background: var(--warn); padding:6px 8px; border-radius: 8px; }
+.success{ background: var(--ok); padding:6px 8px; border-radius: 8px; }
+
+.input, .select, textarea{
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px; width: 100%;
+}

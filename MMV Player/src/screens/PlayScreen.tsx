@@ -1,9 +1,35 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
-import { useGameState } from '../hooks/useGameState';
-import type { Choice, Minigame } from '../types/content';
+import { useGameState } from '../context/GameStateContext';
+import type { Choice, Minigame, MinigameReward } from '../types/content';
 import type { MiniGameResult } from '../types/minigame';
 import MiniGameOverlay from '../components/MiniGameOverlay';
+
+const ManualSaveButton: React.FC<{ disabled?: boolean }> = ({ disabled }) => {
+  const { saveManual } = useGameState();
+  const [saving, setSaving] = useState(false);
+
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      await saveManual();
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <button
+      className="save-btn"
+      onClick={handleSave}
+      aria-label="Save game"
+      disabled={disabled || saving}
+      title="Create a manual save"
+    >
+      💾 {saving ? 'Saving...' : 'Save'}
+    </button>
+  );
+};
 
 const PlayScreen: React.FC = () => {
   const [, setLocation] = useLocation();
@@ -11,7 +37,9 @@ const PlayScreen: React.FC = () => {
     state, 
     getCurrentStorylet, 
     getAvailableChoices, 
-    navigateToStorylet 
+    navigateToStorylet,
+    applyEffects,
+    completeMinigame,
   } = useGameState();
   
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -28,6 +56,60 @@ const PlayScreen: React.FC = () => {
       setLocation('/');
     }
   }, [state.contentBundle, state.isLoading, setLocation]);
+
+  // If a minigame was requested via session (e.g., from a clue), open it when content is ready
+  useEffect(() => {
+    (async () => {
+      console.log('[PlayScreen] Minigame detection effect:', {
+        hasBundle: !!state.contentBundle,
+        isMiniGameOpen,
+        hasActiveMinigame: !!activeMiniGame,
+        minigamesCount: state.contentBundle?.minigames?.length || 0,
+        minigameIds: state.contentBundle?.minigames?.map(m => m.id) || [],
+      });
+      
+      if (!state.contentBundle || isMiniGameOpen || activeMiniGame) {
+        console.log('[PlayScreen] Skipping minigame check - conditions not met');
+        return;
+      }
+      
+      const mgId = sessionStorage.getItem('mmv:startMinigameId');
+      console.log('[PlayScreen] Session minigame ID:', mgId);
+      
+      if (!mgId) return;
+      
+      const mg = state.contentBundle.minigames.find(m => m.id === mgId);
+      console.log('[PlayScreen] Found minigame:', mg);
+      
+      if (mg) {
+        console.log('[PlayScreen] Opening minigame:', mg.id);
+        setActiveMiniGame(mg);
+        setIsMiniGameOpen(true);
+        // Clear only after we actually opened it
+        sessionStorage.removeItem('mmv:startMinigameId');
+      } else {
+        console.warn('[PlayScreen] Minigame not found with ID:', mgId);
+        console.log('[PlayScreen] Available minigame IDs:', state.contentBundle.minigames.map(m => m.id));
+      }
+      // If not found yet, keep the session key for a later render when content is ready
+    })();
+  }, [state.contentBundle, isMiniGameOpen, activeMiniGame]);
+
+  // Auto-open if the current storylet declares a mini game (Studio exports miniGameRef on the storylet)
+  useEffect(() => {
+    if (!state.contentBundle || !currentStorylet || isMiniGameOpen || activeMiniGame) return;
+
+    // Studio has used both miniGameRef and minigameRef in different spots; support both.
+    const sl: any = currentStorylet as any;
+    const mgId: string | undefined = sl.miniGameRef || sl.minigameRef;
+    if (!mgId) return;
+
+    const mg = state.contentBundle.minigames.find(m => m.id === mgId);
+    if (mg && !state.completedMinigames.includes(mg.id)) {
+      setActiveMiniGame(mg);
+      setIsMiniGameOpen(true);
+    }
+  }, [state.contentBundle, currentStorylet, isMiniGameOpen, activeMiniGame, state.completedMinigames]);
 
   const handleChoiceSelect = async (choice: Choice) => {
     if (isTransitioning || !choice.targetStorylet) return;
@@ -62,65 +144,35 @@ const PlayScreen: React.FC = () => {
 
   const handleMiniGameComplete = async (result: MiniGameResult | null) => {
     setIsMiniGameOpen(false);
-    
     if (!activeMiniGame) return;
-    
+
     try {
       setIsTransitioning(true);
 
-      // Process mini-game outcome through NavigationEngine
-      // TODO: Integrate with NavigationEngine.processMinigameOutcome()
-      
-      if (result?.success) {
-        // Apply success rewards
-        console.log('Mini-game completed successfully:', result);
-        
-        // Apply rewards from minigame.rewards.success
-        if (activeMiniGame.rewards.success) {
-          for (const reward of activeMiniGame.rewards.success) {
-            switch (reward.type) {
-              case 'unlock_storylet':
-                // TODO: Unlock storylet
-                console.log('Unlocking storylet:', reward.storylet);
-                break;
-              case 'add_clue':
-                // TODO: Add clue to game state
-                console.log('Adding clue:', reward.clue);
-                break;
-              case 'set_flag':
-                // TODO: Set game flag
-                console.log('Setting flag:', reward.flag, reward.value);
-                break;
-            }
-          }
-        }
-      } else if (result === null) {
-        // Game was cancelled/abandoned
-        console.log('Mini-game was cancelled');
-      } else {
-        // Apply failure rewards/consequences
-        console.log('Mini-game failed:', result);
-        
-        if (activeMiniGame.rewards.failure) {
-          for (const reward of activeMiniGame.rewards.failure) {
-            // Process failure outcomes...
-            console.log('Processing failure reward:', reward);
-          }
-        }
+      const nextFromRewards = (rewards: MinigameReward[]) =>
+        (rewards.find(r => r.type === 'unlock_storylet' && r.storylet)?.storylet) || null;
+
+      let nextTarget: string | null = null;
+
+      if (result && result.success) {
+        const rewards = activeMiniGame.rewards?.success ?? [];
+        if (rewards.length) applyEffects(rewards as any);
+        await completeMinigame(activeMiniGame.id);
+        nextTarget = nextFromRewards(rewards) || (activeMiniGame as any).successStoryletId || null;
+      } else if (result && !result.success) {
+        const rewards = activeMiniGame.rewards?.failure ?? [];
+        if (rewards.length) applyEffects(rewards as any);
+        await completeMinigame(activeMiniGame.id);
+        nextTarget = nextFromRewards(rewards) || (activeMiniGame as any).failureStoryletId || null;
       }
 
-      // Continue with original choice navigation if there was a target
-      const originalChoice = availableChoices.find(c => c.minigameRef === activeMiniGame.id);
-      if (originalChoice?.targetStorylet) {
-        await new Promise(resolve => setTimeout(resolve, 300));
-        navigateToStorylet(originalChoice.targetStorylet);
+      // Fallback: continue along the originating choice if present
+      if (!nextTarget) {
+        const originalChoice = availableChoices.find(c => c.minigameRef === activeMiniGame.id);
+        if (originalChoice?.targetStorylet) nextTarget = originalChoice.targetStorylet;
       }
 
-      // TODO: Trigger autosave after mini-game completion
-      console.log('TODO: Autosave after mini-game completion');
-
-    } catch (error) {
-      console.error('Failed to process mini-game result:', error);
+      if (nextTarget) await navigateToStorylet(nextTarget);
     } finally {
       setActiveMiniGame(null);
       setIsTransitioning(false);
@@ -181,14 +233,17 @@ const PlayScreen: React.FC = () => {
           )}
         </div>
 
-        <button 
-          className="journal-btn"
-          onClick={handleJournalOpen}
-          aria-label="Open journal"
-          disabled={isTransitioning}
-        >
-          📓 Journal
-        </button>
+        <div className="play-actions">
+          <button 
+            className="journal-btn"
+            onClick={handleJournalOpen}
+            aria-label="Open journal"
+            disabled={isTransitioning}
+          >
+            📓 Journal
+          </button>
+          <ManualSaveButton disabled={isTransitioning} />
+        </div>
       </header>
 
       {/* Main storylet content */}
@@ -326,6 +381,7 @@ const PlayScreen: React.FC = () => {
         minigame={activeMiniGame}
         onClose={handleMiniGameComplete}
       />
+
     </div>
   );
 };

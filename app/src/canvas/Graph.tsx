@@ -1,19 +1,115 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { useArcs } from '../store/arcs';
 import { useStorylets } from '../store/storylets';
 import { defaultPlacement } from './graphLayout';
 import SVGWrappedText from '../components/SVGWrappedText';
 import { db } from '../db/dexie';
 import type { MiniGame } from '../types';
+import './Graph.css';
 
 export default function Graph(){
   const svgRef = useRef<SVGSVGElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const { currentArcId } = useArcs();
   const { storylets, loadForArc, add, setSelected, selectedId, move } = useStorylets();
   const nodes = useMemo(()=> (currentArcId ? (storylets[currentArcId] ?? []) : []), [storylets, currentArcId]);
   const [minigames, setMinigames] = useState<MiniGame[]>([]);
 
   useEffect(()=>{ if(currentArcId) loadForArc(currentArcId); }, [currentArcId]);
+
+  // Calculate content bounds based on node positions
+  useEffect(() => {
+    if (nodes.length === 0) {
+      setContentBounds({minX: 0, minY: 0, maxX: 1000, maxY: 1000});
+      return;
+    }
+    
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    nodes.forEach(node => {
+      const x = node.x ?? 0;
+      const y = node.y ?? 0;
+      minX = Math.min(minX, x - 100);
+      minY = Math.min(minY, y - 100);
+      maxX = Math.max(maxX, x + 320); // node width + padding
+      maxY = Math.max(maxY, y + 220); // node height + padding
+    });
+    
+    // Ensure minimum canvas size
+    const width = Math.max(maxX - minX, 1000);
+    const height = Math.max(maxY - minY, 1000);
+    
+    setContentBounds({
+      minX: Math.min(minX, 0),
+      minY: Math.min(minY, 0),
+      maxX: minX + width,
+      maxY: minY + height
+    });
+  }, [nodes]);
+
+  // Update viewport size on container resize
+  useEffect(() => {
+    const updateViewportSize = () => {
+      if (containerRef.current) {
+        const rect = containerRef.current.getBoundingClientRect();
+        setViewportSize({width: rect.width, height: rect.height});
+      }
+    };
+    
+    updateViewportSize();
+    window.addEventListener('resize', updateViewportSize);
+    return () => window.removeEventListener('resize', updateViewportSize);
+  }, []);
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!scrollContainerRef.current) return;
+      
+      const scrollAmount = 50;
+      
+      switch(e.key) {
+        case 'ArrowUp':
+          e.preventDefault();
+          scrollContainerRef.current.scrollTop -= scrollAmount;
+          break;
+        case 'ArrowDown':
+          e.preventDefault();
+          scrollContainerRef.current.scrollTop += scrollAmount;
+          break;
+        case 'ArrowLeft':
+          e.preventDefault();
+          scrollContainerRef.current.scrollLeft -= scrollAmount;
+          break;
+        case 'ArrowRight':
+          e.preventDefault();
+          scrollContainerRef.current.scrollLeft += scrollAmount;
+          break;
+        case '=':
+        case '+':
+          if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+            setZoom(prev => Math.min(2, prev * 1.2));
+          }
+          break;
+        case '-':
+          if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+            setZoom(prev => Math.max(0.25, prev * 0.8));
+          }
+          break;
+        case '0':
+          if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+            setZoom(1);
+          }
+          break;
+      }
+    };
+    
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   // Load minigames for the current arc
   useEffect(() => {
@@ -36,31 +132,28 @@ export default function Graph(){
 
   const [drag, setDrag] = useState<{id:string; dx:number; dy:number} | null>(null);
   const [isDragging, setIsDragging] = useState(false);
-  const [pan, setPan] = useState<{x: number; y: number}>({x: 0, y: 0});
-  const [panDrag, setPanDrag] = useState<{startX: number; startY: number; initialPanX: number; initialPanY: number} | null>(null);
+  const [viewportSize, setViewportSize] = useState({width: 0, height: 0});
+  const [contentBounds, setContentBounds] = useState({minX: 0, minY: 0, maxX: 0, maxY: 0});
+  const [scrollPosition, setScrollPosition] = useState({x: 0, y: 0});
+  const [zoom, setZoom] = useState(1);
 
   const svgPoint = (e: React.MouseEvent) => {
     const svg = svgRef.current!;
-    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-    return pt.matrixTransform(svg.getScreenCTM()!.inverse());
+    const pt = svg.createSVGPoint(); 
+    pt.x = e.clientX; 
+    pt.y = e.clientY;
+    const transformed = pt.matrixTransform(svg.getScreenCTM()!.inverse());
+    // Adjust for scroll position
+    return {
+      x: transformed.x + scrollPosition.x,
+      y: transformed.y + scrollPosition.y
+    };
   };
 
   const onCanvasDblClick = (e: React.MouseEvent)=>{
     if(!currentArcId) return;
     const loc = svgPoint(e);
     add(currentArcId, { x: loc.x, y: loc.y });
-  };
-
-  const onCanvasMouseDown = (e: React.MouseEvent) => {
-    // Start pan drag if not clicking on a storylet
-    if (e.target === svgRef.current) {
-      setPanDrag({
-        startX: e.clientX,
-        startY: e.clientY,
-        initialPanX: pan.x,
-        initialPanY: pan.y
-      });
-    }
   };
 
   const onMouseMove = (e: React.MouseEvent)=>{
@@ -71,53 +164,79 @@ export default function Graph(){
       const x = loc.x - drag.dx;
       const y = loc.y - drag.dy;
       move(drag.id, x, y);
-    } else if(panDrag) {
-      // Canvas panning
-      const deltaX = e.clientX - panDrag.startX;
-      const deltaY = e.clientY - panDrag.startY;
-      setPan({
-        x: panDrag.initialPanX + deltaX,
-        y: panDrag.initialPanY + deltaY
-      });
     }
   };
 
   const onMouseUp = ()=> {
     setDrag(null);
     setIsDragging(false);
-    setPanDrag(null);
   };
 
-  const onWheel = (e: React.WheelEvent) => {
-    e.preventDefault();
-    setPan(prev => ({
-      x: prev.x - e.deltaX * 0.5,
-      y: prev.y - e.deltaY * 0.5
-    }));
-  };
+  const onWheel = useCallback((e: React.WheelEvent) => {
+    if (e.ctrlKey || e.metaKey) {
+      // Zoom with Ctrl/Cmd + scroll
+      e.preventDefault();
+      const delta = e.deltaY > 0 ? 0.9 : 1.1;
+      setZoom(prev => Math.max(0.25, Math.min(2, prev * delta)));
+    }
+  }, []);
+
+  const handleScroll = useCallback(() => {
+    if (scrollContainerRef.current) {
+      setScrollPosition({
+        x: scrollContainerRef.current.scrollLeft,
+        y: scrollContainerRef.current.scrollTop
+      });
+    }
+  }, []);
+
+  // Calculate SVG dimensions
+  const svgWidth = (contentBounds.maxX - contentBounds.minX) * zoom;
+  const svgHeight = (contentBounds.maxY - contentBounds.minY) * zoom;
 
   return (
-    <svg ref={svgRef} className="canvas-bg"
-         onDoubleClick={onCanvasDblClick}
-         onMouseDown={onCanvasMouseDown}
-         onMouseMove={onMouseMove}
-         onMouseUp={onMouseUp}
-         onWheel={onWheel}
-         style={{width:'100%', height:'100%', cursor: panDrag ? 'grabbing' : 'grab'}}>
-      <defs>
-        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-          <path d="M0,0 L0,6 L9,3 z" fill="#9aa6b2" />
-        </marker>
-        <marker id="arrow-success" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-          <path d="M0,0 L0,6 L9,3 z" fill="#22c55e" />
-        </marker>
-        <marker id="arrow-failure" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
-          <path d="M0,0 L0,6 L9,3 z" fill="#ef4444" />
-        </marker>
-      </defs>
+    <div ref={containerRef} style={{ width: '100%', height: '100%', position: 'relative' }}>
+      <div 
+        ref={scrollContainerRef}
+        className="graph-scroll-container"
+        onScroll={handleScroll}
+        style={{
+          width: '100%',
+          height: '100%',
+          overflow: 'auto',
+          position: 'relative',
+          backgroundColor: 'var(--bg-secondary, #f5f5f5)'
+        }}
+      >
+        <svg 
+          ref={svgRef} 
+          className="canvas-bg"
+          onDoubleClick={onCanvasDblClick}
+          onMouseMove={onMouseMove}
+          onMouseUp={onMouseUp}
+          onWheel={onWheel}
+          style={{
+            width: Math.max(svgWidth, viewportSize.width),
+            height: Math.max(svgHeight, viewportSize.height),
+            cursor: drag ? 'grabbing' : 'grab',
+            minWidth: '100%',
+            minHeight: '100%'
+          }}
+        >
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#9aa6b2" />
+            </marker>
+            <marker id="arrow-success" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#22c55e" />
+            </marker>
+            <marker id="arrow-failure" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#ef4444" />
+            </marker>
+          </defs>
 
-      {/* Pan container group */}
-      <g transform={`translate(${pan.x}, ${pan.y})`}>
+          {/* Transform group for zoom and offset */}
+          <g transform={`translate(${-contentBounds.minX * zoom}, ${-contentBounds.minY * zoom}) scale(${zoom})`}>
 
       {/* choice links */}
       {nodes.flatMap(n => n.choices.map(ch => {
@@ -243,7 +362,74 @@ export default function Graph(){
           </g>
         );
       })}
-      </g>
-    </svg>
+          </g>
+        </svg>
+      </div>
+      
+      {/* Zoom Controls */}
+      <div className="zoom-controls" style={{
+        position: 'absolute',
+        bottom: 20,
+        right: 20,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 8,
+        background: 'white',
+        borderRadius: 8,
+        padding: 8,
+        boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+        zIndex: 10
+      }}>
+        <button 
+          className="button" 
+          onClick={() => setZoom(prev => Math.min(2, prev * 1.2))}
+          style={{ padding: '8px 12px', fontSize: '16px' }}
+          title="Zoom In"
+        >
+          +
+        </button>
+        <div style={{ 
+          textAlign: 'center', 
+          fontSize: '12px', 
+          padding: '4px',
+          borderTop: '1px solid var(--border)',
+          borderBottom: '1px solid var(--border)'
+        }}>
+          {Math.round(zoom * 100)}%
+        </div>
+        <button 
+          className="button" 
+          onClick={() => setZoom(prev => Math.max(0.25, prev * 0.8))}
+          style={{ padding: '8px 12px', fontSize: '16px' }}
+          title="Zoom Out"
+        >
+          −
+        </button>
+        <button 
+          className="button" 
+          onClick={() => setZoom(1)}
+          style={{ padding: '4px 8px', fontSize: '12px', marginTop: 4 }}
+          title="Reset Zoom"
+        >
+          Reset
+        </button>
+      </div>
+      
+      {/* Scroll Position Indicator */}
+      <div style={{
+        position: 'absolute',
+        top: 10,
+        right: 10,
+        padding: '4px 8px',
+        background: 'rgba(255,255,255,0.9)',
+        borderRadius: 4,
+        fontSize: '11px',
+        color: '#666',
+        pointerEvents: 'none',
+        zIndex: 5
+      }}>
+        {Math.round(scrollPosition.x)}, {Math.round(scrollPosition.y)} • {Math.round(zoom * 100)}%
+      </div>
+    </div>
   );
 }

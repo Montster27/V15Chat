@@ -1,0 +1,93 @@
+[
+  {
+    "id": "3-BPVCQrOjUM5VTiWI5NH",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Eat",
+    "text": "you eat",
+    "x": 800,
+    "y": -241,
+    "choices": [],
+    "clueIds": []
+  },
+  {
+    "id": "3vZkit7whMSWHuU586daC",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Fart",
+    "text": "Pass gas",
+    "x": 748,
+    "y": -67,
+    "choices": [],
+    "clueIds": []
+  },
+  {
+    "id": "8i1lXivnUnaVYUYJKHnqV",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Sleep",
+    "text": "",
+    "x": 537,
+    "y": -420,
+    "choices": [
+      {
+        "id": "EzgMaI1N5V3Z47uVroLKs",
+        "text": "New choice",
+        "kind": "Link",
+        "toId": "WjE--O8oQOac5ny7IQtKX"
+      }
+    ],
+    "clueIds": []
+  },
+  {
+    "id": "IaJNv1kH32eXEyCmB3n0m",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Walk",
+    "text": "you walk to the dorm and face a choice",
+    "x": 540,
+    "y": -241,
+    "choices": [
+      {
+        "id": "xnViwG6HOqhhaiQQ68NKE",
+        "text": "Eat ",
+        "kind": "Create",
+        "toId": "3-BPVCQrOjUM5VTiWI5NH",
+        "clueId": null,
+        "targetArcId": null
+      },
+      {
+        "id": "ZE6T8YmZ7hhADqozj6vL1",
+        "text": "New choice",
+        "kind": "Create",
+        "toId": "3vZkit7whMSWHuU586daC",
+        "clueId": null,
+        "targetArcId": null
+      }
+    ],
+    "clueIds": []
+  },
+  {
+    "id": "WjE--O8oQOac5ny7IQtKX",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Start",
+    "text": "Oh no",
+    "x": 280,
+    "y": -241,
+    "choices": [
+      {
+        "id": "PwnOIvGk_LNqLukPwC7A7",
+        "text": "Sleep",
+        "kind": "Create",
+        "toId": "8i1lXivnUnaVYUYJKHnqV",
+        "clueId": null,
+        "targetArcId": null
+      },
+      {
+        "id": "qzHs1j6q15Ddeirc3IoWj",
+        "text": "Walk",
+        "kind": "Create",
+        "toId": "IaJNv1kH32eXEyCmB3n0m",
+        "clueId": null,
+        "targetArcId": null
+      }
+    ],
+    "clueIds": []
+  }
+]

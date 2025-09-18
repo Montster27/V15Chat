@@ -1,0 +1,16 @@
+{
+  "id": "story-bundle",
+  "name": "Test warp 1",
+  "version": "1.0.0",
+  "engineVersion": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "createdAt": "2025-09-16T12:44:14.495Z",
+  "description": "",
+  "author": "",
+  "files": [
+    "arcs.json",
+    "storylets.json",
+    "clues.json",
+    "minigames.json"
+  ]
+}

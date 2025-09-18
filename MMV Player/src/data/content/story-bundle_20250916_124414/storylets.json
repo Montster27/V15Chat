@@ -1,0 +1,86 @@
+[
+  {
+    "id": "3yaiXq2J5NAILgfBsTnTn",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Stay in bed",
+    "text": "",
+    "x": 406,
+    "y": 302.265625,
+    "choices": [],
+    "clueIds": []
+  },
+  {
+    "id": "GtNIG8L2t4Yb-ktsFkgbb",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Get up",
+    "text": "You get out of bed",
+    "x": 407,
+    "y": 129.265625,
+    "choices": [
+      {
+        "id": "LPZ-jGSzPrCFOynNG84fI",
+        "text": "Get dressed",
+        "kind": "Create",
+        "toId": "Uiulh_ySIbgHcIIrtq3Il",
+        "clueId": null,
+        "targetArcId": null
+      },
+      {
+        "id": "ZIaGsp6LxKy6iqLDCwHrR",
+        "text": "Look around the room",
+        "kind": "Create",
+        "toId": "kSYLopuKZ0F02IaMmwkCQ",
+        "clueId": null,
+        "targetArcId": null
+      }
+    ],
+    "clueIds": []
+  },
+  {
+    "id": "kSYLopuKZ0F02IaMmwkCQ",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Look around the room",
+    "text": "You look\n",
+    "x": 700,
+    "y": 130.265625,
+    "choices": [],
+    "clueIds": []
+  },
+  {
+    "id": "Uiulh_ySIbgHcIIrtq3Il",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Get dressed",
+    "text": "You pull on your favorite rugby shirt, you haven’t seen it in a while but you remember the feel of the fabric",
+    "x": 691,
+    "y": 277.265625,
+    "choices": [],
+    "clueIds": []
+  },
+  {
+    "id": "W_4PQt1GY_eD-NUwoB8Ki",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Start",
+    "text": "You wake up in your room.  Your mind is swimming with a strange dream, you were you but older.  Familiar music played while you were walking… then it fades",
+    "x": 147,
+    "y": 129.265625,
+    "choices": [
+      {
+        "id": "xCQMRHHfOR3D9chvLuHWv",
+        "text": "Stay in bed",
+        "kind": "Create",
+        "toId": "3yaiXq2J5NAILgfBsTnTn",
+        "clueId": null,
+        "targetArcId": null
+      },
+      {
+        "id": "Y7KP07xv-pT6LKOTY7sHM",
+        "text": "Get up",
+        "kind": "Create",
+        "toId": "GtNIG8L2t4Yb-ktsFkgbb",
+        "clueId": null,
+        "targetArcId": null
+      }
+    ],
+    "clueIds": []
+  }
+]

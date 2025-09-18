@@ -1,8 +1,13 @@
 import { invoke } from '@tauri-apps/api/core';
 import { readDir, readTextFile, writeTextFile, mkdir, remove, exists, copyFile } from '@tauri-apps/plugin-fs';
-import { appDataDir, join } from '@tauri-apps/api/path';
+// Using manual path joining since @tauri-apps/api/path is not available in v2
 import { open } from '@tauri-apps/plugin-dialog';
 import { listen } from '@tauri-apps/api/event';
+
+// Simple path join utility for cross-platform path construction
+const join = async (...paths: string[]): Promise<string> => {
+  return paths.join('/').replace(/\/+/g, '/');
+};
 import type { StoryManifest } from '../types/content';
 
 export interface BundleInfo {
@@ -26,6 +31,12 @@ export interface BundleImportResult {
   bundleInfo?: BundleInfo;
   errors: string[];
   warnings: string[];
+}
+
+export interface PlayerBundleInfo {
+  dirName: string;
+  path: string;
+  manifest?: any;
 }
 
 export interface ChecksumEntry {
@@ -58,12 +69,19 @@ class BundleService {
 
   private async initializeContentDir(): Promise<void> {
     try {
-      const appDir = await appDataDir();
-      this.contentDir = await join(appDir, 'content');
+      // Use app data directory for production
+      const { appDataDir } = await import('@tauri-apps/api/path');
+      const appDataPath = await appDataDir();
+      this.contentDir = await join(appDataPath, 'content');
+      console.log('[BundleService] Initializing content directory at:', this.contentDir);
       
       // Ensure content directory exists
       if (!(await exists(this.contentDir))) {
+        console.log('[BundleService] Creating content directory...');
         await mkdir(this.contentDir, { recursive: true });
+        console.log('[BundleService] Content directory created successfully');
+      } else {
+        console.log('[BundleService] Content directory already exists');
       }
 
       // Check if active bundle exists, if not install default bundle
@@ -97,42 +115,61 @@ class BundleService {
   async listBundles(): Promise<BundleInfo[]> {
     try {
       const contentDir = await this.ensureContentDir();
+      console.log('[BundleService] Listing bundles from:', contentDir);
+      
       const entries = await readDir(contentDir);
+      console.log('[BundleService] Found entries:', entries.length);
+      
       const bundles: BundleInfo[] = [];
 
       for (const entry of entries) {
-        if (entry.children && entry.name) {
-          try {
-            const bundleInfo = await this.getBundleInfo(entry.name);
-            bundles.push(bundleInfo);
-          } catch (error) {
-            console.warn(`Failed to read bundle info for ${entry.name}:`, error);
-            // Create invalid bundle entry
-            bundles.push({
-              id: entry.name,
-              name: entry.name,
-              version: 'unknown',
-              author: 'unknown',
-              description: 'Invalid bundle',
-              engineVersion: 'unknown',
-              folderName: entry.name,
-              installDate: 'unknown',
-              lastModified: 'unknown',
-              size: 0,
-              isActive: false,
-              isValid: false,
-              errors: [`Failed to read manifest: ${error}`]
-            });
-          }
+        // Skip non-directories and special files
+        if (!entry.isDirectory || !entry.name) {
+          console.log('[BundleService] Skipping non-directory entry:', entry.name);
+          continue;
+        }
+
+        // Skip hidden directories and temp directories
+        if (entry.name.startsWith('.') || entry.name === 'active') {
+          console.log('[BundleService] Skipping special entry:', entry.name);
+          continue;
+        }
+
+        try {
+          console.log('[BundleService] Processing bundle:', entry.name);
+          const bundleInfo = await this.getBundleInfo(entry.name);
+          bundles.push(bundleInfo);
+        } catch (error) {
+          console.warn(`[BundleService] Failed to read bundle info for ${entry.name}:`, error);
+          // Create invalid bundle entry
+          bundles.push({
+            id: entry.name,
+            name: entry.name,
+            version: 'unknown',
+            author: 'unknown',
+            description: 'Invalid bundle',
+            engineVersion: 'unknown',
+            folderName: entry.name,
+            installDate: 'unknown',
+            lastModified: 'unknown',
+            size: 0,
+            isActive: false,
+            isValid: false,
+            errors: [`Failed to read manifest: ${error}`]
+          });
         }
       }
 
-      return bundles.sort((a, b) => 
-        new Date(b.installDate).getTime() - new Date(a.installDate).getTime()
-      );
+      console.log('[BundleService] Found bundles:', bundles.length);
+      return bundles.sort((a, b) => {
+        // Handle 'unknown' dates
+        const dateA = a.installDate === 'unknown' ? 0 : new Date(a.installDate).getTime();
+        const dateB = b.installDate === 'unknown' ? 0 : new Date(b.installDate).getTime();
+        return dateB - dateA;
+      });
     } catch (error) {
-      console.error('Failed to list bundles:', error);
-      throw new Error('Failed to list installed bundles');
+      console.error('[BundleService] Failed to list bundles:', error);
+      throw new Error(`Failed to list installed bundles: ${error}`);
     }
   }
 
@@ -155,7 +192,6 @@ class BundleService {
       // Get folder stats
       const bundleDir = await readDir(bundlePath);
       let totalSize = 0;
-      let lastModified = new Date(0);
 
       // Calculate size and find most recent modification
       const calculateStats = async (entries: any[], basePath: string) => {
@@ -185,7 +221,7 @@ class BundleService {
         version: manifest.version,
         author: manifest.author,
         description: manifest.description,
-        engineVersion: manifest.buildId || 'unknown',
+        engineVersion: manifest.engineVersion || 'unknown',
         folderName,
         installDate: manifest.createdAt,
         lastModified: manifest.updatedAt,
@@ -247,7 +283,7 @@ class BundleService {
       }
 
       // Check engine version compatibility
-      const bundleEngineVersion = manifest.buildId || 'unknown';
+      const bundleEngineVersion = manifest.engineVersion || 'unknown';
       if (!this.isEngineVersionCompatible(bundleEngineVersion)) {
         errors.push(`Engine version mismatch: bundle requires ${bundleEngineVersion}, current engine is ${this.currentEngineVersion}`);
       }
@@ -298,25 +334,27 @@ class BundleService {
     const warnings: string[] = [];
 
     try {
-      let zipPath: string;
+      let bundlePath: string;
 
       if (options.fromShare) {
         // Handle iOS share - files would be in a temporary location
-        zipPath = await this.handleIOSShare();
+        bundlePath = await this.handleIOSShare();
       } else if (options.fromPath) {
-        zipPath = options.fromPath;
+        bundlePath = options.fromPath;
       } else {
-        // Open file dialog for desktop
+        // Open directory dialog for desktop
+        console.log('[BundleService] Opening directory dialog for bundle import...');
         const result = await open({
-          title: 'Select Story Bundle',
-          filters: [{
-            name: 'Story Bundle',
-            extensions: ['zip']
-          }],
-          multiple: false
+          title: 'Select Bundle Folder',
+          directory: true,        // ✅ directory picker mode
+          multiple: false,        // ✅ single bundle at a time
+          // ❌ DO NOT set `filters` when picking directories
         });
 
+        console.log('[BundleService] File dialog result:', result);
+
         if (!result || Array.isArray(result)) {
+          console.log('[BundleService] No file selected or invalid result');
           return {
             success: false,
             errors: ['No file selected'],
@@ -324,39 +362,44 @@ class BundleService {
           };
         }
 
-        zipPath = result;
+        bundlePath = result;
+        console.log('[BundleService] Selected directory path:', bundlePath);
       }
 
-      // Create temporary extraction directory
-      const contentDir = await this.ensureContentDir();
-      const tempDir = await join(contentDir, `temp_${Date.now()}`);
-      await mkdir(tempDir);
-
+      // Use selected directory directly (no extraction needed)
       try {
-        // Extract ZIP file
-        await this.extractZip(zipPath, tempDir);
-
-        // Find manifest in extracted files
-        const manifest = await this.findAndValidateManifest(tempDir);
+        console.log('[BundleService] Processing selected directory:', bundlePath);
+        
+        // Find manifest in selected directory
+        console.log('[BundleService] Looking for manifest...');
+        const manifest = await this.findAndValidateManifest(bundlePath);
+        console.log('[BundleService] Found manifest:', manifest.id, manifest.name);
         
         // Verify checksums
-        await this.verifyChecksums(tempDir);
+        console.log('[BundleService] Verifying checksums...');
+        await this.verifyChecksums(bundlePath);
+        console.log('[BundleService] Checksums verified');
 
         // Check engine compatibility
-        if (!this.isEngineVersionCompatible(manifest.buildId || 'unknown')) {
-          errors.push(`Engine version incompatible: bundle requires ${manifest.buildId}, current is ${this.currentEngineVersion}`);
+        if (!this.isEngineVersionCompatible(manifest.engineVersion || 'unknown')) {
+          errors.push(`Engine version incompatible: bundle requires ${manifest.engineVersion}, current is ${this.currentEngineVersion}`);
         }
 
         // Create timestamped folder name
         const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
         const bundleFolderName = `${manifest.id}_${timestamp}`;
+        const contentDir = await this.ensureContentDir();
         const finalPath = await join(contentDir, bundleFolderName);
+        
+        console.log('[BundleService] Copying bundle to:', finalPath);
 
-        // Move from temp to final location atomically
-        await this.atomicMove(tempDir, finalPath);
+        // Copy from selected directory to final location
+        await this.copyDirectory(bundlePath, finalPath);
+        console.log('[BundleService] Bundle copied successfully');
 
         // Get bundle info
         const bundleInfo = await this.getBundleInfo(bundleFolderName);
+        console.log('[BundleService] Bundle imported successfully:', bundleInfo.name);
 
         return {
           success: true,
@@ -364,18 +407,15 @@ class BundleService {
           errors,
           warnings
         };
-
-      } finally {
-        // Clean up temp directory
-        try {
-          if (await exists(tempDir)) {
-            await remove(tempDir, { recursive: true });
-          }
-        } catch (cleanupError) {
-          warnings.push(`Failed to clean up temporary files: ${cleanupError}`);
-        }
+      } catch (error) {
+        console.error('[BundleService] Directory processing error:', error);
+        errors.push(`Directory processing failed: ${error}`);
+        return {
+          success: false,
+          errors,
+          warnings
+        };
       }
-
     } catch (error) {
       errors.push(`Import failed: ${error}`);
       return {
@@ -392,7 +432,7 @@ class BundleService {
   private async handleIOSShare(): Promise<string> {
     try {
       // Listen for iOS share events
-      const unlisten = await listen('ios-share-file', (event) => {
+      await listen('ios-share-file', (event) => {
         console.log('Received iOS share:', event);
       });
 
@@ -403,21 +443,6 @@ class BundleService {
     }
   }
 
-  /**
-   * Extract ZIP file using Tauri command
-   */
-  private async extractZip(zipPath: string, extractTo: string): Promise<void> {
-    try {
-      // Use Tauri command to extract ZIP
-      await invoke('extract_zip', {
-        zipPath,
-        extractTo
-      });
-    } catch (error) {
-      // Fallback: if Tauri command doesn't exist, throw error with instructions
-      throw new Error(`ZIP extraction failed: ${error}. Ensure Tauri ZIP extraction command is implemented.`);
-    }
-  }
 
   /**
    * Find and validate manifest in extracted directory
@@ -458,24 +483,29 @@ class BundleService {
 
     try {
       const checksumsContent = await readTextFile(checksumsPath);
-      const checksums: ChecksumsManifest = JSON.parse(checksumsContent);
+      const checksums: Record<string, string> = JSON.parse(checksumsContent);
 
-      for (const entry of checksums.files) {
-        const filePath = await join(bundlePath, entry.file);
+      const fileCount = Object.keys(checksums).length;
+      for (const [filename, expectedHash] of Object.entries(checksums)) {
+        const filePath = await join(bundlePath, filename);
         
         if (!(await exists(filePath))) {
-          throw new Error(`File listed in checksums but not found: ${entry.file}`);
+          throw new Error(`File listed in checksums but not found: ${filename}`);
         }
 
         // Calculate SHA256 hash
         const calculatedHash = await this.calculateFileHash(filePath);
         
-        if (calculatedHash !== entry.sha256) {
-          throw new Error(`Checksum mismatch for ${entry.file}: expected ${entry.sha256}, got ${calculatedHash}`);
+        // Clean up the expected hash (remove double sha256- prefix if present)
+        const cleanExpectedHash = expectedHash.replace(/^sha256-sha256-/, 'sha256-').replace(/^sha256-/, '');
+        const cleanCalculatedHash = calculatedHash.replace(/^sha256-/, '');
+        
+        if (cleanCalculatedHash !== cleanExpectedHash) {
+          throw new Error(`Checksum mismatch for ${filename}: expected ${cleanExpectedHash}, got ${cleanCalculatedHash}`);
         }
       }
 
-      console.log(`Verified ${checksums.files.length} files successfully`);
+      console.log(`Verified ${fileCount} files successfully`);
     } catch (error) {
       throw new Error(`Checksum verification failed: ${error}`);
     }
@@ -497,17 +527,43 @@ class BundleService {
   /**
    * Atomically move directory from temp to final location
    */
-  private async atomicMove(sourcePath: string, targetPath: string): Promise<void> {
+  private async copyDirectory(sourcePath: string, targetPath: string): Promise<void> {
     try {
-      // Use Tauri command for atomic directory move
-      await invoke('atomic_move_dir', {
-        sourcePath,
-        targetPath
-      });
+      // Create target directory with recursive option
+      await mkdir(targetPath, { recursive: true });
+
+      // Read source directory
+      const entries = await readDir(sourcePath);
+
+      // Copy each file/directory
+      for (const entry of entries) {
+        if (!entry.name) {
+          console.warn('[BundleService] Skipping entry without name:', entry);
+          continue;
+        }
+
+        const sourceName = await join(sourcePath, entry.name);
+        const targetName = await join(targetPath, entry.name);
+
+        try {
+          if (entry.isDirectory) {
+            // Recursively copy subdirectory
+            await this.copyDirectory(sourceName, targetName);
+          } else {
+            // Copy file
+            await copyFile(sourceName, targetName);
+          }
+        } catch (copyError) {
+          console.error(`[BundleService] Failed to copy ${entry.name}:`, copyError);
+          throw new Error(`Failed to copy ${entry.name}: ${copyError}`);
+        }
+      }
     } catch (error) {
-      throw new Error(`Atomic move failed: ${error}`);
+      console.error('[BundleService] copyDirectory failed:', error);
+      throw new Error(`Failed to copy directory: ${error}`);
     }
   }
+
 
   /**
    * Switch to a different bundle
@@ -584,6 +640,66 @@ class BundleService {
       console.log(`Deleted bundle: ${bundleFolderName}`);
     } catch (error) {
       throw new Error(`Failed to delete bundle: ${error}`);
+    }
+  }
+
+  /**
+   * List bundles for player bundle selection (simplified format)
+   */
+  async listPlayerBundles(): Promise<PlayerBundleInfo[]> {
+    try {
+      const contentDir = await this.ensureContentDir();
+      const entries = await readDir(contentDir);
+      const bundles: PlayerBundleInfo[] = [];
+
+      for (const entry of entries) {
+        // Filter out "active" file and non-directories
+        if (entry.isDirectory && entry.name && entry.name !== 'active') {
+          const bundlePath = await join(contentDir, entry.name);
+          const manifestPath = await join(bundlePath, 'manifest.json');
+          
+          let manifest = null;
+          try {
+            if (await exists(manifestPath)) {
+              const manifestContent = await readTextFile(manifestPath);
+              manifest = JSON.parse(manifestContent);
+            }
+          } catch (error) {
+            console.warn(`Failed to read manifest for ${entry.name}:`, error);
+          }
+
+          bundles.push({
+            dirName: entry.name,
+            path: bundlePath,
+            manifest
+          });
+        }
+      }
+
+      return bundles;
+    } catch (error) {
+      console.error('Failed to list player bundles:', error);
+      throw new Error('Failed to list bundles for player');
+    }
+  }
+
+  /**
+   * Set active bundle and notify both Studio and Player
+   */
+  async setActiveBundle(dirName: string): Promise<void> {
+    try {
+      // Use existing switchBundle method
+      await this.switchBundle(dirName);
+      
+      // Call IPC command to sync with any studio instances
+      try {
+        await invoke('set_active_bundle', { bundle_dir_name: dirName }); // AppHandle is injected automatically by Tauri v2
+      } catch (error) {
+        // IPC command might not be implemented yet, just log warning
+        console.warn('set_active_bundle IPC command not available:', error);
+      }
+    } catch (error) {
+      throw new Error(`Failed to set active bundle: ${error}`);
     }
   }
 }

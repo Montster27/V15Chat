@@ -1,0 +1,29 @@
+[
+  {
+    "id": "urgCkPpuCyB7DfPnwIr5f",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Walking",
+    "text": "Solid",
+    "x": 278,
+    "y": 49.265625,
+    "choices": [],
+    "clueIds": []
+  },
+  {
+    "id": "WjE--O8oQOac5ny7IQtKX",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Start",
+    "text": "Oh no",
+    "x": 280,
+    "y": -241,
+    "choices": [
+      {
+        "id": "qzHs1j6q15Ddeirc3IoWj",
+        "text": "Walk",
+        "kind": "Link",
+        "toId": "urgCkPpuCyB7DfPnwIr5f"
+      }
+    ],
+    "clueIds": []
+  }
+]

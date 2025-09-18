@@ -4,11 +4,13 @@ import { useArcs } from '../store/arcs';
 import { useClues } from '../store/clues';
 import { useMiniGames } from '../store/minigames';
 import { db } from '../db/dexie';
+import InteractiveClueCreator from './InteractiveClueCreator';
+import ClueFlowIndicator from './ClueFlowIndicator';
 
 export default function RightInspector(){
-  const { selectedId, storylets, update, addChoice, setChoiceKind, setChoiceText, setChoiceTarget, setChoiceEffect, setChoiceClue, setChoiceArc, createTargetForChoice, deleteStorylet } = useStorylets();
+  const { selectedId, storylets, update, addChoice, setChoiceKind, setChoiceText, setChoiceTarget, setChoiceEffect, setChoiceClue, setChoiceArc, createTargetForChoice, deleteStorylet, setSelected } = useStorylets();
   const { currentArcId, arcs } = useArcs();
-  const { clues, create: createClue } = useClues();
+  const { clues, create: createClue, createWithStorylets, createInteractiveFlow } = useClues();
   const { templates, createForClue, attachToStorylet, setOutcomeTargets, setParams, addAssets, listByArc } = useMiniGames();
 
   const node = useMemo(()=>{
@@ -19,6 +21,7 @@ export default function RightInspector(){
   const [newClueTitle, setNewClueTitle] = useState('');
   const [selectedTemplate, setSelectedTemplate] = useState('');
   const [deleteConfirm, setDeleteConfirm] = useState<{id: string, title: string} | null>(null);
+  const [showClueCreator, setShowClueCreator] = useState(false);
   
   // Mini-game state
   const [mgList, setMgList] = useState<any[]>([]);
@@ -201,14 +204,37 @@ export default function RightInspector(){
   </div>
 </div>
 
+      {/* Clues Section */}
       <div className="panel" style={{padding:8, background:'var(--pastel-peach)'}}>
         <strong>Clues (granted here)</strong>
         <ul style={{margin:'6px 0'}}>
           {node.clueIds?.map(id=>{
             const c = clues.find(x=>x.id===id);
-            return <li key={id}>{c?.title ?? id}</li>;
+            return (
+              <li key={id} style={{ marginBottom: 8 }}>
+                <div>{c?.title ?? id}</div>
+                {c && <ClueFlowIndicator 
+                  clueId={c.id} 
+                  parentStoryletTitle={node.title}
+                  onNavigate={(id) => setSelected(id)} 
+                />}
+              </li>
+            );
           })}
         </ul>
+        
+        {/* Quick Actions */}
+        <div style={{display:'flex',gap:8,marginBottom:8}}>
+          <button 
+            className="button" 
+            onClick={() => setShowClueCreator(true)}
+            style={{flex:1, background:'var(--ok)', color:'white'}}
+          >
+            ⚡ Create Interactive Clue
+          </button>
+        </div>
+        
+        {/* Add existing clue */}
         <label>Add existing
           <select className="select" onChange={async (e)=>{
             const val = e.target.value; if(!val) return;
@@ -222,43 +248,75 @@ export default function RightInspector(){
             )}
           </select>
         </label>
-        <div style={{display:'flex',flexDirection:'column',gap:6,marginTop:6}}>
-          <input className="input" placeholder="New clue title" value={newClueTitle}
-            onChange={(e)=>setNewClueTitle(e.target.value)} />
-          <select className="select" value={selectedTemplate}
-            onChange={(e)=>setSelectedTemplate(e.target.value)}>
-            <option value="">— basic clue —</option>
-            {templates.map(t=> <option key={t.id} value={t.id}>{t.name}</option>)}
-          </select>
-          <button className="button" onClick={async ()=>{
-            if(!newClueTitle.trim()) return;
-            const clueId = await createClue(newClueTitle.trim());
-            
-            // If template selected, create mini-game with success/failure storylets
-            if(selectedTemplate && currentArcId) {
-              await createForClue({
-                arcId: currentArcId,
-                clueId,
-                baseTitle: newClueTitle.trim(),
-                template: selectedTemplate,
-                parentStoryletId: node.id
-              });
-            }
-            
-            setNewClueTitle('');
-            setSelectedTemplate('');
-            const next = Array.from(new Set([...(node.clueIds??[]), clueId]));
-            await update({id: node.id, clueIds: next});
-            
-            // Refresh minigames list if a template was selected
-            if(selectedTemplate && currentArcId) {
-              const updatedItems = await listByArc(currentArcId);
-              setMgList(updatedItems);
-            }
+        
+        {/* Streamlined Clue Creator */}
+        {showClueCreator && (
+          <>
+            {/* Backdrop */}
+            <div 
+              style={{
+                position: 'fixed',
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                background: 'rgba(0,0,0,0.5)',
+                zIndex: 999
+              }}
+              onClick={() => setShowClueCreator(false)}
+            />
+            {/* Modal */}
+            <div style={{
+              position: 'fixed',
+              top: '10%',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              width: '90%',
+              maxWidth: 600,
+              maxHeight: '80vh',
+              overflow: 'auto',
+              boxShadow: '0 4px 20px rgba(0,0,0,0.2)',
+              borderRadius: 8,
+              zIndex: 1000
           }}>
-            {selectedTemplate ? `Create + ${templates.find(t=>t.id===selectedTemplate)?.name} Game` : 'Create'}
-          </button>
-        </div>
+            <InteractiveClueCreator
+              parentNode={node}
+              onCreateFlow={async (config) => {
+                if (!currentArcId) return;
+                
+                const result = await createInteractiveFlow({
+                  title: config.title,
+                  arcId: currentArcId,
+                  parentX: node.x,
+                  parentY: node.y,
+                  parentStoryletId: node.id,
+                  interactionType: config.interactionType,
+                  templateId: config.templateId,
+                  difficulty: config.difficulty
+                });
+                
+                // Add clue to this storylet's clue list
+                const next = Array.from(new Set([...(node.clueIds??[]), result.clueId]));
+                await update({id: node.id, clueIds: next});
+                
+                // Note: The choice linking to the clue is already added by createInteractiveFlow
+                
+                // Refresh data
+                if (result.minigameId) {
+                  const updatedItems = await listByArc(currentArcId);
+                  setMgList(updatedItems);
+                }
+                
+                const { loadForArc } = useStorylets.getState();
+                await loadForArc(currentArcId);
+                
+                setShowClueCreator(false);
+              }}
+              onCancel={() => setShowClueCreator(false)}
+            />
+            </div>
+          </>
+        )}
       </div>
 
       <div className="panel" style={{padding:8, background:'var(--pastel-lav)'}}>

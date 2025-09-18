@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import type { Minigame } from '../types/content';
 
 // Game phase discriminated union
-type GamePhase = 'idle' | 'ready' | 'waiting' | 'reacting' | 'paused' | 'loading' | 'playing' | 'completed' | 'failed' | 'finished';
+type GamePhase = 'idle' | 'ready' | 'waiting' | 'reacting' | 'loading' | 'playing' | 'paused' | 'completed' | 'failed' | 'finished';
 
 // Mini-game templates
 import PatternMemoryGame from './minigames/PatternMemoryGame';
@@ -191,7 +191,7 @@ const MiniGameOverlay: React.FC<MiniGameOverlayProps> = ({
     // Render the appropriate mini-game based on type
     const gameProps = {
       minigame,
-      isPaused: gameState === 'paused',
+      isPaused: false, // Already handled above, so always false here
       onComplete: handleGameComplete,
       onPause: handlePause
     };

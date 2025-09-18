@@ -15,6 +15,37 @@ export class SaveService {
     return SaveService.instance;
   }
 
+  /**
+   * Determine the next available manual save slot for a profile.
+   * Manual slots start at 2 (slot 1 is reserved for autosave).
+   */
+  async getNextManualSlot(profileId: number): Promise<number> {
+    const db = await this.dbService.getDatabase();
+    const rows = await db.select<{ max_slot: number | null }[]>(
+      'SELECT MAX(slot) AS max_slot FROM saves WHERE profile_id = ? AND is_auto = 0',
+      [profileId]
+    );
+    const maxSlot = rows[0]?.max_slot ?? null;
+    if (maxSlot == null) return 2;
+    return Math.max(2, maxSlot + 1);
+  }
+
+  /**
+   * Rename a save record's label.
+   */
+  async renameSave(saveId: number, newLabel: string): Promise<void> {
+    const db = await this.dbService.getDatabase();
+    await db.execute('UPDATE saves SET label = ?, updated_at = datetime("now") WHERE id = ?', [newLabel, saveId]);
+  }
+
+  /**
+   * Update a save's preview text.
+   */
+  async updateSavePreview(saveId: number, previewText: string | null): Promise<void> {
+    const db = await this.dbService.getDatabase();
+    await db.execute('UPDATE saves SET preview_text = ?, updated_at = datetime("now") WHERE id = ?', [previewText, saveId]);
+  }
+
   async initialize(): Promise<void> {
     await this.dbService.initialize();
   }
@@ -46,6 +77,38 @@ export class SaveService {
     }
   }
 
+  async getOrCreateDefaultProfile(): Promise<Profile> {
+    await this.dbService.initialize();
+    return await this.dbService.runExclusive<Profile>(async (db) => {
+      // Try to find a profile named 'Default'
+      const existing = await db.select<Profile[]>(
+        'SELECT * FROM profiles WHERE name = ? LIMIT 1',
+        ['Default']
+      );
+      if (existing.length > 0) return existing[0];
+
+      // Create it if not found, handling race with UNIQUE constraint
+      try {
+        await db.execute('INSERT INTO profiles (name) VALUES (?)', ['Default']);
+      } catch (e: any) {
+        if (typeof e?.message === 'string' && e.message.includes('UNIQUE')) {
+          // Another call inserted it in parallel; proceed to select
+        } else {
+          throw e;
+        }
+      }
+
+      const rows = await db.select<Profile[]>(
+        'SELECT * FROM profiles WHERE name = ? LIMIT 1',
+        ['Default']
+      );
+      if (rows.length === 0) {
+        throw new Error('Failed to create or retrieve default profile');
+      }
+      return rows[0];
+    });
+  }
+
   async listSaves(profileId: number): Promise<Save[]> {
     const db = await this.dbService.getDatabase();
     
@@ -63,62 +126,42 @@ export class SaveService {
     stateBlob: SaveStateBlob,
     previewText?: string
   ): Promise<Save> {
-    const db = await this.dbService.getDatabase();
-    
-    try {
-      // Start transaction
-      await db.execute('BEGIN TRANSACTION');
-      
-      // Check if save slot exists
-      const existingSaves = await db.select<Save[]>(
-        'SELECT * FROM saves WHERE profile_id = ? AND slot = ?',
+    return await this.dbService.runExclusive(async (db) => {
+      // Upsert save metadata without explicit transaction (plugin may pool connections)
+      await db.execute(
+        'INSERT INTO saves (profile_id, slot, label, is_auto, preview_text) VALUES (?, ?, ?, ?, ?)\n         ON CONFLICT(profile_id, slot) DO UPDATE SET\n           label = ?, is_auto = ?, updated_at = datetime("now"), preview_text = ?',
+        [profileId, slot, label, isAuto ? 1 : 0, previewText || null, label, isAuto ? 1 : 0, previewText || null]
+      );
+
+      // Retrieve save id
+      const saveRow = await db.select<{ id: number }[]>(
+        'SELECT id FROM saves WHERE profile_id = ? AND slot = ? LIMIT 1',
         [profileId, slot]
       );
-      
-      let saveId: number;
-      
-      if (existingSaves.length > 0) {
-        // Update existing save
-        await db.execute(
-          'UPDATE saves SET label = ?, is_auto = ?, updated_at = datetime("now"), preview_text = ? WHERE id = ?',
-          [label, isAuto ? 1 : 0, previewText || null, existingSaves[0].id]
-        );
-        saveId = existingSaves[0].id;
-      } else {
-        // Create new save
-        const saveResult = await db.execute(
-          'INSERT INTO saves (profile_id, slot, label, is_auto, preview_text) VALUES (?, ?, ?, ?, ?)',
-          [profileId, slot, label, isAuto ? 1 : 0, previewText || null]
-        );
-        saveId = saveResult.lastInsertId as number;
+      if (saveRow.length === 0) {
+        throw new Error('Failed to locate save row after upsert');
       }
-      
-      // Insert new save state
+      const saveId = saveRow[0].id;
+
+      // Insert state snapshot
       await db.execute(
         'INSERT INTO save_state (save_id, state_blob) VALUES (?, ?)',
         [saveId, DatabaseService.serializeStateBlob(stateBlob)]
       );
-      
-      // Update profile's last_played timestamp
+
+      // Touch profile last_played
       await db.execute(
         'UPDATE profiles SET last_played = datetime("now") WHERE id = ?',
         [profileId]
       );
-      
-      await db.execute('COMMIT');
-      
-      // Return the updated save
+
+      // Return the updated save row
       const saves = await db.select<Save[]>(
         'SELECT * FROM saves WHERE id = ?',
         [saveId]
       );
-      
       return saves[0];
-      
-    } catch (error) {
-      await db.execute('ROLLBACK');
-      throw error;
-    }
+    });
   }
 
   async loadSlot(profileId: number, slot: number): Promise<{ save: Save; state: SaveStateBlob } | null> {

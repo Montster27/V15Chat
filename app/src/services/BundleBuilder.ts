@@ -1,5 +1,30 @@
 import type { BundlePayload, BundleFiles, BundleManifest } from '../content-schema/types';
+import { isTauri, safeInvoke, fsPlugin } from '../tauri/bridge';
 import { SCHEMA_VERSION } from '../content-schema/versioning';
+import { exportPlayerBundle } from '../../studio/src/export/exportBundle';
+
+export async function sha256OfString(data: string): Promise<string> {
+  // Try Web Crypto (works in web & tauri)
+  if (typeof crypto !== 'undefined' && crypto.subtle) {
+    const enc = new TextEncoder().encode(data);
+    const buf = await crypto.subtle.digest('SHA-256', enc);
+    return `sha256-${[...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('')}`;
+  }
+  // Fallback to Tauri plugin hashing if you really need it
+  try {
+    if (!isTauri()) throw new Error('No crypto and not tauri');
+    const tmp = `/tmp/bundle-hash-${Date.now()}-${Math.random().toString(36).slice(2)}.tmp`;
+    const { writeTextFile, remove } = await fsPlugin();
+    await writeTextFile(tmp, data);
+    const hash = await safeInvoke<string>('calculate_file_hash', { filePath: tmp });
+    try { await remove(tmp); } catch {}
+    return hash.startsWith('sha256-') ? hash : `sha256-${hash}`;
+  } catch {
+    // Last-resort non-crypto hash to avoid crashing in dev
+    let h = 0; for (let i = 0; i < data.length; i++) h = (h * 31 + data.charCodeAt(i)) | 0;
+    return `sha256-dev-${(h >>> 0).toString(16)}`;
+  }
+}
 
 export interface BundleBuildOptions {
   bundleId: string;
@@ -32,7 +57,7 @@ export class BundleBuilder {
    * Build all bundle files from a content payload
    */
   public async buildBundleFiles(
-    payload: BundlePayload, 
+    payload: BundlePayload,
     options: BundleBuildOptions
   ): Promise<BuildResult> {
     // Sort content by ID for deterministic ordering
@@ -50,7 +75,7 @@ export class BundleBuilder {
 
     // Calculate stats
     const totalChoices = sortedStorylets.reduce((sum, storylet) => sum + storylet.choices.length, 0);
-    
+
     const stats = {
       arcs: sortedArcs.length,
       storylets: sortedStorylets.length,
@@ -61,8 +86,8 @@ export class BundleBuilder {
       totalSize: 0   // Will be calculated after file creation
     };
 
-    // Create manifest
-    const manifest: BundleManifest = {
+    // Create initial manifest
+    const initialManifest: BundleManifest = {
       id: options.bundleId,
       name: options.bundleName,
       version: options.version,
@@ -74,12 +99,21 @@ export class BundleBuilder {
       files: ['arcs.json', 'storylets.json', 'clues.json', 'minigames.json']
     };
 
+    // Transform to Player-native schema
+    const playerBundle = exportPlayerBundle({
+      manifest: initialManifest,
+      arcs: sortedArcs,
+      storylets: storyletsWithSortedChoices,
+      clues: sortedClues,
+      minigames: sortedMinigames
+    });
+
     // Generate JSON files with pretty printing (2 spaces, deterministic)
-    const arcsJson = JSON.stringify(sortedArcs, null, 2);
-    const storyletsJson = JSON.stringify(storyletsWithSortedChoices, null, 2);
-    const cluesJson = JSON.stringify(sortedClues, null, 2);
-    const minigamesJson = JSON.stringify(sortedMinigames, null, 2);
-    const manifestJson = JSON.stringify(manifest, null, 2);
+    const arcsJson = JSON.stringify(playerBundle.arcs, null, 2);
+    const storyletsJson = JSON.stringify(playerBundle.storylets, null, 2);
+    const cluesJson = JSON.stringify(playerBundle.clues, null, 2);
+    const minigamesJson = JSON.stringify(playerBundle.minigames, null, 2);
+    const manifestJson = JSON.stringify(playerBundle.manifest, null, 2);
 
     // Create files object
     const files: Omit<BundleFiles, 'checksums.json'> = {
@@ -106,7 +140,7 @@ export class BundleBuilder {
 
     return {
       files: finalFiles,
-      manifest,
+      manifest: playerBundle.manifest,
       stats
     };
   }
@@ -133,47 +167,7 @@ export class BundleBuilder {
    * Hash a string using Web Crypto API or fallback to Tauri
    */
   private async hashString(content: string): Promise<string> {
-    try {
-      // Try Web Crypto API first (available in modern browsers/WebView)
-      if (typeof crypto !== 'undefined' && crypto.subtle) {
-        const encoder = new TextEncoder();
-        const data = encoder.encode(content);
-        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-    } catch (error) {
-      console.warn('Web Crypto API failed, falling back to Tauri:', error);
-    }
-
-    // Fallback to Tauri command (requires file write for now)
-    // TODO: Add a hash_string Tauri command to avoid temp file creation
-    try {
-      const { invoke } = await import('@tauri-apps/api/core');
-      
-      // Create a temporary file path for hashing
-      // This is not ideal but works with existing calculate_file_hash command
-      const tempFile = `/tmp/bundle-hash-${Date.now()}-${Math.random().toString(36).substr(2, 9)}.tmp`;
-      
-      // Write content to temp file, hash it, then clean up
-      const { writeTextFile, remove } = await import('@tauri-apps/plugin-fs');
-      
-      try {
-        await writeTextFile(tempFile, content);
-        const hash = await invoke<string>('calculate_file_hash', { filePath: tempFile });
-        await remove(tempFile);
-        return hash;
-      } catch (err) {
-        // Clean up temp file even if hashing fails
-        try { await remove(tempFile); } catch {}
-        throw err;
-      }
-    } catch (error) {
-      console.error('Both Web Crypto and Tauri hashing failed:', error);
-      
-      // Final fallback: simple hash (not cryptographically secure)
-      return this.simpleHash(content);
-    }
+    return await sha256OfString(content);
   }
 
   /**

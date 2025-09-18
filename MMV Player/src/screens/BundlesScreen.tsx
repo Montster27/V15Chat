@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useLocation } from 'wouter';
-import { useGameState } from '../hooks/useGameState';
+import { useGameState } from '../context/GameStateContext';
 import BundleService, { type BundleInfo, type BundleImportResult } from '../services/BundleService';
 
 interface ImportModalProps {
@@ -223,7 +223,6 @@ const BundlesScreen: React.FC = () => {
   const { loadContent } = useGameState();
   
   const [bundles, setBundles] = useState<BundleInfo[]>([]);
-  const [activeBundle, setActiveBundle] = useState<BundleInfo | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [importResult, setImportResult] = useState<BundleImportResult | null>(null);
@@ -239,13 +238,8 @@ const BundlesScreen: React.FC = () => {
 
     try {
       const bundleService = BundleService.getInstance();
-      const [bundleList, activeBundleInfo] = await Promise.all([
-        bundleService.listBundles(),
-        bundleService.getActiveBundle()
-      ]);
-
+      const bundleList = await bundleService.listBundles();
       setBundles(bundleList);
-      setActiveBundle(activeBundleInfo);
     } catch (err) {
       setError(`Failed to load bundles: ${err}`);
     } finally {
@@ -257,10 +251,43 @@ const BundlesScreen: React.FC = () => {
     loadBundles();
   }, [loadBundles]);
 
+  const switchToBundle = useCallback(async (bundle: BundleInfo) => {
+    setIsSwitching(true);
+    setError(null);
+    try {
+      const bundleService = BundleService.getInstance();
+      await bundleService.switchBundle(bundle.folderName);
+
+      // Resolve path and load content
+      let bundlePath = '';
+      try {
+        const { appDataDir, join } = await import('@tauri-apps/api/path');
+        const appData = await appDataDir();
+        bundlePath = await join(appData, 'content', bundle.folderName);
+      } catch {
+        bundlePath = `/data/content/${bundle.folderName}`;
+      }
+      await loadContent(bundlePath);
+
+      await loadBundles();
+      setShowSwitchModal(false);
+      setBundleToSwitch(null);
+      setLocation('/');
+    } catch (err) {
+      setError(`Failed to switch bundle: ${err}`);
+    } finally {
+      setIsSwitching(false);
+    }
+  }, [loadContent, loadBundles, setLocation]);
+
   const handleImportResult = (result: BundleImportResult) => {
     setImportResult(result);
     if (result.success) {
       loadBundles(); // Refresh the list
+      if (result.bundleInfo) {
+        // Immediately switch to the newly imported bundle
+        switchToBundle(result.bundleInfo).catch(console.error);
+      }
     }
   };
 
@@ -271,28 +298,7 @@ const BundlesScreen: React.FC = () => {
 
   const confirmSwitchBundle = async () => {
     if (!bundleToSwitch) return;
-
-    setIsSwitching(true);
-    setError(null);
-
-    try {
-      const bundleService = BundleService.getInstance();
-      await bundleService.switchBundle(bundleToSwitch.folderName);
-      
-      // Load the new bundle content
-      const bundlePath = `/content/${bundleToSwitch.folderName}`;
-      await loadContent(bundlePath);
-      
-      // Refresh bundle list to update active status
-      await loadBundles();
-      
-      setShowSwitchModal(false);
-      setBundleToSwitch(null);
-    } catch (err) {
-      setError(`Failed to switch bundle: ${err}`);
-    } finally {
-      setIsSwitching(false);
-    }
+    await switchToBundle(bundleToSwitch);
   };
 
   const handleDeleteBundle = async (bundle: BundleInfo) => {
@@ -379,6 +385,31 @@ const BundlesScreen: React.FC = () => {
               <div>
                 <h3>✅ Bundle Imported Successfully</h3>
                 <p>"{importResult.bundleInfo?.name}" has been added to your collection.</p>
+                {importResult.bundleInfo && (
+                  <div style={{ marginTop: '0.75rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    <button
+                      className="btn btn-primary"
+                      onClick={() => switchToBundle(importResult.bundleInfo!)}
+                      disabled={isSwitching}
+                      aria-describedby="use-now-desc"
+                    >
+                      {isSwitching ? 'Switching...' : 'Use This Bundle Now'}
+                    </button>
+                    <div id="use-now-desc" className="sr-only">
+                      Switch to the newly imported bundle and return to the home screen
+                    </div>
+                    <button
+                      className="btn btn-secondary"
+                      onClick={() => setLocation('/')}
+                      aria-describedby="continue-home-desc"
+                    >
+                      Continue
+                    </button>
+                    <div id="continue-home-desc" className="sr-only">
+                      Return to the home screen without switching bundles
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               <div>

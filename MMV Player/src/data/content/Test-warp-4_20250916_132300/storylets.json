@@ -1,0 +1,237 @@
+[
+  {
+    "id": "3yaiXq2J5NAILgfBsTnTn",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Stay in bed",
+    "text": "",
+    "x": 406,
+    "y": 302.265625,
+    "choices": [],
+    "clueIds": []
+  },
+  {
+    "id": "GtNIG8L2t4Yb-ktsFkgbb",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Get up",
+    "text": "You get out of bed",
+    "x": 407,
+    "y": 129.265625,
+    "choices": [
+      {
+        "id": "LPZ-jGSzPrCFOynNG84fI",
+        "text": "Get dressed",
+        "kind": "Create",
+        "toId": "Uiulh_ySIbgHcIIrtq3Il",
+        "clueId": null,
+        "targetArcId": null
+      },
+      {
+        "id": "ZIaGsp6LxKy6iqLDCwHrR",
+        "text": "Look around the room",
+        "kind": "Create",
+        "toId": "kSYLopuKZ0F02IaMmwkCQ",
+        "clueId": null,
+        "targetArcId": null
+      }
+    ],
+    "clueIds": []
+  },
+  {
+    "id": "ijTC3r_cx2vT3uL8WuvEH",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "First clue — Challenge",
+    "text": "You must complete the Memory Challenge to proceed.",
+    "x": 1469,
+    "y": 134.265625,
+    "choices": [],
+    "clueIds": [],
+    "miniGameRef": "I-adDfMgDYQ0iIFHdM2oK",
+    "hasMiniGame": true
+  },
+  {
+    "id": "kSYLopuKZ0F02IaMmwkCQ",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Look around the room",
+    "text": "You look around the room and you see a cassette on your desk that you don’t remember.  You take a look at it and pop it into the deck,\n",
+    "x": 700,
+    "y": 130.265625,
+    "choices": [
+      {
+        "id": "bYBp6wbngl6Z6MLAFSpiQ",
+        "text": "Get dressed and head out to the dining hall",
+        "kind": "Create",
+        "toId": "lg35vWjEbWOSz_-3AHJYM",
+        "clueId": null,
+        "targetArcId": null
+      }
+    ],
+    "clueIds": []
+  },
+  {
+    "id": "lg35vWjEbWOSz_-3AHJYM",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Dining hall",
+    "text": "your sit down",
+    "x": 980,
+    "y": 125.265625,
+    "choices": [
+      {
+        "id": "3fKXZMgKokKbZnhHRaB8A",
+        "text": "New choice",
+        "kind": "Create",
+        "toId": "Y953a2ageluDCAAXI5BoM",
+        "clueId": null,
+        "targetArcId": null
+      }
+    ],
+    "clueIds": []
+  },
+  {
+    "id": "MC8MKRTVipGv9M3MyyDTr",
+    "arcId": "-jjkcC3yVdG46VVv7T-pK",
+    "title": "Look around",
+    "text": "as you look around a young woman approaches you",
+    "x": 715,
+    "y": 324,
+    "choices": [],
+    "clueIds": []
+  },
+  {
+    "id": "MgxVk8WoIsI_CCj2woQI2",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Your brain sparks",
+    "text": "You get a sense of knowing the future and being here for a purpose.  \n\nOn the screen you see “MacDonald 935.07 19:00\"",
+    "x": 1791,
+    "y": 87.265625,
+    "choices": [
+      {
+        "id": "2fQhqvaP_mgyltjCfQqoZ",
+        "text": "Head to the library",
+        "kind": "ArcJump",
+        "toId": null,
+        "clueId": null,
+        "targetArcId": "-jjkcC3yVdG46VVv7T-pK"
+      }
+    ],
+    "clueIds": []
+  },
+  {
+    "id": "Tk4FWk2OGEvsDYQk4RF_M",
+    "arcId": "-jjkcC3yVdG46VVv7T-pK",
+    "title": "You head to the MacDonald Library",
+    "text": "You head to the library at 7 pm and head to stacks and find 935",
+    "x": 158,
+    "y": 125,
+    "choices": [
+      {
+        "id": "8qMBO_Y5JZBngPAaRPWai",
+        "text": "Look at the books",
+        "kind": "Create",
+        "toId": "zC9pI4bfaKTZ1cw7QV6eq",
+        "clueId": null,
+        "targetArcId": null
+      },
+      {
+        "id": "b0Q5YfzoX5ij65XU6n3zI",
+        "text": "Look around",
+        "kind": "Link",
+        "toId": "MC8MKRTVipGv9M3MyyDTr"
+      }
+    ],
+    "clueIds": []
+  },
+  {
+    "id": "Uiulh_ySIbgHcIIrtq3Il",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Get dressed",
+    "text": "You pull on your favorite rugby shirt, you haven’t seen it in a while but you remember the feel of the fabric",
+    "x": 691,
+    "y": 277.265625,
+    "choices": [],
+    "clueIds": []
+  },
+  {
+    "id": "W_4PQt1GY_eD-NUwoB8Ki",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Start",
+    "text": "You wake up in your room.  Your mind is swimming with a strange dream, you were you but older.  Familiar music played while you were walking… then it fades",
+    "x": 147,
+    "y": 129.265625,
+    "choices": [
+      {
+        "id": "xCQMRHHfOR3D9chvLuHWv",
+        "text": "Stay in bed",
+        "kind": "Create",
+        "toId": "3yaiXq2J5NAILgfBsTnTn",
+        "clueId": null,
+        "targetArcId": null
+      },
+      {
+        "id": "Y7KP07xv-pT6LKOTY7sHM",
+        "text": "Get up",
+        "kind": "Create",
+        "toId": "GtNIG8L2t4Yb-ktsFkgbb",
+        "clueId": null,
+        "targetArcId": null
+      }
+    ],
+    "clueIds": []
+  },
+  {
+    "id": "Y953a2ageluDCAAXI5BoM",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "Head to the lab",
+    "text": "Sit down at terminal 7 and log in ",
+    "x": 1230,
+    "y": 122.265625,
+    "choices": [
+      {
+        "id": "Dc7LjagJWTMDUXqAYdrz9",
+        "text": "New choice",
+        "kind": "Clue",
+        "toId": null,
+        "clueId": null,
+        "targetArcId": null
+      },
+      {
+        "id": "xhwNqvVrHGHlEgf_n61LV",
+        "text": "Investigate: First clue",
+        "kind": "Clue",
+        "toId": "ijTC3r_cx2vT3uL8WuvEH",
+        "clueId": "pFp2gThCUjdN0kCY7hxA8"
+      }
+    ],
+    "clueIds": [
+      "pFp2gThCUjdN0kCY7hxA8"
+    ]
+  },
+  {
+    "id": "YsJ9_dOCsbDoXCKRO8eEy",
+    "arcId": "htiQYz_kWqtaei-_rRfb2",
+    "title": "First clue — Failure",
+    "text": "The challenge proved too difficult.",
+    "x": 1739,
+    "y": 369.265625,
+    "choices": [],
+    "clueIds": []
+  },
+  {
+    "id": "zC9pI4bfaKTZ1cw7QV6eq",
+    "arcId": "-jjkcC3yVdG46VVv7T-pK",
+    "title": "Scan the stacks",
+    "text": "You see books on Babylon, Assyria you don’t know what the message meant",
+    "x": 418,
+    "y": 125,
+    "choices": [
+      {
+        "id": "GV-OA5DI29jUNEQBHm7vv",
+        "text": "Look around",
+        "kind": "Create",
+        "toId": "MC8MKRTVipGv9M3MyyDTr",
+        "clueId": null,
+        "targetArcId": null
+      }
+    ],
+    "clueIds": []
+  }
+]

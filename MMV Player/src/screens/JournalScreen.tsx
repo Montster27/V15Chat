@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useLocation } from 'wouter';
-import { useGameState } from '../hooks/useGameState';
+import { useGameState } from '../context/GameStateContext';
 
 interface JournalEntry {
   id: string;
@@ -232,58 +232,102 @@ const JournalScreen: React.FC = () => {
               </div>
             ) : (
               <div className="clues-grid">
-                {filteredClues.map(clue => (
-                  <article 
-                    key={clue.id} 
-                    className={`clue-card ${clue.isDiscovered ? 'clue-discovered' : 'clue-hidden'}`}
-                    aria-labelledby={`clue-title-${clue.id}`}
-                  >
-                    <header className="clue-header">
-                      <h3 id={`clue-title-${clue.id}`} className="clue-title">
-                        {clue.name}
-                      </h3>
-                      {clue.category && (
-                        <span className="clue-category">{clue.category}</span>
-                      )}
-                      {clue.isDiscovered && (
-                        <button
-                          className="clue-expand"
-                          onClick={() => handleClueToggle(clue.id)}
-                          aria-expanded={expandedClues.has(clue.id)}
-                          aria-controls={`clue-content-${clue.id}`}
-                          aria-label={`${expandedClues.has(clue.id) ? 'Collapse' : 'Expand'} clue details`}
-                        >
-                          {expandedClues.has(clue.id) ? '▼' : '▶'}
-                        </button>
-                      )}
-                    </header>
-                    
-                    {clue.isDiscovered && (
-                      <div 
-                        id={`clue-content-${clue.id}`}
-                        className={`clue-content ${expandedClues.has(clue.id) ? 'clue-expanded' : ''}`}
-                      >
-                        <p className="clue-description">{clue.description}</p>
-                        {clue.hints.length > 0 && expandedClues.has(clue.id) && (
-                          <div className="clue-hints">
-                            <strong>Hints:</strong>
-                            <ul className="clue-hints-list">
-                              {clue.hints.map((hint, index) => (
-                                <li key={index}>{hint}</li>
-                              ))}
-                            </ul>
-                          </div>
+                {filteredClues.map(clue => {
+                  console.log('[JournalScreen] Processing clue:', {
+                    clueId: clue.id,
+                    clue: clue,
+                    miniGameRef: clue.miniGameRef,
+                    allMinigames: state.contentBundle?.minigames || [],
+                  });
+                  // Find minigame referenced by this clue
+                  const linkedMinigames = clue.miniGameRef 
+                    ? state.contentBundle?.minigames?.filter(m => m.id === clue.miniGameRef) || []
+                    : [];
+                  console.log('[JournalScreen] Linked minigames for clue', clue.id, ':', linkedMinigames);
+                  return (
+                    <article 
+                      key={clue.id} 
+                      className={`clue-card ${clue.isDiscovered ? 'clue-discovered' : 'clue-hidden'}`}
+                      aria-labelledby={`clue-title-${clue.id}`}
+                    >
+                      <header className="clue-header">
+                        <h3 id={`clue-title-${clue.id}`} className="clue-title">
+                          {clue.name}
+                        </h3>
+                        {clue.category && (
+                          <span className="clue-category">{clue.category}</span>
                         )}
-                      </div>
-                    )}
-                    
-                    {!clue.isDiscovered && (
-                      <div className="clue-placeholder">
-                        <span className="clue-placeholder-text">??? Hidden clue</span>
-                      </div>
-                    )}
-                  </article>
-                ))}
+                        {clue.isDiscovered && (
+                          <button
+                            className="clue-expand"
+                            onClick={() => handleClueToggle(clue.id)}
+                            aria-expanded={expandedClues.has(clue.id)}
+                            aria-controls={`clue-content-${clue.id}`}
+                            aria-label={`${expandedClues.has(clue.id) ? 'Collapse' : 'Expand'} clue details`}
+                          >
+                            {expandedClues.has(clue.id) ? '▼' : '▶'}
+                          </button>
+                        )}
+                      </header>
+                      
+                      {clue.isDiscovered && (
+                        <div 
+                          id={`clue-content-${clue.id}`}
+                          className={`clue-content ${expandedClues.has(clue.id) ? 'clue-expanded' : ''}`}
+                        >
+                          <p className="clue-description">{clue.description}</p>
+                          {clue.hints.length > 0 && expandedClues.has(clue.id) && (
+                            <div className="clue-hints">
+                              <strong>Hints:</strong>
+                              <ul className="clue-hints-list">
+                                {clue.hints.map((hint, index) => (
+                                  <li key={index}>{hint}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                          
+                          {/* Minigame action if any minigame links to this clue */}
+                          {linkedMinigames.length > 0 && (
+                            <div className="clue-actions">
+                              {linkedMinigames.slice(0,1).map(mg => {
+                                console.log('[JournalScreen] Linked minigame for clue:', {
+                                  clueId: clue.id,
+                                  minigameId: mg.id,
+                                  minigameName: mg.name,
+                                });
+                                return (
+                                  <button
+                                    key={mg.id}
+                                    className="btn btn-primary btn-small"
+                                    onClick={() => {
+                                      console.log('[JournalScreen] Investigate clicked, setting minigame:', mg.id);
+                                      sessionStorage.setItem('mmv:startMinigameId', mg.id);
+                                      console.log('[JournalScreen] SessionStorage after set:', sessionStorage.getItem('mmv:startMinigameId'));
+                                      setLocation('/play');
+                                    }}
+                                    aria-label={`Play minigame: ${mg.name}`}
+                                  >
+                                    Investigate
+                                  </button>
+                                );
+                              })}
+                              {linkedMinigames.length > 1 && (
+                                <span className="clue-minigame-count">(+{linkedMinigames.length - 1} more)</span>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                      
+                      {!clue.isDiscovered && (
+                        <div className="clue-placeholder">
+                          <span className="clue-placeholder-text">??? Hidden clue</span>
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
               </div>
             )}
           </section>

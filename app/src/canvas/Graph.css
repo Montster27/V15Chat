@@ -1,0 +1,58 @@
+/* Scrollable Graph Styles */
+
+/* Custom scrollbar styles for the graph container */
+.graph-scroll-container {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.3) rgba(0, 0, 0, 0.1);
+}
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+.graph-scroll-container::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.graph-scroll-container::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+}
+
+.graph-scroll-container::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.graph-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.5);
+  background-clip: padding-box;
+}
+
+.graph-scroll-container::-webkit-scrollbar-corner {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Active scrolling state */
+.graph-scroll-container::-webkit-scrollbar-thumb:active {
+  background: rgba(0, 0, 0, 0.6);
+  background-clip: padding-box;
+}
+
+/* Zoom controls styling */
+.zoom-controls {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.zoom-controls button {
+  transition: transform 0.1s ease;
+}
+
+.zoom-controls button:hover {
+  transform: scale(1.05);
+}
+
+.zoom-controls button:active {
+  transform: scale(0.95);
+}

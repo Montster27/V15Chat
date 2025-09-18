@@ -28,5 +28,11 @@ export default defineConfig(async () => ({
       // 3. tell Vite to ignore watching `src-tauri`
       ignored: ["**/src-tauri/**"],
     },
+    // Serve static files from src/data/content at /data/content
+    fs: {
+      allow: ['..', 'src/data']
+    }
   },
+  // Use public directory for static assets
+  publicDir: 'public',
 }));

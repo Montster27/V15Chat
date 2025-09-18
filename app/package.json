@@ -8,13 +8,22 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "tauri": "tauri",
-    "dev:check": "tsx scripts/dev/check-plugins.ts"
+    "dev:check": "tsx scripts/dev/check-plugins.ts",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:ui": "vitest --ui",
+    "test:smoke": "vitest run src/test/smoke-test.ts",
+    "test:integration": "vitest run src/test/integration.test.ts"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.7.1",
     "@types/react": "^19.1.9",
     "@types/react-dom": "^19.1.7",
     "@vitejs/plugin-react": "^5.0.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "@vitest/ui": "^3.2.4",
+    "jsdom": "^23.2.0",
     "tsx": "^4.19.2",
     "typescript": "~5.8.3",
     "vite": "^7.1.0",

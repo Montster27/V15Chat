@@ -1,0 +1,79 @@
+[
+  {
+    "id": "9U6TWyUoXudvfASz3aq8S",
+    "name": "Bed Clue Challenge",
+    "description": "",
+    "type": "puzzle",
+    "difficulty": "easy",
+    "timeLimit": 30,
+    "maxAttempts": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "config": {
+      "gridSize": 4,
+      "timeLimit": 30,
+      "pairs": 6,
+      "showTime": 2,
+      "puzzleType": "pattern-memory"
+    },
+    "rewards": {
+      "success": [],
+      "failure": []
+    }
+  },
+  {
+    "id": "I-adDfMgDYQ0iIFHdM2oK",
+    "name": "First clue Challenge",
+    "description": "",
+    "type": "puzzle",
+    "difficulty": "easy",
+    "timeLimit": 30,
+    "maxAttempts": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "config": {
+      "gridSize": 4,
+      "timeLimit": 30,
+      "pairs": 6,
+      "showTime": 2,
+      "length": 3,
+      "puzzleType": "pattern-memory"
+    },
+    "rewards": {
+      "success": [],
+      "failure": []
+    }
+  },
+  {
+    "id": "Rp8Q_Qs_3t3Q-jc5HL3pS",
+    "name": "Meme Challenge",
+    "description": "",
+    "type": "puzzle",
+    "difficulty": "easy",
+    "timeLimit": 30,
+    "maxAttempts": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "config": {
+      "gridSize": 4,
+      "timeLimit": 30,
+      "pairs": 6,
+      "showTime": 2,
+      "puzzleType": "pattern-memory"
+    },
+    "rewards": {
+      "success": [
+        {
+          "type": "unlock_storylet",
+          "storylet": "yS8IeEG57hfRMWCZlFcRL"
+        }
+      ],
+      "failure": [
+        {
+          "type": "unlock_storylet",
+          "storylet": "Q-9Za_in7GEAwWfl4ZOzp"
+        }
+      ]
+    }
+  }
+]

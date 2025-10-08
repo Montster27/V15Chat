@@ -22,6 +22,8 @@ export default function RightInspector(){
   const [selectedTemplate, setSelectedTemplate] = useState('');
   const [deleteConfirm, setDeleteConfirm] = useState<{id: string, title: string} | null>(null);
   const [showClueCreator, setShowClueCreator] = useState(false);
+  const [editingClue, setEditingClue] = useState<string | null>(null);
+  const [clueMinigames, setClueMinigames] = useState<Record<string, any>>({});
   
   // Mini-game state
   const [mgList, setMgList] = useState<any[]>([]);
@@ -45,8 +47,19 @@ export default function RightInspector(){
           setFailureTarget(mg.failureStoryletId ?? '');
         }
       }
+
+      // Load minigames for clues
+      const mgMap: Record<string, any> = {};
+      for (const clueId of node?.clueIds ?? []) {
+        const clue = clues.find(c => c.id === clueId);
+        if (clue?.miniGameRef) {
+          const mg = await db.minigames.get(clue.miniGameRef);
+          if (mg) mgMap[clueId] = mg;
+        }
+      }
+      setClueMinigames(mgMap);
     })();
-  }, [node?.id, currentArcId]);
+  }, [node?.id, currentArcId, clues]);
 
   // Helper for per-template params
   function ParamField({label, k, type='number', def=0}:{label:string; k:string; type?:'number'|'text'; def?:any}) {
@@ -122,27 +135,49 @@ export default function RightInspector(){
           </select>
         </label>
 
-        {/* Kind-specific controls */}
-        {ch.kind === 'Effect' && (
-          <div className="panel" style={{padding:8, background:'var(--pastel-mint)'}}>
-            <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:8}}>
-              <label>Stress Δ
-                <input key={`stress-${ch.id}`} className="input" type="number"
-                  defaultValue={ch.effect?.stress ?? 0}
-                  onBlur={(e)=> setChoiceEffect(node.id, ch.id, {
-                    ...ch.effect, stress: Number(e.target.value||0)
-                  })}/>
-              </label>
-              <label>Money Δ
-                <input key={`money-${ch.id}`} className="input" type="number"
-                  defaultValue={ch.effect?.money ?? 0}
-                  onBlur={(e)=> setChoiceEffect(node.id, ch.id, {
-                    ...ch.effect, money: Number(e.target.value||0)
-                  })}/>
-              </label>
-            </div>
+        {/* Variable Effects - Available for ALL choices */}
+        <div className="panel" style={{padding:8, background:'var(--pastel-mint)'}}>
+          <strong style={{fontSize:'0.9em', display:'block', marginBottom:6}}>Variable Effects (optional)</strong>
+          <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:8}}>
+            <label style={{fontSize:'0.85em'}}>Stress Δ
+              <input key={`stress-${ch.id}`} className="input" type="number"
+                defaultValue={ch.effect?.stress ?? 0}
+                onBlur={(e)=> setChoiceEffect(node.id, ch.id, {
+                  ...ch.effect, stress: Number(e.target.value||0)
+                })}/>
+            </label>
+            <label style={{fontSize:'0.85em'}}>Energy Δ
+              <input key={`energy-${ch.id}`} className="input" type="number"
+                defaultValue={ch.effect?.energy ?? 0}
+                onBlur={(e)=> setChoiceEffect(node.id, ch.id, {
+                  ...ch.effect, energy: Number(e.target.value||0)
+                })}/>
+            </label>
+            <label style={{fontSize:'0.85em'}}>Money Δ
+              <input key={`money-${ch.id}`} className="input" type="number"
+                defaultValue={ch.effect?.money ?? 0}
+                onBlur={(e)=> setChoiceEffect(node.id, ch.id, {
+                  ...ch.effect, money: Number(e.target.value||0)
+                })}/>
+            </label>
+            <label style={{fontSize:'0.85em'}}>SocialNet Δ
+              <input key={`socialNet-${ch.id}`} className="input" type="number"
+                defaultValue={ch.effect?.socialNet ?? 0}
+                onBlur={(e)=> setChoiceEffect(node.id, ch.id, {
+                  ...ch.effect, socialNet: Number(e.target.value||0)
+                })}/>
+            </label>
+            <label style={{fontSize:'0.85em'}}>Knowledge Δ
+              <input key={`knowledge-${ch.id}`} className="input" type="number"
+                defaultValue={ch.effect?.knowledge ?? 0}
+                onBlur={(e)=> setChoiceEffect(node.id, ch.id, {
+                  ...ch.effect, knowledge: Number(e.target.value||0)
+                })}/>
+            </label>
           </div>
-        )}
+        </div>
+
+        {/* Kind-specific controls */}
 
         {ch.kind === 'Link' && (
           <label>Target Storylet (this arc)
@@ -207,17 +242,106 @@ export default function RightInspector(){
       {/* Clues Section */}
       <div className="panel" style={{padding:8, background:'var(--pastel-peach)'}}>
         <strong>Clues (granted here)</strong>
-        <ul style={{margin:'6px 0'}}>
+        <ul style={{margin:'6px 0', listStyle: 'none', padding: 0}}>
           {node.clueIds?.map(id=>{
             const c = clues.find(x=>x.id===id);
+            const isEditing = editingClue === id;
+            const mg = clueMinigames[id];
+
             return (
-              <li key={id} style={{ marginBottom: 8 }}>
-                <div>{c?.title ?? id}</div>
-                {c && <ClueFlowIndicator 
-                  clueId={c.id} 
-                  parentStoryletTitle={node.title}
-                  onNavigate={(id) => setSelected(id)} 
-                />}
+              <li key={id} style={{ marginBottom: 12, padding: 8, background: 'var(--paper)', borderRadius: 4 }}>
+                {!isEditing ? (
+                  <>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                      <strong>{c?.title ?? id}</strong>
+                      <button
+                        className="button"
+                        onClick={() => setEditingClue(id)}
+                        style={{ fontSize: '0.8em', padding: '2px 8px' }}
+                      >
+                        ✏️ Edit
+                      </button>
+                    </div>
+                    {c && <ClueFlowIndicator
+                      clueId={c.id}
+                      parentStoryletTitle={node.title}
+                      onNavigate={(id) => setSelected(id)}
+                    />}
+                  </>
+                ) : (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <label style={{ fontSize: '0.9em' }}>
+                      Title
+                      <input
+                        className="input"
+                        defaultValue={c?.title ?? ''}
+                        onBlur={async (e) => {
+                          if (c) {
+                            const { update: updateClue } = useClues.getState();
+                            await updateClue({ id: c.id, title: e.target.value });
+                            await useClues.getState().load();
+                          }
+                        }}
+                      />
+                    </label>
+                    <label style={{ fontSize: '0.9em' }}>
+                      Description
+                      <textarea
+                        rows={3}
+                        defaultValue={c?.writeup ?? ''}
+                        onBlur={async (e) => {
+                          if (c) {
+                            const { update: updateClue } = useClues.getState();
+                            await updateClue({ id: c.id, writeup: e.target.value });
+                            await useClues.getState().load();
+                          }
+                        }}
+                      />
+                    </label>
+
+                    {/* Minigame editing if clue has one */}
+                    {c?.miniGameRef && mg && (
+                      <div className="panel" style={{ padding: 8, background: 'var(--pastel-lav)', marginTop: 8 }}>
+                        <strong style={{ fontSize: '0.9em' }}>Minigame Settings</strong>
+                        <label style={{ fontSize: '0.85em', marginTop: 6, display: 'block' }}>
+                          Template: {mg.template}
+                        </label>
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginTop: 6 }}>
+                          {Object.entries(mg.params || {}).map(([key, value]) => (
+                            <label key={key} style={{ fontSize: '0.85em' }}>
+                              {key}
+                              <input
+                                className="input"
+                                type={typeof value === 'number' ? 'number' : 'text'}
+                                defaultValue={String(value)}
+                                onBlur={async (e) => {
+                                  const newValue = typeof value === 'number'
+                                    ? Number(e.target.value)
+                                    : e.target.value;
+                                  const newParams = { ...mg.params, [key]: newValue };
+                                  await setParams(mg.id, newParams);
+                                  // Reload minigame data
+                                  const updated = await db.minigames.get(mg.id);
+                                  if (updated) {
+                                    setClueMinigames(prev => ({ ...prev, [id]: updated }));
+                                  }
+                                }}
+                              />
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    <button
+                      className="button"
+                      onClick={() => setEditingClue(null)}
+                      style={{ alignSelf: 'flex-end', fontSize: '0.85em', padding: '4px 12px' }}
+                    >
+                      Done
+                    </button>
+                  </div>
+                )}
               </li>
             );
           })}
@@ -319,111 +443,7 @@ export default function RightInspector(){
         )}
       </div>
 
-      <div className="panel" style={{padding:8, background:'var(--pastel-lav)'}}>
-        <strong>Mini-Game</strong>
-        {/* Select existing */}
-        <label style={{marginTop:6}}>Select existing
-          <select className="select" value={mgId ?? ''} onChange={async (e) => {
-            const v = e.target.value || undefined;
-            setMgId(v);
-            if (v) { await attachToStorylet(node.id, v); }
-            // load mg details
-            if (v) {
-              const mg = await db.minigames.get(v);
-              setParamsLocal(mg?.params ?? {});
-              setSuccessTarget(mg?.successStoryletId ?? '');
-              setFailureTarget(mg?.failureStoryletId ?? '');
-              await update({ id: node.id, miniGameRef: v, hasMiniGame: true });
-            } else {
-              await update({ id: node.id, miniGameRef: null, hasMiniGame: false });
-            }
-          }}>
-            <option value="">— none —</option>
-            {mgList.map(m => <option key={m.id} value={m.id}>{m.name} ({m.template})</option>)}
-          </select>
-        </label>
-
-        {/* Or create quick from template */}
-        <div className="panel" style={{padding:8, marginTop:8}}>
-          <div style={{display:'grid', gridTemplateColumns:'1fr auto', gap:8}}>
-            <select className="select" value={selectedMGTemplate} onChange={(e) => setSelectedMGTemplate(e.target.value)}>
-              {templates.map(t=> <option key={t.id} value={t.id}>{t.name}</option>)}
-            </select>
-            <button className="button" onClick={async () => {
-              // create mg w/ default outcomes near this node
-              const id = await createForClue({ arcId: node.arcId, clueId: 'n/a', baseTitle: node.title, template: selectedMGTemplate, parentStoryletId: node.id });
-              await attachToStorylet(node.id, id);
-              setMgId(id);
-              await update({ id: node.id, miniGameRef: id, hasMiniGame: true });
-              const mg = await db.minigames.get(id);
-              setSuccessTarget(mg?.successStoryletId ?? '');
-              setFailureTarget(mg?.failureStoryletId ?? '');
-              // refresh graph and minigames list
-              await useStorylets.getState().loadForArc(node.arcId);
-              const updatedItems = await listByArc(currentArcId!);
-              setMgList(updatedItems);
-            }}>Create for this storylet</button>
-          </div>
-
-          {/* Minimal per-template params */}
-          <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:8, marginTop:8}}>
-            { (selectedMGTemplate==='sequence-recall' || true /* keep simple */) && (
-              <>
-                <ParamField label="Length" k="length" />
-                <ParamField label="Allowed mistakes" k="mistakes" />
-                <ParamField label="Display speed (ms)" k="speed" />
-              </>
-            )}
-          </div>
-
-          {/* Assets */}
-          <div style={{display:'flex', gap:8, marginTop:8}}>
-            <button className="button" disabled={!mgId} onClick={async () => {
-              if (!mgId) return;
-              // Simplified for now - would use Tauri's open dialog in real implementation
-              const mockAssets = ['image1.png', 'sound1.wav'];
-              await addAssets(mgId, mockAssets);
-              alert('Assets added (mocked)');
-            }}>Add Assets</button>
-            <span style={{opacity:.7}}>{mgId ? 'Linked via assetRefs[]' : 'Select or create a minigame first'}</span>
-          </div>
-        </div>
-
-        {/* Outcomes */}
-        <div className="panel" style={{padding:8, marginTop:8}}>
-          <strong>Outcomes</strong>
-          <label style={{marginTop:6}}>On Success → Storylet
-            <select className="select" value={successTarget} onChange={async (e) => {
-              const v = e.target.value || '';
-              setSuccessTarget(v);
-              if (mgId) await setOutcomeTargets(mgId, v || null, failureTarget || null);
-            }}>
-              <option value="">— none —</option>
-              {(storylets[currentArcId!] ?? []).map(n=> <option key={n.id} value={n.id}>{n.title}</option>)}
-            </select>
-          </label>
-          <label>On Failure → Storylet
-            <select className="select" value={failureTarget} onChange={async (e) => {
-              const v = e.target.value || '';
-              setFailureTarget(v);
-              if (mgId) await setOutcomeTargets(mgId, successTarget || null, v || null);
-            }}>
-              <option value="">— none —</option>
-              {(storylets[currentArcId!] ?? []).map(n=> <option key={n.id} value={n.id}>{n.title}</option>)}
-            </select>
-          </label>
-        </div>
-
-        {/* Live Test */}
-        <div style={{display:'flex', gap:8, marginTop:8}}>
-          <button className="button" disabled={!mgId} onClick={async () => {
-            if (!mgId) return;
-            // Mark this storylet to run the minigame in playtest
-            await update({ id: node.id, miniGameRef: mgId, hasMiniGame: true });
-            alert('Mini-game ready. Switch to Play and navigate to this storylet.\nUse the Win/Lose buttons to simulate.');
-          }}>Test</button>
-        </div>
-      </div>
+      {/* Minigame section removed - use Clue Creator to attach minigames via clues */}
 
       {/* Delete Confirmation Dialog */}
       {deleteConfirm && (

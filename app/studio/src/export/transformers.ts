@@ -100,7 +100,7 @@ export type PlayerMinigame = {
   id: string;
   name: string;
   description: string;
-  type: 'puzzle' | 'navigation' | 'action';
+  type: 'puzzle' | 'navigation' | 'action' | 'cognitive';
   difficulty: 'easy'|'medium'|'hard';
   timeLimit: number;
   maxAttempts: number | null;
@@ -110,44 +110,134 @@ export type PlayerMinigame = {
   rewards: { success: PlayerReward[]; failure: PlayerReward[] };
 };
 
-function mapTemplateToType(tpl?: string): { type: PlayerMinigame['type']; puzzleType?: string } {
+function mapTemplateToType(tpl?: string): { type: PlayerMinigame['type']; puzzleType?: string; cognitiveType?: string } {
   switch ((tpl || '').toLowerCase()) {
+    // Puzzle games
     case 'memory-tiles':
+    case 'memory-tile-flip':
     case 'pattern-memory':
     case 'simon':
       return { type: 'puzzle', puzzleType: 'pattern-memory' };
     case 'word-puzzle':
       return { type: 'puzzle', puzzleType: 'word-puzzle' };
     case 'logic-sequence':
+    case 'logic-puzzle':
+    case 'logic-cracker':
       return { type: 'puzzle', puzzleType: 'logic-sequence' };
+    case 'pattern-match':
+      return { type: 'puzzle', puzzleType: 'pattern-match' };
+    case 'sorting-challenge':
+      return { type: 'puzzle', puzzleType: 'sorting-challenge' };
+
+    // Navigation games
     case 'navigation-maze':
       return { type: 'navigation' };
+
+    // Action/Reaction games
     case 'quick-reaction':
     case 'reaction':
       return { type: 'action' };
+
+    // Cognitive assessment games - NEW category
+    case 'stroop-test':
+      return { type: 'cognitive' as any, cognitiveType: 'stroop-test' };
+    case 'trail-making':
+      return { type: 'cognitive' as any, cognitiveType: 'trail-making' };
+    case 'n-back':
+      return { type: 'cognitive' as any, cognitiveType: 'n-back' };
+
+    // Fallback
     default:
+      console.warn(`⚠️ Unknown minigame template: "${tpl}" - falling back to pattern-memory`);
       return { type: 'puzzle', puzzleType: 'pattern-memory' };
   }
 }
 
-function toPlayerChoice(s: StudioStorylet, c: StudioChoice, idx: number): PlayerChoice {
+function toPlayerChoice(
+  s: StudioStorylet,
+  c: StudioChoice,
+  idx: number,
+  arcMap?: Map<string, any>,
+  storyletMap?: Map<string, any>
+): PlayerChoice {
+  // Resolve arc jump to target storylet
+  let targetStorylet = c.toId ?? null;
+
+  // Handle ArcJump choices by resolving to the target arc's entry storylet
+  if ((c as any).kind === 'ArcJump' && (c as any).targetArcId && arcMap && storyletMap) {
+    const targetArcId = (c as any).targetArcId;
+    const targetArc = arcMap.get(targetArcId);
+
+    if (targetArc) {
+      // Try entryStoryletId first (studio schema)
+      targetStorylet = targetArc.entryStoryletId || targetArc.initialStorylet || null;
+
+      // If not found, search for the first storylet in this arc marked as start
+      if (!targetStorylet) {
+        const arcStorylets = Array.from(storyletMap.values()).filter(
+          (sl: any) => (sl.arcId === targetArcId || sl.arc === targetArcId) && sl.start === true
+        );
+        targetStorylet = arcStorylets[0]?.id || null;
+      }
+
+      // If not found, search for storylet with title "Start" or "start"
+      if (!targetStorylet) {
+        const arcStorylets = Array.from(storyletMap.values()).filter(
+          (sl: any) => {
+            const matchesArc = sl.arcId === targetArcId || sl.arc === targetArcId;
+            const titleIsStart = sl.title?.toLowerCase() === 'start';
+            return matchesArc && titleIsStart;
+          }
+        );
+        targetStorylet = arcStorylets[0]?.id || null;
+        if (targetStorylet) {
+          console.log(`📍 Found entry storylet by title "Start" in arc "${targetArcId}"`);
+        }
+      }
+
+      // Final fallback: use first storylet in arc
+      if (!targetStorylet) {
+        const arcStorylets = Array.from(storyletMap.values()).filter(
+          (sl: any) => sl.arcId === targetArcId || sl.arc === targetArcId
+        );
+        targetStorylet = arcStorylets[0]?.id || null;
+        if (targetStorylet) {
+          console.warn(`⚠️ ArcJump using fallback (first storylet) in arc "${targetArcId}"`);
+        }
+      }
+
+      console.log(`🔗 Resolving ArcJump: arc "${targetArcId}" → storylet "${targetStorylet}"`);
+
+      if (!targetStorylet) {
+        console.warn(`⚠️ ArcJump to arc "${targetArcId}" could not find entry storylet`);
+      }
+    } else {
+      console.warn(`⚠️ ArcJump choice "${c.text}" references unknown arc: ${targetArcId}`);
+    }
+  }
+
   return {
     id: c.id ?? `${s.id}-choice-${idx}`,
     text: c.text ?? 'Choose',
-    targetStorylet: c.toId ?? null,
+    targetStorylet,
     requirements: Array.isArray(c.requirements) ? c.requirements : [],
     ...(c.minigameRef || c.miniGameRef ? { minigameRef: c.minigameRef ?? c.miniGameRef } : {}),
+    ...(c.effect ? { effect: c.effect } : {}),
   };
 }
 
-export function toPlayerStorylet(s: StudioStorylet): PlayerStorylet {
+export function toPlayerStorylet(
+  s: StudioStorylet,
+  arcMap?: Map<string, any>,
+  storyletMap?: Map<string, any>
+): PlayerStorylet {
   return {
     id: s.id,
     title: s.title ?? 'Untitled',
     subtitle: s.subtitle ?? undefined,
     content: s.content ?? '',
     arc: s.arc ?? s.arcId ?? null,
-    choices: Array.isArray(s.choices) ? s.choices.map((c, i) => toPlayerChoice(s, c, i)) : [],
+    choices: Array.isArray(s.choices) ? s.choices.map((c, i) => toPlayerChoice(s, c, i, arcMap, storyletMap)) : [],
     effects: Array.isArray(s.effects) ? s.effects : [],
     requirements: Array.isArray(s.requirements) ? s.requirements : [],
     tags: Array.isArray(s.tags) ? s.tags : [],
@@ -192,13 +282,14 @@ function toRewardsArray(primaryId?: string | null, extra?: any[]): PlayerReward[
 }
 
 export function toPlayerMinigame(m: StudioMinigame): PlayerMinigame {
-  const { type, puzzleType } = mapTemplateToType(m.template);
+  const { type, puzzleType, cognitiveType } = mapTemplateToType(m.template);
   const params = m.params ?? {};
   const timeLimit = Number(m.timeLimit ?? params.timeLimit ?? 60) || 60;
   const maxAttempts = (m.maxAttempts ?? params.maxAttempts ?? null) as number | null;
 
   const config: Record<string, any> = { ...params };
   if (puzzleType) config.puzzleType = puzzleType;
+  if (cognitiveType) config.cognitiveType = cognitiveType;
 
   return {
     id: m.id,

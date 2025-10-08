@@ -1,0 +1,18 @@
+{
+  "id": "variableTrack",
+  "name": "Jump fix new",
+  "version": "1.0.0",
+  "engineVersion": "1.0.0",
+  "schemaVersion": 3,
+  "createdAt": "2025-10-06T12:38:35.852Z",
+  "description": "",
+  "author": "",
+  "files": [
+    "arcs.json",
+    "storylets.json",
+    "clues.json",
+    "minigames.json"
+  ],
+  "playerSchema": "v1",
+  "exportedAt": "2025-10-06T12:38:35.852Z"
+}

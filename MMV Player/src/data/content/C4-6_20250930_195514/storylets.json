@@ -1,0 +1,226 @@
+[
+  {
+    "id": "4h6YzL0g7YaOxV9fG0B5i",
+    "title": "Zoo clue — Failure",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "6Qs6zi7FKFpU2t182EliT",
+    "title": "Start",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [
+      {
+        "id": "cq7nRB5EVil0-JWOnTB2P",
+        "text": "Slide",
+        "targetStorylet": "SicEkJ7VHl8OsRHyFM426",
+        "requirements": []
+      },
+      {
+        "id": "drBxMnQuh81dOG71Ay4J3",
+        "text": "Sleep ",
+        "targetStorylet": "w1ex9kvmEQUnkaP_PLiUu",
+        "requirements": []
+      },
+      {
+        "id": "Gijx7IOf5adwks1U7plCI",
+        "text": "Jump",
+        "targetStorylet": "AwK_yvZ5ekC8r-zhG2PwX",
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "9qOYH8IXCdbAanyhYjXW6",
+    "title": "stand up — Failure",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "AwK_yvZ5ekC8r-zhG2PwX",
+    "title": "stand up",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": [],
+    "clueIds": [
+      "pFp2gThCUjdN0kCY7hxA8"
+    ],
+    "miniGameRef": "UgUMDBJLGbLGRF94lCoIi"
+  },
+  {
+    "id": "C7K1mLfaT4Mai4pxbRcHc",
+    "title": "stand up — Success",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "J8E6bt7YamQuYaTGgC8-j",
+    "title": "stand up — Failure",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "jFMlxJlt-abpPJK455YJP",
+    "title": "Sleep — Failure",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "MC8MKRTVipGv9M3MyyDTr",
+    "title": "Look around",
+    "content": "",
+    "arc": "-jjkcC3yVdG46VVv7T-pK",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "oU_RV6qHaDeXpiXj0YIkP",
+    "title": "Yay",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "SicEkJ7VHl8OsRHyFM426",
+    "title": "slide",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [
+      {
+        "id": "DJlek8LdZ0DPMXJaUBkfa",
+        "text": "Investigate: Zoo clue",
+        "targetStorylet": "VMMRKeU8WqlooOt9q6xPk",
+        "requirements": []
+      },
+      {
+        "id": "kXVgsbYO02EEabbcpQVKI",
+        "text": "New choice",
+        "targetStorylet": null,
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": [],
+    "clueIds": [
+      "EN5TQc4T-qzr4s_g7VPtb"
+    ]
+  },
+  {
+    "id": "U1zhWdM_E2dIc4bZMYPyt",
+    "title": "Sleep — Success",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "VJcnrQdJhXQXJVEEHfY6e",
+    "title": "Sleep — Challenge",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": [],
+    "miniGameRef": "kVlrLFrn9dJvuJF-OqGPW"
+  },
+  {
+    "id": "VMMRKeU8WqlooOt9q6xPk",
+    "title": "Zoo clue — Challenge",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": [],
+    "miniGameRef": "LVnHoXoNQTjktJDDJ1OE7"
+  },
+  {
+    "id": "w1ex9kvmEQUnkaP_PLiUu",
+    "title": "Sleep",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [
+      {
+        "id": "NBFdDPhel_BwPlOiNp5hs",
+        "text": "Investigate: Sleep",
+        "targetStorylet": "VJcnrQdJhXQXJVEEHfY6e",
+        "requirements": []
+      },
+      {
+        "id": "ss9Zm19xFKkWPIm9wctr7",
+        "text": "New choice",
+        "targetStorylet": null,
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": [],
+    "clueIds": [
+      "eWd2a4oj7yI9LpMBTm0y-"
+    ]
+  },
+  {
+    "id": "wGvESGFxjM1uO2BxHt7uo",
+    "title": "stand up — Success",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [
+      {
+        "id": "S9ciGrq1yQE5aC0oexdV8",
+        "text": "Yay",
+        "targetStorylet": "oU_RV6qHaDeXpiXj0YIkP",
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "YZqqxwEsKebfY9UOzElfp",
+    "title": "Zoo clue — Success",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  }
+]

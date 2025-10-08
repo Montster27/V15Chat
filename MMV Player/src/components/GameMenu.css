@@ -73,10 +73,12 @@
 .menu-button.primary {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border-color: transparent;
+  color: white;
 }
 
 .menu-button.primary:hover:not(:disabled) {
   background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  color: white;
 }
 
 .menu-button.secondary {

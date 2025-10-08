@@ -42,10 +42,7 @@ const HomeScreen: React.FC = () => {
             } catch {
               contentPath = `/data/content/${active.folderName || active.dirName}`;
             }
-            console.debug('[Home] Auto-loading active bundle from', contentPath);
             await loadContent(contentPath);
-          } else {
-            console.debug('[Home] No active bundle yet');
           }
         }
       } catch (e) {

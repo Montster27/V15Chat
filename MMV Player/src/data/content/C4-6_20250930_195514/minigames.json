@@ -1,0 +1,188 @@
+[
+  {
+    "id": "35tXFArXcvpz0ERA7yVel",
+    "name": "stand up Mini-Game",
+    "description": "",
+    "type": "puzzle",
+    "difficulty": "easy",
+    "timeLimit": 60,
+    "maxAttempts": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "config": {
+      "puzzleType": "pattern-memory"
+    },
+    "rewards": {
+      "success": [
+        {
+          "type": "unlock_storylet",
+          "storylet": "wGvESGFxjM1uO2BxHt7uo"
+        }
+      ],
+      "failure": [
+        {
+          "type": "unlock_storylet",
+          "storylet": "9qOYH8IXCdbAanyhYjXW6"
+        }
+      ]
+    }
+  },
+  {
+    "id": "9U6TWyUoXudvfASz3aq8S",
+    "name": "Bed Clue Challenge",
+    "description": "",
+    "type": "puzzle",
+    "difficulty": "easy",
+    "timeLimit": 30,
+    "maxAttempts": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "config": {
+      "gridSize": 4,
+      "timeLimit": 30,
+      "pairs": 6,
+      "showTime": 2,
+      "puzzleType": "pattern-memory"
+    },
+    "rewards": {
+      "success": [],
+      "failure": []
+    }
+  },
+  {
+    "id": "I-adDfMgDYQ0iIFHdM2oK",
+    "name": "First clue Challenge",
+    "description": "",
+    "type": "puzzle",
+    "difficulty": "easy",
+    "timeLimit": 30,
+    "maxAttempts": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "config": {
+      "gridSize": 4,
+      "timeLimit": 30,
+      "pairs": 6,
+      "showTime": 2,
+      "length": 3,
+      "puzzleType": "pattern-memory"
+    },
+    "rewards": {
+      "success": [],
+      "failure": []
+    }
+  },
+  {
+    "id": "kVlrLFrn9dJvuJF-OqGPW",
+    "name": "Sleep Challenge",
+    "description": "",
+    "type": "puzzle",
+    "difficulty": "easy",
+    "timeLimit": 60,
+    "maxAttempts": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "config": {
+      "length": 3,
+      "mistakes": 2,
+      "speed": 1500,
+      "puzzleType": "pattern-memory"
+    },
+    "rewards": {
+      "success": [
+        {
+          "type": "unlock_storylet",
+          "storylet": "U1zhWdM_E2dIc4bZMYPyt"
+        }
+      ],
+      "failure": [
+        {
+          "type": "unlock_storylet",
+          "storylet": "jFMlxJlt-abpPJK455YJP"
+        }
+      ]
+    }
+  },
+  {
+    "id": "LVnHoXoNQTjktJDDJ1OE7",
+    "name": "Zoo clue Challenge",
+    "description": "",
+    "type": "puzzle",
+    "difficulty": "easy",
+    "timeLimit": 60,
+    "maxAttempts": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "config": {
+      "complexity": "medium",
+      "hints": 3,
+      "digits": 3,
+      "attempts": 5,
+      "puzzleType": "pattern-memory"
+    },
+    "rewards": {
+      "success": [
+        {
+          "type": "unlock_storylet",
+          "storylet": "YZqqxwEsKebfY9UOzElfp"
+        }
+      ],
+      "failure": [
+        {
+          "type": "unlock_storylet",
+          "storylet": "4h6YzL0g7YaOxV9fG0B5i"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Rp8Q_Qs_3t3Q-jc5HL3pS",
+    "name": "Meme Challenge",
+    "description": "",
+    "type": "puzzle",
+    "difficulty": "easy",
+    "timeLimit": 30,
+    "maxAttempts": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "config": {
+      "gridSize": 4,
+      "timeLimit": 30,
+      "pairs": 6,
+      "showTime": 2,
+      "puzzleType": "pattern-memory"
+    },
+    "rewards": {
+      "success": [],
+      "failure": []
+    }
+  },
+  {
+    "id": "UgUMDBJLGbLGRF94lCoIi",
+    "name": "stand up Mini-Game",
+    "description": "",
+    "type": "puzzle",
+    "difficulty": "easy",
+    "timeLimit": 60,
+    "maxAttempts": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "config": {
+      "puzzleType": "pattern-memory"
+    },
+    "rewards": {
+      "success": [
+        {
+          "type": "unlock_storylet",
+          "storylet": "C7K1mLfaT4Mai4pxbRcHc"
+        }
+      ],
+      "failure": [
+        {
+          "type": "unlock_storylet",
+          "storylet": "J8E6bt7YamQuYaTGgC8-j"
+        }
+      ]
+    }
+  }
+]

@@ -28,6 +28,13 @@ export interface Choice {
   requirements: Requirement[];
   hint?: string;
   minigameRef?: string;
+  effect?: {
+    stress?: number;
+    energy?: number;
+    money?: number;
+    socialNet?: number;
+    knowledge?: number;
+  };
 }
 
 export interface Effect {

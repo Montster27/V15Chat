@@ -12,9 +12,16 @@ export interface Choice {
   kind: ChoiceKind;
 
   // Link/Create - target storylet (same-arc)
-  toId: string | null;         
-  // Effect - variable changes
-  effect?: { stress?: number; money?: number; [k: string]: number | undefined };
+  toId: string | null;
+  // Variable effects - can be applied to ANY choice regardless of kind
+  effect?: {
+    stress?: number;
+    energy?: number;
+    money?: number;
+    socialNet?: number;
+    knowledge?: number;
+    [k: string]: number | undefined
+  };
   // Clue - trigger clue
   clueId?: string | null;
   // ArcJump - jump to different arc

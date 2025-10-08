@@ -1,0 +1,126 @@
+[
+  {
+    "id": "9lg1FWWSjjSo53rRTwiRY",
+    "title": "Logic puzzle — Challenge",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": [],
+    "clueIds": [
+      "fiZe2unrPbhglN7hg93-y"
+    ],
+    "miniGameRef": "GcCb5n6p-MdUlBGXOF0mT"
+  },
+  {
+    "id": "9mEUSdU1hQzLF1JyYNsV8",
+    "title": "dog gone",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "AI9Xx694DmGqaDSiAHOow",
+    "title": "start",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [
+      {
+        "id": "F0YnUbFvFum2KbX-jLFHX",
+        "text": "Get up",
+        "targetStorylet": "l5efNM_RpzbjSRBezGIPD",
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "Bck9LpQMBdiMlPuTNYvQ-",
+    "title": "try 1",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [
+      {
+        "id": "j-WCTFtjv-tSAlYpGNQq6",
+        "text": "Dogo",
+        "targetStorylet": "9mEUSdU1hQzLF1JyYNsV8",
+        "requirements": []
+      },
+      {
+        "id": "WPNfAiofL9d6jYWVRiEFE",
+        "text": "Investigate: Logic puzzle",
+        "targetStorylet": "9lg1FWWSjjSo53rRTwiRY",
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": [],
+    "clueIds": [
+      "fiZe2unrPbhglN7hg93-y"
+    ]
+  },
+  {
+    "id": "g6IcjQ1uW7Vv7l6Y92Ony",
+    "title": "Logic puzzle — Success",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "iV3k0MWG4FnmkuVB-mSVz",
+    "title": "Logic puzzle — Challenge — Success",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "l5efNM_RpzbjSRBezGIPD",
+    "title": "Stand",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [
+      {
+        "id": "V01sDTzJ5Yy4FjLqAhxgb",
+        "text": "New choice",
+        "targetStorylet": "Bck9LpQMBdiMlPuTNYvQ-",
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "M4Z5-uY9oRlRZnGzOPRzm",
+    "title": "Logic puzzle — Failure",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "V2jJdC5cCd63tbOG8QASY",
+    "title": "Logic puzzle — Challenge — Failure",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  }
+]

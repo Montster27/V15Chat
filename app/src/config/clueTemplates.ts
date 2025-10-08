@@ -91,6 +91,83 @@ export const clueTemplates: ClueTemplate[] = [
       medium: { digits: 4, attempts: 4, hints: 2 },
       hard: { digits: 5, attempts: 3, hints: 1 }
     }
+  },
+  {
+    id: 'pattern-memory-challenge',
+    name: 'Pattern Memory',
+    description: '3x3 grid memory game - increasing difficulty',
+    icon: '🔲',
+    minigameTemplate: 'pattern-memory',
+    defaultParams: {
+      gridSize: { width: 3, height: 3 },
+      startingSequenceLength: 2,
+      maxSequenceLength: 10,
+      flashDuration: 500,
+      flashDelay: 200
+    },
+    difficultyPresets: {
+      easy: { startingSequenceLength: 2, maxSequenceLength: 6, flashDuration: 800, flashDelay: 300 },
+      medium: { startingSequenceLength: 3, maxSequenceLength: 10, flashDuration: 500, flashDelay: 200 },
+      hard: { startingSequenceLength: 4, maxSequenceLength: 15, flashDuration: 300, flashDelay: 100 }
+    }
+  },
+  {
+    id: 'stroop-challenge',
+    name: 'Stroop Test',
+    description: 'Click the ink color, not the word!',
+    icon: '🎨',
+    minigameTemplate: 'stroop-test',
+    defaultParams: {
+      duration: 30,
+      colorWords: ['RED', 'BLUE', 'GREEN', 'YELLOW'],
+      colors: ['#ff0000', '#0000ff', '#00ff00', '#ffff00'],
+      delayBetweenStimuli: 500
+    },
+    difficultyPresets: {
+      easy: { duration: 45, delayBetweenStimuli: 800 },
+      medium: { duration: 30, delayBetweenStimuli: 500 },
+      hard: { duration: 20, delayBetweenStimuli: 300 }
+    }
+  },
+  {
+    id: 'trail-making-test',
+    name: 'Trail Making',
+    description: 'Connect targets in order - Mode A (numbers) or B (alternating)',
+    icon: '🔗',
+    minigameTemplate: 'trail-making',
+    defaultParams: {
+      mode: 'A',
+      targetCount: 10,
+      gridSize: { width: 600, height: 400 },
+      targetSize: 40,
+      penaltyPerError: 2000
+    },
+    difficultyPresets: {
+      easy: { mode: 'A', targetCount: 8, targetSize: 50, penaltyPerError: 1000 },
+      medium: { mode: 'A', targetCount: 12, targetSize: 40, penaltyPerError: 2000 },
+      hard: { mode: 'B', targetCount: 13, targetSize: 35, penaltyPerError: 3000 }
+    }
+  },
+  {
+    id: 'n-back-memory',
+    name: 'N-Back Test',
+    description: 'Working memory test - match symbols N steps back',
+    icon: '🧮',
+    minigameTemplate: 'n-back',
+    defaultParams: {
+      nValue: 2,
+      totalTrials: 30,
+      stimulusDuration: 500,
+      interStimulusInterval: 1500,
+      symbols: ['A', 'B', 'C', 'D', 'E'],
+      targetPercentage: 30,
+      adaptiveDifficulty: false
+    },
+    difficultyPresets: {
+      easy: { nValue: 1, totalTrials: 20, stimulusDuration: 800, interStimulusInterval: 2000 },
+      medium: { nValue: 2, totalTrials: 30, stimulusDuration: 500, interStimulusInterval: 1500 },
+      hard: { nValue: 3, totalTrials: 40, stimulusDuration: 400, interStimulusInterval: 1000, adaptiveDifficulty: true }
+    }
   }
 ];
 

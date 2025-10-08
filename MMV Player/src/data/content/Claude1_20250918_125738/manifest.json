@@ -1,0 +1,18 @@
+{
+  "id": "Claude1",
+  "name": "Story Bundle",
+  "version": "1.0.0",
+  "engineVersion": "1.0.0",
+  "schemaVersion": 3,
+  "createdAt": "2025-09-18T12:57:38.658Z",
+  "description": "",
+  "author": "",
+  "files": [
+    "arcs.json",
+    "storylets.json",
+    "clues.json",
+    "minigames.json"
+  ],
+  "playerSchema": "v1",
+  "exportedAt": "2025-09-18T12:57:38.658Z"
+}

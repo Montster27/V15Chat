@@ -1,4 +1,4 @@
-import { MiniGameImplementation, type QuickReactionConfig, type MiniGameResult } from '../MiniGameEngine';
+import { MiniGameImplementation, type QuickReactionConfig, type MiniGameResult, type ParameterMetadata, type TemplateMetadata } from '../MiniGameEngine';
 
 interface ReactionRound {
   id: number;
@@ -210,7 +210,56 @@ export class QuickReactionGame extends MiniGameImplementation<QuickReactionConfi
     const reactionScore = Math.max(0, 100 - (averageReactionTime / 10));
     const accuracyScore = successRate * 100;
     const consistencyBonus = successRate > 0.8 ? 20 : 0;
-    
+
     return Math.round((reactionScore + accuracyScore + consistencyBonus) / 2);
+  }
+
+  getParameterMetadata(): ParameterMetadata[] {
+    return [
+      {
+        key: 'repetitions',
+        displayName: 'Number of Rounds',
+        description: 'How many reaction tests to perform',
+        type: 'number',
+        min: 1,
+        max: 20,
+        step: 1,
+        defaultValue: 5,
+        required: true
+      },
+      {
+        key: 'timeWindow',
+        displayName: 'Response Window',
+        description: 'Maximum time to respond (ms)',
+        type: 'number',
+        min: 500,
+        max: 5000,
+        step: 100,
+        defaultValue: 1000,
+        required: true
+      },
+      {
+        key: 'passThreshold',
+        displayName: 'Pass Threshold',
+        description: 'Average reaction time to pass (ms)',
+        type: 'number',
+        min: 100,
+        max: 2000,
+        step: 50,
+        defaultValue: 500,
+        required: true
+      }
+    ];
+  }
+
+  getTemplateMetadata(): TemplateMetadata {
+    return {
+      id: 'quick-reaction',
+      name: 'Quick Reaction',
+      description: 'Test your reaction speed - respond as quickly as possible',
+      icon: '⚡',
+      category: 'Reaction',
+      parameters: this.getParameterMetadata()
+    };
   }
 }

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "58QF12F1wJAcScOcrwG4N",
+    "title": "Arc jump",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [
+      {
+        "id": "SvO3DAFvcL3gEJWobdGtA",
+        "text": "New choice",
+        "targetStorylet": "qP9k4IpJdZ7dErAqD9L9f",
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "6y5aaB866tMIpcUUaaYz_",
+    "title": "Strop — Failure",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "EJvhiaJpvitKaUQkrcpQk",
+    "title": "works",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "G5RnmSNm_ZkJbeAV_CS23",
+    "title": "NNYO",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [
+      {
+        "id": "ENSAFqafFzDqXouIeoBnP",
+        "text": "Jump",
+        "targetStorylet": "58QF12F1wJAcScOcrwG4N",
+        "requirements": []
+      },
+      {
+        "id": "H3ReKJvmJSefvmCl-JoEW",
+        "text": "Investigate: Strop",
+        "targetStorylet": "YB86h2s9LQQ6_Xit9DD5X",
+        "requirements": [],
+        "effect": {
+          "stress": -5
+        }
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": [],
+    "clueIds": [
+      "gXBNs42APchKRxRyn5ODo"
+    ]
+  },
+  {
+    "id": "IjMbh7BE7-5a7MrTJj1FL",
+    "title": "Strop — Success",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [
+      {
+        "id": "nxqEh865_mrw3zx_P8axK",
+        "text": "Works",
+        "targetStorylet": "EJvhiaJpvitKaUQkrcpQk",
+        "requirements": [],
+        "effect": {
+          "energy": 10,
+          "stress": -5,
+          "knowledge": 10
+        }
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "qP9k4IpJdZ7dErAqD9L9f",
+    "title": "Start",
+    "content": "",
+    "arc": "LD7Vuokq00hhf7c3OGip1",
+    "choices": [
+      {
+        "id": "eF0Q5uKeWKvZZUNZUVSG2",
+        "text": "New choice",
+        "targetStorylet": "UWkirL1r1VeHqsD5yIXIG",
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "UWkirL1r1VeHqsD5yIXIG",
+    "title": "walking",
+    "content": "",
+    "arc": "LD7Vuokq00hhf7c3OGip1",
+    "choices": [
+      {
+        "id": "I9_8QQvf1RE0d0ToRdVk6",
+        "text": "Lose",
+        "targetStorylet": null,
+        "requirements": [],
+        "effect": {
+          "stress": 10,
+          "money": -5
+        }
+      },
+      {
+        "id": "Mg_hRkHmk51g3b6wQEFD9",
+        "text": "New choice",
+        "targetStorylet": null,
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "YB86h2s9LQQ6_Xit9DD5X",
+    "title": "Strop — Challenge",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": [],
+    "miniGameRef": "2lgsmhtQNXjG3JJzD-Jaa"
+  },
+  {
+    "id": "yI28tFJPFNO5pt35Z2Vj2",
+    "title": "start",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [
+      {
+        "id": "iHKYGy9LVjcZPbEE9Us_M",
+        "text": "New Yo",
+        "targetStorylet": "G5RnmSNm_ZkJbeAV_CS23",
+        "requirements": [],
+        "effect": {
+          "stress": 10,
+          "energy": 0,
+          "money": 0
+        }
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  }
+]

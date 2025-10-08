@@ -1,0 +1,18 @@
+{
+  "id": "C4-6",
+  "name": "Story Bundle",
+  "version": "1.0.0",
+  "engineVersion": "1.0.0",
+  "schemaVersion": 3,
+  "createdAt": "2025-09-30T19:55:14.408Z",
+  "description": "",
+  "author": "",
+  "files": [
+    "arcs.json",
+    "storylets.json",
+    "clues.json",
+    "minigames.json"
+  ],
+  "playerSchema": "v1",
+  "exportedAt": "2025-09-30T19:55:14.408Z"
+}

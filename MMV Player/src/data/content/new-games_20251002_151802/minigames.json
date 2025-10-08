@@ -1,0 +1,44 @@
+[
+  {
+    "id": "lxvy_BticBX_Lvs0XwcVD",
+    "name": "NNST Challenge",
+    "description": "",
+    "type": "puzzle",
+    "difficulty": "easy",
+    "timeLimit": 60,
+    "maxAttempts": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "config": {
+      "duration": 45,
+      "colorWords": [
+        "RED",
+        "BLUE",
+        "GREEN",
+        "YELLOW"
+      ],
+      "colors": [
+        "#ff0000",
+        "#0000ff",
+        "#00ff00",
+        "#ffff00"
+      ],
+      "delayBetweenStimuli": 800,
+      "puzzleType": "pattern-memory"
+    },
+    "rewards": {
+      "success": [
+        {
+          "type": "unlock_storylet",
+          "storylet": "QPWuYJZ_Hnl-bK0iveQkl"
+        }
+      ],
+      "failure": [
+        {
+          "type": "unlock_storylet",
+          "storylet": "15UXR4yOP-X89p59v6oiy"
+        }
+      ]
+    }
+  }
+]

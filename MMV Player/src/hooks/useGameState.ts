@@ -11,6 +11,7 @@ export const useGameState = () => {
     completedArcs: [],
     discoveredClues: [],
     flags: {},
+    variables: { stress: 0, energy: 100, money: 100, socialNet: 50, knowledge: 0 },
     completedMinigames: [],
     unlockedStorylets: [],
     history: [],
@@ -58,6 +59,7 @@ export const useGameState = () => {
         completedArcs: state.completedArcs,
         discoveredClues: state.discoveredClues,
         flags: state.flags,
+        variables: state.variables,
         completedMinigames: state.completedMinigames,
         unlockedStorylets: state.unlockedStorylets,
         history: state.history,
@@ -103,6 +105,7 @@ export const useGameState = () => {
         completedArcs: state.completedArcs,
         discoveredClues: state.discoveredClues,
         flags: state.flags,
+        variables: state.variables,
         completedMinigames: state.completedMinigames,
         unlockedStorylets: state.unlockedStorylets,
         history: state.history,
@@ -135,7 +138,6 @@ export const useGameState = () => {
 
   // Load content bundle
   const loadContent = useCallback(async (contentPath: string) => {
-    console.debug('[ContentLoader] loadContent start path=', contentPath);
     setState(prev => ({ ...prev, isLoading: true, error: null }));
 
     try {
@@ -145,7 +147,6 @@ export const useGameState = () => {
       let manifest: any, arcs: any[], storylets: any[], clues: any[], minigames: any[];
 
       const tauriMode = isTauri() && !contentPath.startsWith('/data/');
-      console.debug('[ContentLoader] tauriMode=', tauriMode);
       if (tauriMode) {
         // Read from filesystem using Tauri fs plugin
         const { readTextFile } = await import('@tauri-apps/plugin-fs');
@@ -202,6 +203,7 @@ export const useGameState = () => {
                 targetStorylet: c.targetStorylet ?? c.toId ?? null,
                 requirements: Array.isArray(c.requirements) ? c.requirements : [],
                 minigameRef: c.minigameRef,
+                ...(c.effect ? { effect: c.effect } : {}),
               }))
             : [];
 
@@ -273,27 +275,35 @@ export const useGameState = () => {
         // Determine entry arc
         let entryArcId: string | undefined = rawManifest.entryArc;
         if (!entryArcId && normalizedArcs.length > 0) {
-          // Prefer arc that contains an explicit start-flag storylet
+          // Priority 1: Arc named "Start" (case-insensitive)
+          const arcNamedStart = normalizedArcs.find(arc =>
+            arc.name?.trim().toLowerCase() === 'start'
+          );
+
+          // Priority 2: Arc that contains an explicit start-flag storylet
           const arcWithStartFlag = normalizedArcs.find(arc => {
             const sls = byArc.get(arc.id) ?? [];
             return sls.some(sl => startIds.has(sl.id));
           });
 
-          // Next prefer arc with a 'Start' titled storylet
+          // Priority 3: Arc with a 'Start' titled storylet
           const arcWithStartTitle = normalizedArcs.find(arc => {
             const sls = byArc.get(arc.id) ?? [];
             return sls.some(sl => (sl.title?.trim().toLowerCase() === 'start'));
           });
 
-          // Otherwise pick arc that contains a storylet with no incoming links, else the first
+          // Priority 4: Arc that contains a storylet with no incoming links
           const arcWithClearStart = normalizedArcs.find(arc =>
             arc.initialStorylet && (incomingByStorylet[arc.initialStorylet] ?? 0) === 0
           );
 
-          entryArcId = arcWithStartFlag?.id 
-            ?? arcWithStartTitle?.id 
-            ?? arcWithClearStart?.id 
+          entryArcId = arcNamedStart?.id
+            ?? arcWithStartFlag?.id
+            ?? arcWithStartTitle?.id
+            ?? arcWithClearStart?.id
             ?? normalizedArcs[0].id;
+
+          console.log(`🎬 Entry arc selected: "${normalizedArcs.find(a => a.id === entryArcId)?.name}" (${entryArcId})`);
         }
 
         // ——— Normalize Clues (Studio sometimes uses `title`) ———
@@ -377,10 +387,6 @@ export const useGameState = () => {
         clues: normalizedClues as any,          // <-- was `clues`
         minigames: normalizedMinigames as any,  // <-- was `minigames`
       };
-
-      console.debug('[ContentLoader] normalized manifest.entryArc=', normalizedManifest.entryArc,
-        ' arcs=', normalizedArcs.length,
-        ' storylets=', normalizedStorylets.length);
 
       setState(prev => {
         const newState = {
@@ -506,23 +512,50 @@ export const useGameState = () => {
   }, [saveGame]);
 
   // Navigate to storylet
-  const navigateToStorylet = useCallback(async (storyletId: string) => {
+  const navigateToStorylet = useCallback(async (storyletId: string, choiceEffects?: { stress?: number; energy?: number; money?: number; socialNet?: number; knowledge?: number }) => {
     if (!state.contentBundle) return;
 
     const storylet = state.contentBundle.storylets.find(s => s.id === storyletId);
     if (!storylet) return;
 
-    setState(prev => ({
-      ...prev,
-      currentStorylet: storyletId,
-      currentArc: storylet.arc,
-      history: [...prev.history, storyletId],
-    }));
+    console.log('📊 [useGameState] navigateToStorylet called:', {
+      storyletId,
+      choiceEffects,
+      currentVariables: state.variables
+    });
+
+    // Use a promise to ensure state update completes before saving
+    await new Promise<void>(resolve => {
+      setState(prev => {
+        // Apply choice variable effects in the same state update
+        const newVariables = { ...prev.variables };
+        if (choiceEffects) {
+          if (choiceEffects.stress !== undefined) newVariables.stress = (newVariables.stress || 0) + choiceEffects.stress;
+          if (choiceEffects.energy !== undefined) newVariables.energy = (newVariables.energy || 0) + choiceEffects.energy;
+          if (choiceEffects.money !== undefined) newVariables.money = (newVariables.money || 0) + choiceEffects.money;
+          if (choiceEffects.socialNet !== undefined) newVariables.socialNet = (newVariables.socialNet || 0) + choiceEffects.socialNet;
+          if (choiceEffects.knowledge !== undefined) newVariables.knowledge = (newVariables.knowledge || 0) + choiceEffects.knowledge;
+          console.log('✅ [useGameState] Variables after applying effects:', newVariables);
+        }
+
+        const newState = {
+          ...prev,
+          currentStorylet: storyletId,
+          currentArc: storylet.arc,
+          history: [...prev.history, storyletId],
+          variables: newVariables,
+        };
+
+        // Resolve after state is set, allowing React to flush the update
+        setTimeout(resolve, 0);
+        return newState;
+      });
+    });
 
     // Apply storylet effects
     applyEffects(storylet.effects);
 
-    // Autosave after navigation
+    // Autosave after navigation (now state is updated)
     try {
       await saveGame();
     } catch (error) {
@@ -546,6 +579,26 @@ export const useGameState = () => {
     return currentStorylet.choices.filter(choice => checkRequirements(choice.requirements));
   }, [getCurrentStorylet, checkRequirements]);
 
+  // Apply variable effects from a choice
+  const applyVariableEffects = useCallback((effect?: { stress?: number; energy?: number; money?: number; socialNet?: number; knowledge?: number }) => {
+    if (!effect) return;
+
+    setState(prev => {
+      const newVariables = { ...prev.variables };
+
+      if (effect.stress !== undefined) newVariables.stress = (newVariables.stress || 0) + effect.stress;
+      if (effect.energy !== undefined) newVariables.energy = (newVariables.energy || 0) + effect.energy;
+      if (effect.money !== undefined) newVariables.money = (newVariables.money || 0) + effect.money;
+      if (effect.socialNet !== undefined) newVariables.socialNet = (newVariables.socialNet || 0) + effect.socialNet;
+      if (effect.knowledge !== undefined) newVariables.knowledge = (newVariables.knowledge || 0) + effect.knowledge;
+
+      return {
+        ...prev,
+        variables: newVariables
+      };
+    });
+  }, []);
+
   // Reset game
   const resetGame = useCallback(async () => {
     setState(prev => ({
@@ -555,6 +608,7 @@ export const useGameState = () => {
       completedArcs: [],
       discoveredClues: [],
       flags: {},
+      variables: { stress: 0, energy: 100, money: 100, socialNet: 50, knowledge: 0 },
       completedMinigames: [],
       unlockedStorylets: [],
       history: [],
@@ -656,6 +710,7 @@ export const useGameState = () => {
     getAvailableChoices,
     checkRequirements,
     applyEffects,
+    applyVariableEffects,
     completeMinigame,
     resetGame,
     saveGame,

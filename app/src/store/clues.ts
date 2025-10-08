@@ -19,6 +19,9 @@ type ClueState = {
     interactionType: 'basic' | 'minigame';
     templateId?: string;
     difficulty?: DifficultyLevel;
+    customParams?: Record<string, any>;
+    existingMinigameId?: string;
+    assets?: string[];
   }) => Promise<{
     clueId: string;
     successId: string;
@@ -86,7 +89,7 @@ export const useClues = create<ClueState>((set,get)=>({
     set({ clues: (get().clues).map(c=> c.id===patch.id ? {...c, ...patch} : c) });
   },
   
-  createInteractiveFlow: async ({ title, arcId, parentX = 120, parentY = 120, interactionType, templateId, difficulty, parentStoryletId }) => {
+  createInteractiveFlow: async ({ title, arcId, parentX = 120, parentY = 120, interactionType, templateId, difficulty, customParams, parentStoryletId, existingMinigameId, assets }) => {
     const clueId = nanoid();
     const successId = nanoid();
     const failureId = nanoid();
@@ -131,20 +134,27 @@ export const useClues = create<ClueState>((set,get)=>({
       await db.storylets.add(success);
       await db.storylets.add(failure);
       
-      // Create minigame if needed
-      if (interactionType === 'minigame' && templateId && difficulty) {
-        const template = getTemplateById(templateId);
-        if (template) {
-          minigameId = nanoid();
-          const params = getParamsForDifficulty(templateId, difficulty);
-          
+      // Create or reuse minigame if needed
+      if (interactionType === 'minigame') {
+        if (existingMinigameId) {
+          // Reuse existing minigame
+          minigameId = existingMinigameId;
+
+          // Update the existing minigame's outcome targets
+          await db.minigames.update(existingMinigameId, {
+            successStoryletId: successId,
+            failureStoryletId: failureId,
+            // Add assets if provided
+            assetRefs: assets && assets.length > 0 ? assets : undefined
+          });
+
           // Create intermediate storylet that will host the minigame
           intermediateStoryletId = nanoid();
           const intermediateStorylet: Storylet = {
             id: intermediateStoryletId,
             arcId,
             title: `${title} — Challenge`,
-            text: `You must complete the ${template.name} to proceed.`,
+            text: `You must complete the challenge to proceed.`,
             x: parentX + 140,
             y: parentY,
             choices: [],
@@ -152,20 +162,64 @@ export const useClues = create<ClueState>((set,get)=>({
             miniGameRef: minigameId,
             hasMiniGame: true
           };
-          
+
           await db.storylets.add(intermediateStorylet);
-          
-          await db.minigames.add({
-            id: minigameId,
-            name: `${title} Challenge`,
-            template: template.minigameTemplate,
-            params,
-            successStoryletId: successId,
-            failureStoryletId: failureId
-          });
-          
+
           // Update clue to reference the minigame
           await db.clues.update(clueId, { miniGameRef: minigameId });
+        } else if (templateId && difficulty) {
+          // Create new minigame
+          const template = getTemplateById(templateId);
+
+          console.log('🎮 Creating minigame:', {
+            clueTemplateId: templateId,
+            clueTemplateName: template?.name,
+            minigameTemplate: template?.minigameTemplate,
+            difficulty,
+            hasTemplate: !!template
+          });
+
+          if (template) {
+            minigameId = nanoid();
+            // Use custom params if provided, otherwise use difficulty presets
+            const params = customParams || getParamsForDifficulty(templateId, difficulty);
+
+            // Create intermediate storylet that will host the minigame
+            intermediateStoryletId = nanoid();
+            const intermediateStorylet: Storylet = {
+              id: intermediateStoryletId,
+              arcId,
+              title: `${title} — Challenge`,
+              text: `You must complete the ${template.name} to proceed.`,
+              x: parentX + 140,
+              y: parentY,
+              choices: [],
+              clueIds: [],
+              miniGameRef: minigameId,
+              hasMiniGame: true
+            };
+
+            await db.storylets.add(intermediateStorylet);
+
+            await db.minigames.add({
+              id: minigameId,
+              name: `${title} Challenge`,
+              template: template.minigameTemplate,
+              params,
+              successStoryletId: successId,
+              failureStoryletId: failureId,
+              assetRefs: assets && assets.length > 0 ? assets : undefined
+            });
+
+            console.log('✅ Minigame created in DB:', {
+              id: minigameId,
+              template: template.minigameTemplate,
+              params
+            });
+
+            // Update clue to reference the minigame
+            await db.clues.update(clueId, { miniGameRef: minigameId });
+          }
         }
       }
       

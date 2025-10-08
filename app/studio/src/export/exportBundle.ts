@@ -15,7 +15,13 @@ export function exportPlayerBundle(draft: {
     exportedAt: new Date().toISOString(),
   };
 
-  const storylets = draft.storylets.map(toPlayerStorylet);
+  // Create arc lookup map for resolving arc jumps
+  const arcMap = new Map(draft.arcs.map(arc => [arc.id, arc]));
+
+  // Create storylet lookup for finding arc entry points
+  const storyletMap = new Map(draft.storylets.map(s => [s.id, s]));
+
+  const storylets = draft.storylets.map(s => toPlayerStorylet(s, arcMap, storyletMap));
   const clues     = draft.clues.map(toPlayerClue);
   const minigames = draft.minigames.map(toPlayerMinigame);
 

@@ -1,0 +1,12 @@
+[
+  {
+    "createdAt": "2025-09-25T12:31:36.266301+00:00",
+    "description": "Welcome to your interactive fiction",
+    "entryStoryletId": "welcome",
+    "exitStoryletIds": [],
+    "id": "intro-arc",
+    "name": "Introduction",
+    "updatedAt": "2025-09-25T12:31:36.266302+00:00",
+    "version": 1
+  }
+]

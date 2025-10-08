@@ -1,0 +1,77 @@
+[
+  {
+    "id": "6Qs6zi7FKFpU2t182EliT",
+    "title": "Start",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [
+      {
+        "id": "Gijx7IOf5adwks1U7plCI",
+        "text": "Jump",
+        "targetStorylet": "AwK_yvZ5ekC8r-zhG2PwX",
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "9qOYH8IXCdbAanyhYjXW6",
+    "title": "stand up — Failure",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "AwK_yvZ5ekC8r-zhG2PwX",
+    "title": "stand up",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": [],
+    "miniGameRef": "35tXFArXcvpz0ERA7yVel"
+  },
+  {
+    "id": "MC8MKRTVipGv9M3MyyDTr",
+    "title": "Look around",
+    "content": "",
+    "arc": "-jjkcC3yVdG46VVv7T-pK",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "oU_RV6qHaDeXpiXj0YIkP",
+    "title": "Yay",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "wGvESGFxjM1uO2BxHt7uo",
+    "title": "stand up — Success",
+    "content": "",
+    "arc": "Bo6RTzyKkNp2edARlJxVj",
+    "choices": [
+      {
+        "id": "S9ciGrq1yQE5aC0oexdV8",
+        "text": "Yay",
+        "targetStorylet": "oU_RV6qHaDeXpiXj0YIkP",
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  }
+]

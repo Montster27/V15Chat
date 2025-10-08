@@ -10,6 +10,11 @@ import WordPuzzleGame from './minigames/WordPuzzleGame';
 import NavigationMazeGame from './minigames/NavigationMazeGame';
 import QuickReactionGame from './minigames/QuickReactionGame';
 import LogicSequenceGame from './minigames/LogicSequenceGame';
+import StroopTestGame from './minigames/StroopTestGame';
+import TrailMakingGame from './minigames/TrailMakingGame';
+import NBackGame from './minigames/NBackGame';
+import MemoryTileFlipGame from './minigames/MemoryTileFlipGame';
+import SortingChallengeGame from './minigames/SortingChallengeGame';
 
 export interface MiniGameResult {
   success: boolean;
@@ -204,15 +209,29 @@ const MiniGameOverlay: React.FC<MiniGameOverlayProps> = ({
           return <WordPuzzleGame {...gameProps} />;
         } else if (minigame.config.puzzleType === 'logic-sequence') {
           return <LogicSequenceGame {...gameProps} />;
+        } else if (minigame.config.puzzleType === 'memory-tile-flip') {
+          return <MemoryTileFlipGame {...gameProps} />;
+        } else if (minigame.config.puzzleType === 'sorting-challenge') {
+          return <SortingChallengeGame {...gameProps} />;
         }
         break;
-      
+
       case 'navigation':
         return <NavigationMazeGame {...gameProps} />;
-      
+
       case 'action':
         return <QuickReactionGame {...gameProps} />;
-      
+
+      case 'cognitive':
+        if (minigame.config.cognitiveType === 'stroop-test') {
+          return <StroopTestGame {...gameProps} />;
+        } else if (minigame.config.cognitiveType === 'trail-making') {
+          return <TrailMakingGame {...gameProps} />;
+        } else if (minigame.config.cognitiveType === 'n-back') {
+          return <NBackGame {...gameProps} />;
+        }
+        break;
+
       default:
         return (
           <div className="minigame-error">

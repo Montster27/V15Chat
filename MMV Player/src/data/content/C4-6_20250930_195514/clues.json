@@ -1,0 +1,57 @@
+[
+  {
+    "id": "EN5TQc4T-qzr4s_g7VPtb",
+    "name": "Zoo clue",
+    "description": "",
+    "category": "General",
+    "discoveredAt": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "hints": [],
+    "miniGameRef": "LVnHoXoNQTjktJDDJ1OE7"
+  },
+  {
+    "id": "eWd2a4oj7yI9LpMBTm0y-",
+    "name": "Sleep",
+    "description": "",
+    "category": "General",
+    "discoveredAt": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "hints": [],
+    "miniGameRef": "kVlrLFrn9dJvuJF-OqGPW"
+  },
+  {
+    "id": "NaqWvivNilgbvqk74XEta",
+    "name": "Bed Clue",
+    "description": "",
+    "category": "General",
+    "discoveredAt": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "hints": [],
+    "miniGameRef": "9U6TWyUoXudvfASz3aq8S"
+  },
+  {
+    "id": "p-4UQ-bH6pPLgNITbcK4M",
+    "name": "Meme",
+    "description": "",
+    "category": "General",
+    "discoveredAt": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "hints": [],
+    "miniGameRef": "Rp8Q_Qs_3t3Q-jc5HL3pS"
+  },
+  {
+    "id": "pFp2gThCUjdN0kCY7hxA8",
+    "name": "First clue",
+    "description": "this is the first clue",
+    "category": "General",
+    "discoveredAt": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "hints": [],
+    "miniGameRef": "I-adDfMgDYQ0iIFHdM2oK"
+  }
+]

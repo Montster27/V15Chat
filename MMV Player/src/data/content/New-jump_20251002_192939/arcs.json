@@ -1,0 +1,18 @@
+[
+  {
+    "id": "LD7Vuokq00hhf7c3OGip1",
+    "name": "Jump",
+    "version": 1,
+    "createdAt": 1759432704232,
+    "updatedAt": 1759432716307,
+    "exitStoryletIds": []
+  },
+  {
+    "id": "YOiumhdiNtrdo2dGJCVgs",
+    "name": "Start",
+    "version": 1,
+    "createdAt": 1759407893431,
+    "updatedAt": 1759417650764,
+    "exitStoryletIds": []
+  }
+]

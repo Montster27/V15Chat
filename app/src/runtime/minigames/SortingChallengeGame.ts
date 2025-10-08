@@ -1,4 +1,4 @@
-import { MiniGameImplementation, type SortingChallengeConfig, type MiniGameResult } from '../MiniGameEngine';
+import { MiniGameImplementation, type SortingChallengeConfig, type MiniGameResult, type ParameterMetadata, type TemplateMetadata } from '../MiniGameEngine';
 
 interface SortingItem {
   id: string;
@@ -226,15 +226,42 @@ export class SortingChallengeGame extends MiniGameImplementation<SortingChalleng
     const timeBonus = Math.max(0, timeLimit - totalTime) / 1000;
     const errorPenalty = state.wrongPlacements * 5;
     const complexityMultiplier = this.config.categories.length / 3; // Bonus for more categories
-    
+
     let baseScore = accuracy * 100 * complexityMultiplier;
-    
+
     if (success) {
       baseScore += timeBonus * 2;
     } else {
       baseScore *= 0.5; // Partial credit for incomplete
     }
-    
+
     return Math.max(0, Math.round(baseScore - errorPenalty));
+  }
+
+  getParameterMetadata(): ParameterMetadata[] {
+    return [
+      {
+        key: 'shufflePenalty',
+        displayName: 'Wrong Placement Penalty',
+        description: 'Time penalty for incorrect sorting (ms)',
+        type: 'number',
+        min: 0,
+        max: 5000,
+        step: 100,
+        defaultValue: 1000,
+        required: true
+      }
+    ];
+  }
+
+  getTemplateMetadata(): TemplateMetadata {
+    return {
+      id: 'sorting-challenge',
+      name: 'Sorting Challenge',
+      description: 'Sort items into the correct categories',
+      icon: '📦',
+      category: 'Logic',
+      parameters: this.getParameterMetadata()
+    };
   }
 }

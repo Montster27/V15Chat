@@ -31,16 +31,22 @@ html[data-text-size="large"] {
   font-size: 20px;
 }
 
-/* Theme Variables */
+/* Theme Variables - Preppy Pastel Theme */
 :root {
-  /* Color Palette */
-  --color-primary: #667eea;
-  --color-primary-hover: #764ba2;
-  --color-secondary: #f093fb;
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-error: #ef4444;
-  
+  /* Color Palette - Preppy Pastels */
+  --color-primary: #8b7bd1;
+  --color-primary-hover: #6d5fc0;
+  --color-secondary: #c9f7e8;
+  --color-success: #b7f0c4;
+  --color-warning: #ffd9c7;
+  --color-error: #ffb0b0;
+
+  --pastel-mint: #c9f7e8;
+  --pastel-peach: #ffd9c7;
+  --pastel-lavender: #e6d9ff;
+  --pastel-rose: #ffd3e0;
+  --pastel-sea: #d9f0ff;
+
   /* Spacing */
   --spacing-xs: 0.25rem;
   --spacing-sm: 0.5rem;
@@ -48,64 +54,64 @@ html[data-text-size="large"] {
   --spacing-lg: 1.5rem;
   --spacing-xl: 2rem;
   --spacing-xxl: 3rem;
-  
-  /* Border radius */
-  --radius-sm: 4px;
-  --radius-md: 8px;
+
+  /* Border radius - Preppy rounded corners */
+  --radius-sm: 6px;
+  --radius-md: 10px;
   --radius-lg: 12px;
-  
+
   /* Transitions */
   --transition-fast: 0.15s ease-out;
   --transition-normal: 0.25s ease-out;
   --transition-slow: 0.4s ease-out;
-  
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
-  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.2);
+
+  /* Shadows - Softer for preppy look */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
-/* Light Theme */
+/* Light Theme - Preppy Pastel */
 html[data-theme="light"] {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8fafc;
-  --bg-tertiary: #e2e8f0;
-  --bg-card: #ffffff;
-  --bg-overlay: rgba(0, 0, 0, 0.5);
-  
-  --text-primary: #1a202c;
-  --text-secondary: #4a5568;
-  --text-muted: #718096;
+  --bg-primary: #f9fafb;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e8eef6;
+  --bg-card: #ffffffd9;
+  --bg-overlay: rgba(43, 43, 51, 0.5);
+
+  --text-primary: #2b2b33;
+  --text-secondary: #556677;
+  --text-muted: #7a8a9f;
   --text-inverse: #ffffff;
-  
-  --border-primary: #e2e8f0;
-  --border-secondary: #cbd5e0;
-  --border-focus: #667eea;
-  
-  --accent-bg: #f7fafc;
-  --accent-border: #e2e8f0;
+
+  --border-primary: #dcdfe6;
+  --border-secondary: #e8eef6;
+  --border-focus: #8b7bd1;
+
+  --accent-bg: #f7f9fc;
+  --accent-border: #dcdfe6;
 }
 
-/* Dark Theme */
+/* Dark Theme - Soft Purple Dark */
 html[data-theme="dark"] {
   --bg-primary: #1a1a2e;
-  --bg-secondary: #16213e;
-  --bg-tertiary: #0f172a;
-  --bg-card: #1e293b;
-  --bg-overlay: rgba(0, 0, 0, 0.7);
-  
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e0;
-  --text-muted: #94a3b8;
-  --text-inverse: #1a202c;
-  
-  --border-primary: #334155;
-  --border-secondary: #475569;
-  --border-focus: #667eea;
-  
-  --accent-bg: #0f172a;
-  --accent-border: #334155;
+  --bg-secondary: #252542;
+  --bg-tertiary: #2d2d48;
+  --bg-card: #252542dd;
+  --bg-overlay: rgba(26, 26, 46, 0.8);
+
+  --text-primary: #f1f3f9;
+  --text-secondary: #c5cdd9;
+  --text-muted: #9ca6b8;
+  --text-inverse: #2b2b33;
+
+  --border-primary: #3d3d5c;
+  --border-secondary: #4a4a68;
+  --border-focus: #8b7bd1;
+
+  --accent-bg: #1f1f38;
+  --accent-border: #3d3d5c;
 }
 
 /* Body and App Styles */
@@ -196,13 +202,14 @@ p {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
-  color: var(--text-inverse);
-  border-color: transparent;
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary-hover);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary));
+  background: var(--color-primary-hover);
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
 }
@@ -321,13 +328,13 @@ p {
   flex-wrap: wrap;
 }
 
-/* Home Screen */
+/* Home Screen - Preppy gradient background */
 .home-screen {
-  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--pastel-sea) 100%);
 }
 
 .app-title {
-  color: var(--text-primary);
+  color: var(--color-primary-hover);
   font-size: 2.5rem;
   margin-bottom: var(--spacing-sm);
   font-weight: 300;
@@ -363,6 +370,7 @@ p {
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
   background-color: var(--bg-card);
+  color: white;
   border: 1px solid var(--border-primary);
   border-radius: var(--radius-lg);
   cursor: pointer;
@@ -385,13 +393,13 @@ p {
 }
 
 .menu-item-primary {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
-  color: var(--text-inverse);
-  border-color: transparent;
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary-hover);
 }
 
 .menu-item-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary));
+  background: var(--color-primary-hover);
 }
 
 .menu-item-icon {
@@ -576,6 +584,40 @@ p {
   font-weight: 500;
 }
 
+.storylet-variables {
+  padding: var(--spacing-md) 0;
+  border-top: 1px solid var(--border-primary);
+  margin-top: var(--spacing-sm);
+}
+
+.variables-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.variable-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-primary);
+}
+
+.variable-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.variable-value {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
 .choices-container {
   background-color: var(--bg-card);
   border-radius: var(--radius-lg);
@@ -603,6 +645,7 @@ p {
   width: 100%;
   padding: var(--spacing-lg);
   background-color: var(--bg-secondary);
+  color: white;
   border: 2px solid var(--border-secondary);
   border-radius: var(--radius-md);
   cursor: pointer;
@@ -627,7 +670,7 @@ p {
 
 .choice-selected {
   background-color: var(--color-primary);
-  color: var(--text-inverse);
+  color: white;
   border-color: var(--color-primary-hover);
 }
 

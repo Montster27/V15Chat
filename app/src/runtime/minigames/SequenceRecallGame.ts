@@ -1,4 +1,4 @@
-import { MiniGameImplementation, type SequenceRecallConfig, type MiniGameResult } from '../MiniGameEngine';
+import { MiniGameImplementation, type SequenceRecallConfig, type MiniGameResult, type ParameterMetadata, type TemplateMetadata } from '../MiniGameEngine';
 
 interface SequenceRecallState {
   sequence: string[];
@@ -156,7 +156,67 @@ export class SequenceRecallGame extends MiniGameImplementation<SequenceRecallCon
     const accuracy = 1 - (state.mistakes / this.config.sequenceLength);
     const timeBonus = Math.max(0, (this.config.timeLimit || 60) * 1000 - totalTime) / 1000;
     const lengthMultiplier = this.config.sequenceLength / 4; // Bonus for longer sequences
-    
+
     return Math.round((accuracy * 100 * lengthMultiplier) + (timeBonus * 5));
+  }
+
+  getParameterMetadata(): ParameterMetadata[] {
+    return [
+      {
+        key: 'sequenceLength',
+        displayName: 'Sequence Length',
+        description: 'Number of elements in the sequence to remember',
+        type: 'number',
+        min: 1,
+        max: 20,
+        step: 1,
+        defaultValue: 4,
+        required: true
+      },
+      {
+        key: 'displaySpeed',
+        displayName: 'Display Speed',
+        description: 'Milliseconds to show each element',
+        type: 'number',
+        min: 100,
+        max: 5000,
+        step: 100,
+        defaultValue: 1000,
+        required: true
+      },
+      {
+        key: 'inputWindow',
+        displayName: 'Input Time Limit',
+        description: 'Time allowed for player input (milliseconds)',
+        type: 'number',
+        min: 1000,
+        max: 30000,
+        step: 1000,
+        defaultValue: 5000,
+        required: true
+      },
+      {
+        key: 'allowedMistakes',
+        displayName: 'Allowed Mistakes',
+        description: 'Number of mistakes before failure',
+        type: 'number',
+        min: 0,
+        max: 10,
+        step: 1,
+        defaultValue: 1,
+        required: true
+      }
+    ];
+  }
+
+  getTemplateMetadata(): TemplateMetadata {
+    return {
+      id: 'sequence-recall',
+      name: 'Sequence Recall',
+      description: 'Simon Says-style memory challenge - watch and repeat the sequence',
+      icon: '🧠',
+      category: 'Memory',
+      parameters: this.getParameterMetadata()
+    };
   }
 }

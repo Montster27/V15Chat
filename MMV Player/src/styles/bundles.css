@@ -374,14 +374,14 @@
 }
 
 .btn-danger {
-  background: var(--color-error-container);
-  color: var(--color-on-error-container);
+  background: var(--color-error);
+  color: white;
   border: 1px solid var(--color-error);
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: var(--color-error);
-  color: var(--color-on-error);
+  background: #ff8a8a;
+  color: white;
 }
 
 /* Modal Styles */

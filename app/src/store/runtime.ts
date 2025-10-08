@@ -50,7 +50,7 @@ type RuntimeState = {
 export const useRuntime = create<RuntimeState>((set, get) => ({
   currentArcId: undefined,
   currentStoryletId: undefined,
-  vars: { stress: 0, money: 100 },
+  vars: { stress: 0, energy: 100, money: 100, socialNet: 50, knowledge: 0 },
   journalClueIds: [],
   pendingMiniGameId: undefined,
   
@@ -63,17 +63,24 @@ export const useRuntime = create<RuntimeState>((set, get) => ({
     let targetArcId = arcId;
     if (!targetArcId) {
       const arcs = await db.arcs.orderBy('updatedAt').reverse().toArray();
-      targetArcId = arcs[0]?.id;
+
+      // Priority 1: Find arc named "Start" (case-insensitive)
+      const startArc = arcs.find(a => a.name?.toLowerCase() === 'start');
+      targetArcId = startArc?.id || arcs[0]?.id;
+
+      if (startArc) {
+        console.log('🎬 Starting with arc named "Start"');
+      }
     }
     if (!targetArcId) return;
 
     const storylets = await db.storylets.where('arcId').equals(targetArcId).toArray();
     const startNode = storylets.find(s => s.start) || storylets[0];
-    
-    set({ 
-      currentArcId: targetArcId, 
+
+    set({
+      currentArcId: targetArcId,
       currentStoryletId: startNode?.id,
-      vars: { stress: 0, money: 100 },
+      vars: { stress: 0, energy: 100, money: 100, socialNet: 50, knowledge: 0 },
       journalClueIds: []
     });
   },
@@ -83,8 +90,8 @@ export const useRuntime = create<RuntimeState>((set, get) => ({
     let newVars = { ...vars };
     let newJournal = [...journalClueIds];
 
-    // Handle choice effects
-    if (choice.kind === 'Effect' && choice.effect) {
+    // Apply variable effects - works on ALL choices regardless of kind
+    if (choice.effect) {
       Object.entries(choice.effect).forEach(([key, value]) => {
         if (typeof value === 'number') {
           newVars[key] = (newVars[key] || 0) + value;
@@ -130,9 +137,9 @@ export const useRuntime = create<RuntimeState>((set, get) => ({
   },
 
   resolveMiniGame: async (success) => {
-    const { pendingMiniGameId, gameEngine, useGameEngine } = get(); 
+    const { pendingMiniGameId, gameEngine, useGameEngine } = get();
     if (!pendingMiniGameId) return;
-    
+
     if (useGameEngine && gameEngine) {
       // Use GameEngine for mini-game resolution
       const result = await gameEngine.completeMiniGame(pendingMiniGameId, success);
@@ -142,11 +149,19 @@ export const useRuntime = create<RuntimeState>((set, get) => ({
       set({ pendingMiniGameId: undefined });
       return;
     }
-    
+
     // Legacy implementation
     const mg = await db.minigames.get(pendingMiniGameId);
+
+    console.log('🎮 [PLAYER] Loaded minigame from DB:', {
+      id: pendingMiniGameId,
+      name: mg?.name,
+      template: mg?.template,
+      params: mg?.params
+    });
+
     set({ pendingMiniGameId: undefined });
-    
+
     const target = success ? mg?.successStoryletId : mg?.failureStoryletId;
     if (target) {
       set({ currentStoryletId: target });
@@ -312,8 +327,8 @@ export const useRuntime = create<RuntimeState>((set, get) => ({
   },
 
   resetToDefaults: () => {
-    set({ 
-      vars: { stress: 0, money: 100 },
+    set({
+      vars: { stress: 0, energy: 100, money: 100, socialNet: 50, knowledge: 0 },
       journalClueIds: [],
       currentStoryletId: undefined,
       pendingMiniGameId: undefined

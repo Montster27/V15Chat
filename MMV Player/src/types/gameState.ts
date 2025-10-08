@@ -2,12 +2,21 @@ export interface GameFlags {
   [key: string]: boolean | string | number;
 }
 
+export interface GameVariables {
+  stress: number;
+  energy: number;
+  money: number;
+  socialNet: number;
+  knowledge: number;
+}
+
 export interface GameState {
   currentStorylet: string | null;
   currentArc: string | null;
   completedArcs: string[];
   discoveredClues: string[];
   flags: GameFlags;
+  variables: GameVariables;
   completedMinigames: string[];
   unlockedStorylets: string[];
   history: string[];

@@ -17,28 +17,38 @@ export default function App() {
 
         // Check if we have an active bundle
         const activeBundle = await contentLoader.getActiveBundle();
-        
+
         if (!activeBundle && isTauri()) {
           console.log('No active bundle found, installing default...');
-          // Install default bundle if none exists
-          await safeInvoke('install_default_bundle');
-          console.log('✅ Default bundle installed');
+          try {
+            // Install default bundle if none exists
+            await safeInvoke('install_default_bundle');
+            console.log('✅ Default bundle installed');
+
+            // Try to load the newly installed bundle
+            await contentLoader.loadActive();
+          } catch (installError) {
+            console.warn('⚠️ Could not install default bundle:', installError);
+            console.log('📝 Running in authoring mode (IndexedDB only)');
+            useBundle.getState().setStatus('idle');
+          }
         } else if (!activeBundle && !isTauri()) {
-          console.log('⚠️ Running in web mode - no bundle management available');
+          console.log('📝 No bundle found - running in authoring mode (IndexedDB)');
+          useBundle.getState().setStatus('idle');
+        } else if (activeBundle) {
+          // Load active bundle content and hydrate stores
+          await contentLoader.loadActive();
         }
 
-        // Load active bundle content and hydrate stores
-        await contentLoader.loadActive();
-        
         setIsInitialized(true);
         console.log('✅ App initialization complete');
 
       } catch (error) {
-        console.error('❌ App initialization failed:', error);
-        useBundle.getState().setErrorWithMessage(
-          error instanceof Error ? error.message : 'App initialization failed'
-        );
-        setIsInitialized(true); // Still show UI even if loading failed
+        console.error('⚠️ App initialization issue:', error);
+        // Don't treat as fatal - allow authoring mode
+        console.log('📝 Falling back to authoring mode (IndexedDB)');
+        useBundle.getState().setStatus('idle');
+        setIsInitialized(true);
       }
     }
 

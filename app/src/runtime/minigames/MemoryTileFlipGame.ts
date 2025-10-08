@@ -1,4 +1,4 @@
-import { MiniGameImplementation, type MemoryTileFlipConfig, type MiniGameResult } from '../MiniGameEngine';
+import { MiniGameImplementation, type MemoryTileFlipConfig, type MiniGameResult, type ParameterMetadata, type TemplateMetadata } from '../MiniGameEngine';
 
 interface Card {
   id: number;
@@ -214,7 +214,44 @@ export class MemoryTileFlipGame extends MiniGameImplementation<MemoryTileFlipCon
     const efficiency = state.matches > 0 ? (state.matches / (state.matches + state.mistakes)) : 0;
     const timeBonus = Math.max(0, (this.config.timeLimit || 120) * 1000 - totalTime) / 1000;
     const complexityMultiplier = state.cards.length / 16; // Bonus for larger grids
-    
+
     return Math.round((efficiency * 100 * complexityMultiplier) + (timeBonus * 2));
+  }
+
+  getParameterMetadata(): ParameterMetadata[] {
+    return [
+      {
+        key: 'gridSize',
+        displayName: 'Grid Size',
+        description: 'Width and height of the card grid',
+        type: 'number',
+        min: 2,
+        max: 8,
+        defaultValue: { width: 4, height: 4 },
+        required: true
+      },
+      {
+        key: 'mismatchPenalty',
+        displayName: 'Mismatch Penalty',
+        description: 'Time penalty in milliseconds for incorrect matches',
+        type: 'number',
+        min: 0,
+        max: 10000,
+        step: 100,
+        defaultValue: 1000,
+        required: true
+      }
+    ];
+  }
+
+  getTemplateMetadata(): TemplateMetadata {
+    return {
+      id: 'memory-tile-flip',
+      name: 'Memory Tile Flip',
+      description: 'Classic memory matching game - flip cards to find pairs',
+      icon: '🃏',
+      category: 'Memory',
+      parameters: this.getParameterMetadata()
+    };
   }
 }

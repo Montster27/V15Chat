@@ -1,4 +1,4 @@
-import { MiniGameImplementation, type PatternMatchConfig, type MiniGameResult } from '../MiniGameEngine';
+import { MiniGameImplementation, type PatternMatchConfig, type MiniGameResult, type ParameterMetadata, type TemplateMetadata } from '../MiniGameEngine';
 
 interface PatternMatchState {
   grid: string[];
@@ -170,7 +170,55 @@ export class PatternMatchGame extends MiniGameImplementation<PatternMatchConfig>
 
     const timeBonus = Math.max(0, (this.config.timeLimit || 60) * 1000 - totalTime) / 1000;
     const complexityMultiplier = this.config.patternSize / 4; // Bonus for larger patterns
-    
+
     return Math.round((accuracy * 100 * complexityMultiplier) + (timeBonus * 3));
+  }
+
+  getParameterMetadata(): ParameterMetadata[] {
+    return [
+      {
+        key: 'gridSize',
+        displayName: 'Grid Size',
+        description: 'Width and height of the pattern grid',
+        type: 'number',
+        min: 3,
+        max: 10,
+        defaultValue: { width: 4, height: 4 },
+        required: true
+      },
+      {
+        key: 'patternSize',
+        displayName: 'Pattern Size',
+        description: 'Number of cells to highlight and match',
+        type: 'number',
+        min: 2,
+        max: 20,
+        step: 1,
+        defaultValue: 4,
+        required: true
+      },
+      {
+        key: 'highlightDuration',
+        displayName: 'Highlight Duration',
+        description: 'How long the pattern is shown (ms)',
+        type: 'number',
+        min: 500,
+        max: 10000,
+        step: 100,
+        defaultValue: 2000,
+        required: true
+      }
+    ];
+  }
+
+  getTemplateMetadata(): TemplateMetadata {
+    return {
+      id: 'pattern-match',
+      name: 'Pattern Match',
+      description: 'Remember and recreate the highlighted pattern',
+      icon: '🎯',
+      category: 'Memory',
+      parameters: this.getParameterMetadata()
+    };
   }
 }

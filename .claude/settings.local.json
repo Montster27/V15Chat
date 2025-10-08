@@ -16,7 +16,11 @@
       "Bash(git config:*)",
       "Bash(pnpm add:*)",
       "Bash(cargo check:*)",
-      "mcp__zen__planner"
+      "mcp__zen__planner",
+      "Bash(lsof:*)",
+      "Bash(xargs kill:*)",
+      "mcp__zen__codereview",
+      "Bash(cloc:*)"
     ],
     "deny": [],
     "additionalDirectories": [

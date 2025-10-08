@@ -18,16 +18,23 @@ export interface BaseMiniGameConfig {
 /**
  * All available mini-game templates
  */
-export type MiniGameTemplate = 
+export type MiniGameTemplate =
   | 'sequence-recall'
-  | 'pattern-match' 
+  | 'pattern-match'
   | 'sorting-challenge'
   | 'spot-difference'
   | 'quick-reaction'
   | 'logic-puzzle'
+  | 'logic-cracker'
   | 'memory-tile-flip'
+  | 'memory-tiles'
   | 'trivia-quiz'
-  | 'spatial-cubed';
+  | 'trivia'
+  | 'spatial-cubed'
+  | 'pattern-memory'
+  | 'stroop-test'
+  | 'trail-making'
+  | 'n-back';
 
 /**
  * Result of a mini-game session
@@ -140,10 +147,47 @@ export interface SpatialCubedConfig extends BaseMiniGameConfig {
   }>;
 }
 
+export interface PatternMemoryConfig extends BaseMiniGameConfig {
+  template: 'pattern-memory';
+  gridSize: { width: number; height: number };
+  startingSequenceLength: number;
+  maxSequenceLength: number;
+  flashDuration: number; // ms per cell flash
+  flashDelay: number; // ms between flashes
+}
+
+export interface StroopTestConfig extends BaseMiniGameConfig {
+  template: 'stroop-test';
+  duration: number; // seconds
+  colorWords: string[]; // ['RED', 'BLUE', 'GREEN', 'YELLOW']
+  colors: string[]; // ['#ff0000', '#0000ff', '#00ff00', '#ffff00']
+  delayBetweenStimuli: number; // ms
+}
+
+export interface TrailMakingConfig extends BaseMiniGameConfig {
+  template: 'trail-making';
+  mode: 'A' | 'B'; // A = numbers only, B = alternating numbers/letters
+  targetCount: number; // How many targets to connect
+  gridSize: { width: number; height: number }; // Canvas size
+  targetSize: number; // Size of each target circle
+  penaltyPerError: number; // Time penalty in ms for each error
+}
+
+export interface NBackConfig extends BaseMiniGameConfig {
+  template: 'n-back';
+  nValue: number; // 1-back, 2-back, 3-back, etc.
+  totalTrials: number; // Number of stimuli to show
+  stimulusDuration: number; // ms each stimulus is shown
+  interStimulusInterval: number; // ms between stimuli
+  symbols: string[]; // Pool of symbols to use
+  targetPercentage: number; // Percentage of trials that should be matches (0-100)
+  adaptiveDifficulty: boolean; // Adjust N based on performance
+}
+
 /**
  * Union type of all possible mini-game configurations
  */
-export type MiniGameConfig = 
+export type MiniGameConfig =
   | SequenceRecallConfig
   | PatternMatchConfig
   | SortingChallengeConfig
@@ -152,14 +196,46 @@ export type MiniGameConfig =
   | LogicPuzzleConfig
   | MemoryTileFlipConfig
   | TriviaQuizConfig
-  | SpatialCubedConfig;
+  | SpatialCubedConfig
+  | PatternMemoryConfig
+  | StroopTestConfig
+  | TrailMakingConfig
+  | NBackConfig;
+
+/**
+ * Parameter metadata for better UI generation and validation
+ */
+export interface ParameterMetadata {
+  key: string;
+  displayName: string;
+  description: string;
+  type: 'number' | 'string' | 'boolean' | 'select';
+  min?: number;
+  max?: number;
+  step?: number;
+  options?: Array<{ value: any; label: string }>;
+  defaultValue: any;
+  required?: boolean;
+}
+
+/**
+ * Template metadata for registration
+ */
+export interface TemplateMetadata {
+  id: MiniGameTemplate;
+  name: string;
+  description: string;
+  icon?: string;
+  category?: string;
+  parameters: ParameterMetadata[];
+}
 
 /**
  * Abstract base class for mini-game implementations
  */
 export abstract class MiniGameImplementation<T extends BaseMiniGameConfig = BaseMiniGameConfig> {
   protected config: T;
-  
+
   constructor(config: T) {
     this.config = config;
   }
@@ -188,6 +264,16 @@ export abstract class MiniGameImplementation<T extends BaseMiniGameConfig = Base
    * Get default scoring for this mini-game type
    */
   abstract getDefaultScore(result: MiniGameResult): number;
+
+  /**
+   * Get parameter metadata for this game type
+   */
+  abstract getParameterMetadata(): ParameterMetadata[];
+
+  /**
+   * Get template metadata for this game type
+   */
+  abstract getTemplateMetadata(): TemplateMetadata;
 }
 
 /**
@@ -195,6 +281,7 @@ export abstract class MiniGameImplementation<T extends BaseMiniGameConfig = Base
  */
 export class MiniGameEngine {
   private implementations = new Map<MiniGameTemplate, typeof MiniGameImplementation>();
+  private metadata = new Map<MiniGameTemplate, TemplateMetadata>();
   private activeSession: MiniGameSession | null = null;
   private currentImplementation: MiniGameImplementation | null = null;
 
@@ -203,10 +290,42 @@ export class MiniGameEngine {
   }
 
   /**
-   * Register a mini-game implementation
+   * Register a mini-game implementation with metadata
    */
   registerImplementation(template: MiniGameTemplate, implementation: typeof MiniGameImplementation): void {
     this.implementations.set(template, implementation);
+
+    // Extract metadata from a dummy instance
+    try {
+      const dummyConfig = this.createDefaultConfig(template, 'dummy', 'dummy');
+      const instance = new (implementation as any)(dummyConfig);
+      const metadata = instance.getTemplateMetadata();
+      this.metadata.set(template, metadata);
+    } catch (error) {
+      console.warn(`Could not extract metadata for template: ${template}`, error);
+    }
+  }
+
+  /**
+   * Get all registered template metadata
+   */
+  getTemplateMetadata(template?: MiniGameTemplate): TemplateMetadata | TemplateMetadata[] {
+    if (template) {
+      const meta = this.metadata.get(template);
+      if (!meta) throw new Error(`No metadata found for template: ${template}`);
+      return meta;
+    }
+    return Array.from(this.metadata.values());
+  }
+
+  /**
+   * Get all registered templates with their metadata
+   */
+  getAvailableTemplatesWithMetadata(): Array<{ id: MiniGameTemplate; metadata: TemplateMetadata }> {
+    return Array.from(this.implementations.keys()).map(id => ({
+      id,
+      metadata: this.metadata.get(id)!
+    })).filter(item => item.metadata);
   }
 
   /**
@@ -373,8 +492,65 @@ export class MiniGameEngine {
           shufflePenalty: 2000
         } as SortingChallengeConfig;
 
+      case 'pattern-memory':
+        return {
+          ...baseConfig,
+          template: 'pattern-memory',
+          gridSize: { width: 3, height: 3 },
+          startingSequenceLength: 2,
+          maxSequenceLength: 10,
+          flashDuration: 500,
+          flashDelay: 200
+        } as PatternMemoryConfig;
+
+      case 'stroop-test':
+        return {
+          ...baseConfig,
+          template: 'stroop-test',
+          duration: 30,
+          colorWords: ['RED', 'BLUE', 'GREEN', 'YELLOW'],
+          colors: ['#ff0000', '#0000ff', '#00ff00', '#ffff00'],
+          delayBetweenStimuli: 500
+        } as StroopTestConfig;
+
+      case 'trail-making':
+        return {
+          ...baseConfig,
+          template: 'trail-making',
+          mode: 'A',
+          targetCount: 10,
+          gridSize: { width: 600, height: 400 },
+          targetSize: 40,
+          penaltyPerError: 2000
+        } as TrailMakingConfig;
+
+      case 'logic-puzzle':
+      case 'logic-cracker':
+        return {
+          ...baseConfig,
+          template: 'logic-puzzle',
+          solutionLength: 4,
+          symbolSet: ['🔴', '🔵', '🟢', '🟡', '🟣', '🟠'],
+          maxAttempts: 10,
+          feedbackStyle: 'classic',
+          solution: ['🔴', '🔵', '🟢', '🟡'] // Will be regenerated
+        } as LogicPuzzleConfig;
+
+      case 'n-back':
+        return {
+          ...baseConfig,
+          template: 'n-back',
+          nValue: 2,
+          totalTrials: 30,
+          stimulusDuration: 500,
+          interStimulusInterval: 1500,
+          symbols: ['A', 'B', 'C', 'D', 'E'],
+          targetPercentage: 30,
+          adaptiveDifficulty: false
+        } as NBackConfig;
+
       // Add other default configurations as needed...
-      
+
       default:
         throw new Error(`No default configuration available for template: ${template}`);
     }
@@ -402,14 +578,27 @@ export class MiniGameEngine {
       const { MemoryTileFlipGame } = await import('./minigames/MemoryTileFlipGame');
       const { QuickReactionGame } = await import('./minigames/QuickReactionGame');
       const { SortingChallengeGame } = await import('./minigames/SortingChallengeGame');
+      const { PatternMemoryGame } = await import('./minigames/PatternMemoryGame');
+      const { StroopTestGame } = await import('./minigames/StroopTestGame');
+      const { TrailMakingGame } = await import('./minigames/TrailMakingGame');
+      const { LogicPuzzleGame } = await import('./minigames/LogicPuzzleGame');
+      const { NBackGame } = await import('./minigames/NBackGame');
 
       this.registerImplementation('sequence-recall', SequenceRecallGame as any);
       this.registerImplementation('pattern-match', PatternMatchGame as any);
       this.registerImplementation('memory-tile-flip', MemoryTileFlipGame as any);
+      this.registerImplementation('memory-tiles', MemoryTileFlipGame as any); // Alias
       this.registerImplementation('quick-reaction', QuickReactionGame as any);
       this.registerImplementation('sorting-challenge', SortingChallengeGame as any);
+      this.registerImplementation('pattern-memory', PatternMemoryGame as any);
+      this.registerImplementation('stroop-test', StroopTestGame as any);
+      this.registerImplementation('trail-making', TrailMakingGame as any);
+      this.registerImplementation('logic-puzzle', LogicPuzzleGame as any);
+      this.registerImplementation('logic-cracker', LogicPuzzleGame as any); // Alias
+      this.registerImplementation('n-back', NBackGame as any);
 
       console.log('🎮 All mini-game implementations registered successfully');
+      console.log('📋 Registered templates:', Array.from(this.implementations.keys()));
     } catch (error) {
       console.error('Failed to register mini-game implementations:', error);
       throw error;

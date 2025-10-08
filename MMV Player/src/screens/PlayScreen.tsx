@@ -33,10 +33,10 @@ const ManualSaveButton: React.FC<{ disabled?: boolean }> = ({ disabled }) => {
 
 const PlayScreen: React.FC = () => {
   const [, setLocation] = useLocation();
-  const { 
-    state, 
-    getCurrentStorylet, 
-    getAvailableChoices, 
+  const {
+    state,
+    getCurrentStorylet,
+    getAvailableChoices,
     navigateToStorylet,
     applyEffects,
     completeMinigame,
@@ -50,6 +50,17 @@ const PlayScreen: React.FC = () => {
   const currentStorylet = getCurrentStorylet();
   const availableChoices = getAvailableChoices();
 
+  // Debug: Log choices to see if effects are present
+  useEffect(() => {
+    if (availableChoices.length > 0) {
+      console.log('🔍 [PlayScreen] Available choices:', availableChoices.map(c => ({
+        id: c.id,
+        text: c.text,
+        effect: c.effect
+      })));
+    }
+  }, [availableChoices]);
+
   useEffect(() => {
     // Redirect to home if no content loaded
     if (!state.contentBundle && !state.isLoading) {
@@ -60,36 +71,21 @@ const PlayScreen: React.FC = () => {
   // If a minigame was requested via session (e.g., from a clue), open it when content is ready
   useEffect(() => {
     (async () => {
-      console.log('[PlayScreen] Minigame detection effect:', {
-        hasBundle: !!state.contentBundle,
-        isMiniGameOpen,
-        hasActiveMinigame: !!activeMiniGame,
-        minigamesCount: state.contentBundle?.minigames?.length || 0,
-        minigameIds: state.contentBundle?.minigames?.map(m => m.id) || [],
-      });
-      
       if (!state.contentBundle || isMiniGameOpen || activeMiniGame) {
-        console.log('[PlayScreen] Skipping minigame check - conditions not met');
         return;
       }
-      
+
       const mgId = sessionStorage.getItem('mmv:startMinigameId');
-      console.log('[PlayScreen] Session minigame ID:', mgId);
-      
+
       if (!mgId) return;
-      
+
       const mg = state.contentBundle.minigames.find(m => m.id === mgId);
-      console.log('[PlayScreen] Found minigame:', mg);
-      
+
       if (mg) {
-        console.log('[PlayScreen] Opening minigame:', mg.id);
         setActiveMiniGame(mg);
         setIsMiniGameOpen(true);
         // Clear only after we actually opened it
         sessionStorage.removeItem('mmv:startMinigameId');
-      } else {
-        console.warn('[PlayScreen] Minigame not found with ID:', mgId);
-        console.log('[PlayScreen] Available minigame IDs:', state.contentBundle.minigames.map(m => m.id));
       }
       // If not found yet, keep the session key for a later render when content is ready
     })();
@@ -130,10 +126,16 @@ const PlayScreen: React.FC = () => {
     try {
       // Use a small delay for better UX feedback
       await new Promise(resolve => setTimeout(resolve, 300));
-      
-      // Navigate to the target storylet (autosave is handled automatically)
-      await navigateToStorylet(choice.targetStorylet);
-      
+
+      console.log('🎯 [PlayScreen] Choice selected:', {
+        choiceText: choice.text,
+        targetStorylet: choice.targetStorylet,
+        effect: choice.effect
+      });
+
+      // Navigate to the target storylet with variable effects (autosave is handled automatically)
+      await navigateToStorylet(choice.targetStorylet, choice.effect);
+
     } catch (error) {
       console.error('Failed to navigate:', error);
     } finally {
@@ -159,12 +161,13 @@ const PlayScreen: React.FC = () => {
         if (rewards.length) applyEffects(rewards as any);
         await completeMinigame(activeMiniGame.id);
         nextTarget = nextFromRewards(rewards) || (activeMiniGame as any).successStoryletId || null;
-      } else if (result && !result.success) {
+      } else if (result && !result.success && !result.data?.cancelled) {
         const rewards = activeMiniGame.rewards?.failure ?? [];
         if (rewards.length) applyEffects(rewards as any);
         await completeMinigame(activeMiniGame.id);
         nextTarget = nextFromRewards(rewards) || (activeMiniGame as any).failureStoryletId || null;
       }
+      // If cancelled (result.data.cancelled === true), skip rewards and just close
 
       // Fallback: continue along the originating choice if present
       if (!nextTarget) {
@@ -306,6 +309,32 @@ const PlayScreen: React.FC = () => {
             <div className="stat-item">
               <span className="stat-label">Choices made:</span>
               <span className="stat-value">{state.history.length}</span>
+            </div>
+          </div>
+
+          {/* Character Variables */}
+          <div className="storylet-variables" aria-label="Character status">
+            <div className="variables-grid">
+              <div className="variable-item">
+                <span className="variable-label">😰 Stress:</span>
+                <span className="variable-value">{state.variables.stress}</span>
+              </div>
+              <div className="variable-item">
+                <span className="variable-label">⚡ Energy:</span>
+                <span className="variable-value">{state.variables.energy}</span>
+              </div>
+              <div className="variable-item">
+                <span className="variable-label">💰 Money:</span>
+                <span className="variable-value">{state.variables.money}</span>
+              </div>
+              <div className="variable-item">
+                <span className="variable-label">👥 Social Net:</span>
+                <span className="variable-value">{state.variables.socialNet}</span>
+              </div>
+              <div className="variable-item">
+                <span className="variable-label">🧠 Knowledge:</span>
+                <span className="variable-value">{state.variables.knowledge}</span>
+              </div>
             </div>
           </div>
         </article>

@@ -85,73 +85,90 @@ const PatternMemoryGame: React.FC<MiniGameComponentProps> = ({
     };
   }, [timeLeft, isGamePaused, state.gamePhase, handleGameEnd]);
 
-  // Handle cell click
-  const handleCellClick = useCallback((cellIndex: number) => {
-    if (isGamePaused || state.gamePhase !== 'input') return;
+  // Handle wrong input
+  const handleWrongInput = useCallback(() => {
+    setState(prev => {
+      const newAttempts = prev.attempts + 1;
 
-    const newPlayerSequence = [...state.playerSequence, cellIndex];
-    const isCorrect = newPlayerSequence[newPlayerSequence.length - 1] === state.sequence[newPlayerSequence.length - 1];
-
-    setState(prev => ({
-      ...prev,
-      playerSequence: newPlayerSequence
-    }));
-
-    if (!isCorrect) {
-      // Wrong cell clicked
-      handleWrongInput();
-      return;
-    }
-
-    // Check if sequence is complete
-    if (newPlayerSequence.length === state.sequence.length) {
-      // Level complete!
-      const newScore = state.score + (state.level * 100) + (timeLeft * 10);
-      const newLevel = state.level + 1;
-
-      if (newLevel > maxLevel) {
-        // Game won!
-        handleGameEnd(true, newScore);
-      } else {
-        // Next level
-        setState(prev => ({
+      if (newAttempts >= (minigame.maxAttempts || 3)) {
+        handleGameEnd(false);
+        return {
           ...prev,
-          score: newScore,
-          level: newLevel,
-          sequence: generateSequence(sequenceLength + Math.floor((newLevel - 1) / 2), gridSize),
+          attempts: newAttempts,
           playerSequence: [],
           gamePhase: 'feedback'
-        }));
-        
-        setFeedback(`Level ${state.level} complete! Get ready for level ${newLevel}...`);
-        
+        };
+      } else {
+        setFeedback(`Wrong! Try again. ${(minigame.maxAttempts || 3) - newAttempts} attempts left.`);
         const id = window.setTimeout(() => {
           setState(prev => ({ ...prev, gamePhase: 'showing' }));
         }, 2000);
         timersRef.current.push(id);
+
+        return {
+          ...prev,
+          attempts: newAttempts,
+          playerSequence: [],
+          gamePhase: 'feedback'
+        };
       }
-    }
-  }, [isGamePaused, state, timeLeft, maxLevel, handleGameEnd, sequenceLength, gridSize]);
+    });
+  }, [minigame.maxAttempts, handleGameEnd]);
 
-  const handleWrongInput = useCallback(() => {
-    const newAttempts = state.attempts + 1;
-    setState(prev => ({
-      ...prev,
-      attempts: newAttempts,
-      playerSequence: [],
-      gamePhase: 'feedback'
-    }));
+  // Handle cell click
+  const handleCellClick = useCallback((cellIndex: number) => {
+    console.log('[PatternMemory] Cell clicked:', cellIndex, 'paused:', isGamePaused);
+    if (isGamePaused) return;
 
-    if (newAttempts >= (minigame.maxAttempts || 3)) {
-      handleGameEnd(false);
-    } else {
-      setFeedback(`Wrong! Try again. ${(minigame.maxAttempts || 3) - newAttempts} attempts left.`);
-      const id = window.setTimeout(() => {
-        setState(prev => ({ ...prev, gamePhase: 'showing' }));
-      }, 2000);
-      timersRef.current.push(id);
-    }
-  }, [state.attempts, minigame.maxAttempts]);
+    setState(prev => {
+      console.log('[PatternMemory] Current phase:', prev.gamePhase);
+      if (prev.gamePhase !== 'input') {
+        console.log('[PatternMemory] Not in input phase, ignoring click');
+        return prev;
+      }
+
+      const newPlayerSequence = [...prev.playerSequence, cellIndex];
+      const isCorrect = newPlayerSequence[newPlayerSequence.length - 1] === prev.sequence[newPlayerSequence.length - 1];
+
+      if (!isCorrect) {
+        // Wrong cell clicked - trigger wrong input handling
+        setTimeout(() => handleWrongInput(), 0);
+        return { ...prev, playerSequence: newPlayerSequence };
+      }
+
+      // Check if sequence is complete
+      if (newPlayerSequence.length === prev.sequence.length) {
+        // Level complete!
+        const newScore = prev.score + (prev.level * 100) + (timeLeft * 10);
+        const newLevel = prev.level + 1;
+
+        if (newLevel > maxLevel) {
+          // Game won!
+          handleGameEnd(true, newScore);
+          return { ...prev, playerSequence: newPlayerSequence };
+        } else {
+          // Next level
+          setFeedback(`Level ${prev.level} complete! Get ready for level ${newLevel}...`);
+
+          const id = window.setTimeout(() => {
+            setState(prev => ({ ...prev, gamePhase: 'showing' }));
+          }, 2000);
+          timersRef.current.push(id);
+
+          return {
+            ...prev,
+            score: newScore,
+            level: newLevel,
+            sequence: generateSequence(sequenceLength + Math.floor((newLevel - 1) / 2), gridSize),
+            playerSequence: [],
+            gamePhase: 'feedback'
+          };
+        }
+      }
+
+      return { ...prev, playerSequence: newPlayerSequence };
+    });
+  }, [isGamePaused, timeLeft, maxLevel, handleGameEnd, sequenceLength, gridSize, handleWrongInput, generateSequence]);
 
   const startGame = useCallback(() => {
     // 1) hard reset timers and pause
@@ -176,6 +193,18 @@ const PatternMemoryGame: React.FC<MiniGameComponentProps> = ({
     }));
   }, [clearTimers, timeLimit, sequenceLength, gridSize]);
 
+  const handleBackToStory = useCallback(() => {
+    // Create a cancelled result
+    const cancelledResult: MiniGameResult = {
+      success: false,
+      score: 0,
+      timeElapsed: 0,
+      attempts: 0,
+      data: { cancelled: true }
+    };
+    onComplete(cancelledResult);
+  }, [onComplete]);
+
   // Playback effect: when phase becomes "showing", animate the sequence then switch to "input"
   useEffect(() => {
     if (state.gamePhase !== 'showing') return;
@@ -190,13 +219,18 @@ const PatternMemoryGame: React.FC<MiniGameComponentProps> = ({
     setFeedback('Watch the pattern...');
     setState(prev => ({ ...prev, showingPattern: true, currentStep: -1 }));
 
+    // Capture sequence length for closure
+    const sequenceToShow = [...state.sequence];
+    const seqLength = sequenceToShow.length;
+
     // Animate cells in order; record timers so we can clear on unmount/phase change
     const timers: number[] = [];
     let i = 0;
 
     const playNext = () => {
-      if (i >= state.sequence.length) {
+      if (i >= seqLength) {
         // Done showing → go to input
+        console.log('[PatternMemory] Animation complete, switching to input phase');
         setState(prev => ({
           ...prev,
           gamePhase: 'input',
@@ -227,7 +261,7 @@ const PatternMemoryGame: React.FC<MiniGameComponentProps> = ({
     return () => {
       timers.forEach(t => clearTimeout(t));
     };
-  }, [state.gamePhase, state.sequence, gridSize, sequenceLength]);
+  }, [state.gamePhase, state.sequence, gridSize, sequenceLength, generateSequence]);
 
   const renderGrid = () => {
     const cells = [];
@@ -240,10 +274,14 @@ const PatternMemoryGame: React.FC<MiniGameComponentProps> = ({
         <button
           key={i}
           className={`pattern-cell ${isActive ? 'active' : ''} ${wasClicked ? 'clicked' : ''}`}
-          onClick={() => handleCellClick(i)}
-          disabled={state.gamePhase !== 'input'}
+          onClick={() => {
+            console.log('[PatternMemory] Button onClick fired for cell', i);
+            handleCellClick(i);
+          }}
+          tabIndex={state.gamePhase === 'input' ? 0 : -1}
           aria-label={`Cell ${i + 1}`}
           aria-pressed={wasClicked}
+          aria-disabled={state.gamePhase !== 'input'}
         >
           <span className="cell-number">{i + 1}</span>
         </button>
@@ -305,18 +343,34 @@ const PatternMemoryGame: React.FC<MiniGameComponentProps> = ({
             <p><strong>Grid Size:</strong> {gridSize}×{gridSize}</p>
           </div>
         </div>
-        
-        <button
-          type="button"
-          className="btn btn-primary start-game"
-          onClick={startGame}
-          autoFocus
-          aria-describedby="start-desc"
-        >
-          Start Game
-        </button>
-        <div id="start-desc" className="sr-only">
-          Begin the pattern memory challenge
+
+        <div className="instructions-buttons" style={{position: 'relative', zIndex: 1000}}>
+          <button
+            type="button"
+            className="btn btn-secondary back-button"
+            style={{pointerEvents: 'auto', position: 'relative', zIndex: 1001}}
+            onClick={handleBackToStory}
+            aria-describedby="back-desc"
+          >
+            ← Back to Story
+          </button>
+          <div id="back-desc" className="sr-only">
+            Return to the story without playing the mini-game
+          </div>
+
+          <button
+            type="button"
+            className="btn btn-primary start-game"
+            style={{pointerEvents: 'auto', position: 'relative', zIndex: 1001}}
+            onClick={startGame}
+            autoFocus
+            aria-describedby="start-desc"
+          >
+            Start Game
+          </button>
+          <div id="start-desc" className="sr-only">
+            Begin the pattern memory challenge
+          </div>
         </div>
       </div>
     );

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "2lgsmhtQNXjG3JJzD-Jaa",
+    "name": "Strop Challenge",
+    "description": "",
+    "type": "puzzle",
+    "difficulty": "easy",
+    "timeLimit": 60,
+    "maxAttempts": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "config": {
+      "duration": 45,
+      "colorWords": [
+        "RED",
+        "BLUE",
+        "GREEN",
+        "YELLOW"
+      ],
+      "colors": [
+        "#ff0000",
+        "#0000ff",
+        "#00ff00",
+        "#ffff00"
+      ],
+      "delayBetweenStimuli": 800,
+      "puzzleType": "pattern-memory"
+    },
+    "rewards": {
+      "success": [
+        {
+          "type": "unlock_storylet",
+          "storylet": "IjMbh7BE7-5a7MrTJj1FL"
+        }
+      ],
+      "failure": [
+        {
+          "type": "unlock_storylet",
+          "storylet": "6y5aaB866tMIpcUUaaYz_"
+        }
+      ]
+    }
+  }
+]

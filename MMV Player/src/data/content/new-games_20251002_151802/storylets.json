@@ -1,0 +1,93 @@
+[
+  {
+    "id": "15UXR4yOP-X89p59v6oiy",
+    "title": "NNST — Failure",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "eSwCQ6539yMWlc98QdAM_",
+    "title": "stroop",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [
+      {
+        "id": "kSfON02fn63aTdTiwva93",
+        "text": "Clue",
+        "targetStorylet": null,
+        "requirements": []
+      },
+      {
+        "id": "nTxJUToQccVOss2j797Mo",
+        "text": "Investigate: NNST",
+        "targetStorylet": "U9tmmqagtvVeN1P-V2iHd",
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": [],
+    "clueIds": [
+      "ULw3x9Ig63RpVeyZJcS5z"
+    ]
+  },
+  {
+    "id": "QPWuYJZ_Hnl-bK0iveQkl",
+    "title": "NNST — Success",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [
+      {
+        "id": "d6sBXauxqNjZ-mQfZJ9gV",
+        "text": "Run",
+        "targetStorylet": "YW6Ov1iyh4nNWpb0E-BOf",
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "U9tmmqagtvVeN1P-V2iHd",
+    "title": "NNST — Challenge",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": [],
+    "miniGameRef": "lxvy_BticBX_Lvs0XwcVD"
+  },
+  {
+    "id": "xHe0Cl1tsaZC078fpFhPl",
+    "title": "start",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [
+      {
+        "id": "hddFYJgHuUy4xaaE9TxAW",
+        "text": "hed of",
+        "targetStorylet": "eSwCQ6539yMWlc98QdAM_",
+        "requirements": []
+      }
+    ],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  },
+  {
+    "id": "YW6Ov1iyh4nNWpb0E-BOf",
+    "title": "run run",
+    "content": "",
+    "arc": "YOiumhdiNtrdo2dGJCVgs",
+    "choices": [],
+    "effects": [],
+    "requirements": [],
+    "tags": []
+  }
+]

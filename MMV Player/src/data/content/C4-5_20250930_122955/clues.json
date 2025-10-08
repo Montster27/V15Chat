@@ -1,0 +1,35 @@
+[
+  {
+    "id": "NaqWvivNilgbvqk74XEta",
+    "name": "Bed Clue",
+    "description": "",
+    "category": "General",
+    "discoveredAt": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "hints": [],
+    "miniGameRef": "9U6TWyUoXudvfASz3aq8S"
+  },
+  {
+    "id": "p-4UQ-bH6pPLgNITbcK4M",
+    "name": "Meme",
+    "description": "",
+    "category": "General",
+    "discoveredAt": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "hints": [],
+    "miniGameRef": "Rp8Q_Qs_3t3Q-jc5HL3pS"
+  },
+  {
+    "id": "pFp2gThCUjdN0kCY7hxA8",
+    "name": "First clue",
+    "description": "",
+    "category": "General",
+    "discoveredAt": null,
+    "relatedStorylets": [],
+    "relatedClues": [],
+    "hints": [],
+    "miniGameRef": "I-adDfMgDYQ0iIFHdM2oK"
+  }
+]
